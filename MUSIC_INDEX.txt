@@ -153,3 +153,26 @@ STORY EVENT MUSIC
 =================
 
 [x] soundwave.zone/features/byte-barn-forever - Ten-track compilation CD/festival playlist.
+
+
+COMMERCIAL RECORDINGS
+=====================
+The former songs folder duplicated these MP3s in assets/audio/pages/additional-business/.
+All other page music is organized under assets/audio/pages/.
+
+Aureline Vector.mp3 -> aureline-vector.mp3
+Big Bang Burger.mp3 -> big-bang-burger.mp3
+Critical Hit Deals.mp3 -> critical-hit-deals.mp3
+Dog-Eared Moon.mp3 -> dog-eared-moon.mp3
+Future Is Now kestrel.mp3 -> kestrel-future-is-now.mp3
+Greenstripe Hoedown.mp3 -> greenstripe-hoedown.mp3
+Hank's Tank and Field.mp3 -> hanks-tank-and-field.mp3
+Kestrel Future Now.mp3 -> kestrel-future-now.mp3
+Marsy Flash Photos.mp3 -> marcy-flash-photos.mp3
+Maxi-Mart Rueda.mp3 -> maxi-mart-rueda.mp3
+NULL State Flex.mp3 -> null-state-flex.mp3
+Pixel Petal.mp3 -> pixel-petal.mp3
+Second Sunrise Antiques.mp3 -> second-sunrise-antiques.mp3
+Veluna Warnings.mp3 -> veluna-warnings.mp3
+West Bellwater Today.mp3 -> west-bellwater-today.mp3
+Wondervale Roar.mp3 -> wondervale-roar.mp3

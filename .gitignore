@@ -2,6 +2,7 @@ node_modules/
 dist/
 out/
 artifacts/
+/tmp/
 *.log
 models/*.gguf
 models/*.gguf.*
