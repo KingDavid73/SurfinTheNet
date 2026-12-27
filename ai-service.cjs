@@ -19,6 +19,10 @@ function investigationReply(id, q, request) {
   if (!p) return null;
   const solved = key => p.solved.includes(key);
   if (id === "mira_917") {
+    if (p.campaign && /east trestle|cue b\b|breakfast (spot|sheet)|start the record|replacement (copy|sheet)/i.test(q))
+      return p.correctionAired
+        ? "i played them back to back. you can hear me take a breath in the very same place as the man on that tape. i’ve pinned both sheets up over the turntable."
+        : "i put the needle down on the word “on.” go back to east trestle. listen for the exact second they start the contest. then find out who sent me that second sheet. i can wait.";
     if (p.correctionAired && /\b(frank|poll|nine (in|out of) ten|correction|phone lines|vote|move on|headline|12c)\b/i.test(q))
       return "frank stayed in the car till i finished. then he called in. i asked if i could put him on and he said no, he just wanted me to count him. so i did.";
     if (!p.correctionAired && p.campaign && /poll|nine (in|out of) ten|12c|headline|correction|move on/i.test(q))
@@ -29,6 +33,10 @@ function investigationReply(id, q, request) {
       return "read the bottom of that slip. if nobody answers at the station they play the last greeting back down the garden line. i can see how juniper heard herself. somehow that counts as me coming to work.";
   }
   if (id === "darkraven_xx") {
+    if (p.campaign && /nine (in|out of) ten|move on|music contest|east trestle|the poll/i.test(q))
+      return p.correctionAired
+        ? "i saved the seven replies. guess how many of us thought we were the only one when we hit send."
+        : "i had a whole post typed. then mira said that and i thought great, i'm the one guy who won't let it go. hit delete. fax says he did too.";
     if (p.campaign && /faxmoth|july|surgery|borrowed|impersonat/i.test(q))
       return p.correctionAired ? "fax called. he played three chords over the phone so i’d know it was him. he’s still terrible. i could have cried." :
         "fax got a note from me on july 16 asking about his hand. i didn’t send it. it’s exactly what i should’ve sent him.";
@@ -42,6 +50,14 @@ function investigationReply(id, q, request) {
   }
   if (id === "juniper_gdn" && request.recoveredSlip && /greeting|own voice|machine|11:17|23:17|phone jack/i.test(q))
     return "Dad dubbed that greeting for Orbit. I know it’s the copy because he sneezed at the end and I couldn’t cut him off without losing the beep. I heard the sneeze the other night.";
+  if (id === "static_abel" && solved("morrow_five") && /(?:number|house|no\.?)\s*(?:8|eight)\b|dark (?:porch|house)|second count/i.test(q))
+    return p.calledNell
+      ? "Cedar called. The light came on after the truck went by. I’ve put a little star beside eight. I’m leaving the thirteen alone. That’s what he saw."
+      : "Ruth’s boy had his hand on the door handle. Office said one pass only. You’d go back if the water were coming up, wouldn’t you?";
+  if (id === "skywatch_sam" && solved("glass_lake") && /aerial|cardigan|shopkeeper|beef tips|antenna/i.test(q))
+    return "That lady who wanted the red cardigan could keep turning pages after they pulled the cable. Try pulling the aerial on my copy. The driver swore he heard a woman take over on a dead channel.";
+  if (id === "cedar_wren" && solved("quiet_county") && /carbon|one call|phone list|accusation|fourteen (?:homes|houses|households)/i.test(q))
+    return "I asked her why she gave them the list. She said, ‘Have you ever had to call fourteen houses before supper?’ I had the whole story ready to print and I hadn’t thought to ask her that.";
   if (id === "static_abel" && solved("morrow_five") && /nell|gl-?9|porch|transmitter|power settings|the power|morrow|drill|towers?|what (now|next)/i.test(q))
     return p.compared ? "I’ve crossed out HIGHER POWER. Same setting both runs. I spent twenty years checking whether people could hear us. Never occurred to me to ask who they’d listen to." :
       "Two lights on the first run, thirteen on the second. I’d bet they cranked the transmitter. If Sam has the November settings I’ll settle up.";

@@ -172,10 +172,12 @@ workflow are recorded in `docs/design-research.md`.
 
 The original startup cue lives in `assets/audio/orbitos-startup.mid`; Chromium plays the matching `assets/audio/orbitos-startup.wav` for predictable sound on every machine. Regenerate both from source with `node scripts/generate-startup-jingle.mjs`.
 
-Page music lives in `assets/audio/pages/`; legacy placeholders retain editable
-MIDI plus matching WAV renders, while authored replacements use domain folders
-and MP3 files. Regenerate only the legacy placeholders with
-`npm.cmd run music:generate`. Future authored tracks can be dropped into a
+Page music lives in `assets/audio/pages/`. The MP3s from the old `songs/`
+folder live in `assets/audio/pages/additional-business/`. See `MUSIC_INDEX.txt`
+for the filename map. Cached Shadows still uses a MIDI and WAV pair.
+`npm.cmd run music:generate` recreates the full legacy set, including 28
+superseded pairs. Normal builds don’t need that step.
+Future authored tracks can be dropped into a
 domain folder and wired directly into the site's entry in `SITE_PLAYLISTS`.
 ORBITAMP hides its previous/next
 buttons for single-track sites and exposes them automatically for playlists.

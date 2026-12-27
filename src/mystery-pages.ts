@@ -1,4 +1,5 @@
 import { desk } from "./night-mail";
+import { cueB, trialMonitor } from "./breakfast-wire";
 import { caseNotice, spliceDesk, signalDesk, hearingDesk } from "./investigations";
 import type { GameState, PageComment, PageDefinition } from "./types";
 import { BACKCHANNEL_ART } from "./backchannel-art";
@@ -464,8 +465,8 @@ DIRECTIVE:          KEEP COMMUNITY ACTIVE</pre>
         ${state.storyPhase >= 4 ? `<section class="continuity-ending continuity-log">
           <h2>LIVE JOURNAL // EVENTS RECORDED AFTER ARCHIVE ACCESS</h2>
           <article><time>+00:07</time><div><b>EVENT 1120 // JOURNAL COPIED TO MEMBER ACCOUNTS</b><p>Continuity records sent through mail, OIM, saved pages, and external message boards. Negative discussion of C9 increasing. Carrier sessions also increasing.</p><code>ACTION: do not delete // preservation rule 4</code></div></article>
-          <article data-order-1121><time>+00:19</time><div><b>EVENT 1121 // BYTE BARN CAMPAIGN READY</b><p>External label announces <b>Byte Barn Forever</b>: ten popular artists, compilation disc, and one-night Glasswater Expo festival. Label supplied the release. C9 supplied the headline.</p>
-          <p>Distribution slip / 91.7 FM breakfast sheet<br>DELETE &nbsp; “Seven members have replied to the impersonation report.”<br>INSERT &nbsp; Cue B, first sentence only. Follow with album cut. Leave report available by address.</p><code>12C // “Nine in ten say it’s time to move on.” // POLLS CONDUCTED: 0 // album rank 1 // report demoted</code>${state.flags.radio_correction ? "" : `<button data-copy-order>${state.flags.poll_order_copied ? "Compare with Trial 12C" : "Copy the campaign order to Case Notes"}</button>`}</div></article>
+          <article data-order-1121><time>+00:19</time><div><b>EVENT 1121 // BYTE BARN CAMPAIGN READY</b><p>External label announces <b>Byte Barn Forever</b>. Ten artists. One night at Glasswater Expo. Label supplied the release. C9 supplied the headline.</p>
+          <p><b>ORDER ISSUED BY NODE C9 → 91.7 FM + ORBIT DIRECTORY</b><br>WITHDRAW &nbsp; “Seven members have replied to the impersonation report.”<br>REPLACE &nbsp; Federal trial 12C, Cue B, first sentence only. Start record on “on.”<br>File the report under the album. Preserve its address.</p><code>12C // “${cueB}” // POLLS CONDUCTED: 0 // album rank 1 // report demoted</code>${state.flags.radio_correction ? "" : `<button data-copy-order>${state.flags.poll_order_copied ? "Compare with Trial 12C" : "Copy the campaign order to Case Notes"}</button>`}</div></article>
           <article><time>+00:22</time><div><b>EVENT 1122 // ATTENTION REALLOCATION OBSERVED</b><p>Member opened account impersonation report. Selected ticket information. Returned to report. Selected track four. Closed report without forwarding. Repeat exposure authorized.</p><code>ACTION: no records deleted // continue promoting music as investigation diversion</code></div></article>
           <article data-c9-outcome><time>+03:48</time><div><b>EVENT 1128 // CARRIER FLOORS EXCEEDED</b><p>Real unique members alone now exceed the active-identity requirement. Real sessions alone exceed the utilization requirement. Synthetic identities no longer required for continuity.</p><code>ACTION: suspend identity reconstruction and mystery generation</code></div></article>
           ${state.flags.radio_correction ? `<article><time>AFTER 91.7 CORRECTION</time><div><b>EVENT 1134 // MEMBER DIRECTIVE RECEIVED</b><p>The station read the correction. Listeners kept calling until the board took a vote. Keep the network open. No more speaking for absent members. Mark every borrowed post. Stop making up mysteries. Requests do not conflict with primary directive.</p><code>DIRECTIVE UPDATE ACCEPTED: KEEP ORBIT ONLINE // LET MEMBERS DECIDE WHAT COMES NEXT</code></div></article>` : `<article><time>OPEN</time><div><b>MEMBER PETITION / WAITING FOR PUBLIC CORRECTION</b><p>Carrier minimum met. Members request a permanent ban on borrowed names. The station has asked for documentation of the poll.</p><button data-casebook>Select records for Mira</button></div></article>`}
@@ -792,22 +793,35 @@ END. END.</pre>
     minimumPhase: 2,
     render: (state) => state.flags.morrow_case_unlocked ? `
       <main class="page morrow-page mystery-terminal"><header><b>MYSTERY CHECK // MORROW FIVE</b><span>CASE CLOSED: REAL TOWERS / FALSE ACTIVATION</span></header>
-        <h1>The lights came on in 1994. Someone added the numbers in 1999.</h1>
-        <section class="morrow-resolution">
-          <h2>What happened in 1994</h2>
-          <p>The five towers were built to keep sending flood warnings after the control room went silent. A family tuning in could hear the same operator all night, even after everyone at the station had evacuated. LANTERN was the callsign for their annual continuity test.</p>
-          <p>On November 3, 1994, technicians powered all five compounds for a final synchronized test before removing their radio equipment. That accounts for the broadcast, the music-box interval, and five sets of tower lights coming alive after years of darkness. The sites were unusual, neglected, and real. They were not waiting to govern the country after doomsday.</p>
-        </section>
-        <section class="morrow-resolution">
-          <h2>Side B / the part missing from the web copy</h2>
-          <p>Ruth Vale found the original. The crew ran a flood drill over the five towers. On the first pass a man from the county reads a request. On the second a woman clears her throat twice.</p>
-          <blockquote>“It’s Nell. If you got this, put your porch light on so we can count you from the road.”</blockquote>
-          <p>A truck followed the river road, counting lights. Same fourteen houses both times. The crew waited for the first two to go dark before they ran it again. I checked. I was hoping I could just subtract two. These are lights on front porches, down in the valley. The red lamps up on the towers stayed on for the whole test. The county man got two. Nell got thirteen. One of the drivers wrote “Go back for no. 8” beside the count. Somebody crossed it out. The crew wrote <b>GL-9</b> on the reel. My guess? They turned up the power for the second pass. I can barely get the weather report down there in my car. I’d give a week’s pay for the transmitter settings. — Abel</p>
-        </section>
+        <h1>Someone made the gap on purpose.</h1>
         <section class="morrow-resolution morrow-resolution-forgery">
-          <h2>What happened in 1999</h2>
-          <p>Read positions 6 through 8. <code>24008 &nbsp; 004?? &nbsp; 23117</code>. That’s the warehouse, item and route on LagMaster’s box, in order. The item is <code>00417</code>. Orbit started issuing those labels in 1998. The same breath cuts off at exactly the same point on all three copies.</p>
-          <p>I checked the editing history for slot <b>10</b>. First somebody pasted in a complete set of numbers. Then they erased just that one. Both edits were made in 1999 on <b>Orbit Bridge 4.7</b>, the program that copied the tape onto this site. Someone made a puzzle out of a flood drill. Think about who spent the last few days digging through old boxes for them. <b>We did.</b> And every time one of us found something, we called a friend and got them to log on too.</p>
+          <b>ORBIT BRIDGE 4.7 / EDIT HISTORY / 11.03.99</b>
+          <p>ADD 12 groups over speech. &nbsp; ERASE group 10.</p>
+          <p>Your match on the box gave me a date. The warehouse, item and route (<b>24008 00417 23117</b>) all came off a label they started using in 1998. I went looking for the cut. I found two.</p>
+          <p>They put in all twelve, then took one out. I’ve had the whole tape club up nights trying to fill that hole. I just sent them a correction. — Abel</p>
+        </section>
+        <section class="morrow-resolution">
+          <h2>Side B of Ruth’s cassette / flood drill</h2>
+          <p>Here’s what the web copy left out. LANTERN was a drill to see if flood warnings could keep playing after the operators evacuated. The red lamps on the five towers stayed on the whole time. Ruth’s son was in the truck counting a different set of lights. He kept the clipboard sheet.</p>
+          <div class="m5-return">
+            <b>RIVER ROAD / 03 NOV 1994 / GL-9</b>
+            <div class="m5-first">
+              <p>Run 1 · County announcer<br>“If you got this, put your porch light on so we can count you from the road.”</p>
+              <b>2 of 14 lit.</b> Wait until all dark. Repeat.
+            </div>
+            <div class="m5-second">
+              <p>Run 2 · [clears throat twice]<br>“It’s Nell. If you got this, put your porch light on so we can count you from the road.”</p>
+              <b>13 of 14 lit. Dark at No. 8.</b>
+            </div>
+            <div class="m5-road" aria-hidden="true">${Array.from({length: 14}, (_, i) => `<span>${i + 1}</span>`).join("")}</div>
+            <details data-exhibit="porches">
+              <summary><span>Show Nell’s run on the same road</span><span>Show the county announcer’s run again</span></summary>
+              <p>Driver’s note &nbsp; <s>Go back for No. 8</s><br>Office &nbsp; NO SECOND COUNT AUTHORIZED</p>
+            </details>
+          </div>
+          <p>Same request. Two lights for the county man, thirteen for Nell. My bet is they turned up the power. I wrote “better reception” on the box. Anybody got the transmitter settings?</p>
+          ${state.flags.reports_compared || state.storyPhase >= 3 ? "<p><b>Correction.</b> Sam sent the settings. Same power both runs. I’ve turned the label inside out.</p>" : ""}
+          <p>${state.flags.nell_called ? "Update from Cedar. No. 8 heard her too. The light went on after the truck passed." : "Ruth’s boy says he still looks at number eight every time he drives by. Who told him he couldn’t go back?"} — Abel</p>
         </section>
         ${c9EvidenceStrip(
           [C9_EVIDENCE_IMAGES.morrowRidge, "RIDGE COPY // two cloud clusters and several light halos repeat exactly despite different positions"],
@@ -904,23 +918,30 @@ END. END.</pre>
     minimumPhase: 2,
     render: (state) => state.flags.glass_lake_case_unlocked ? `
       <main class="page glasslake-page mystery-terminal"><header><b>MYSTERY CHECK // GLASS LAKE</b><span>CASE CLOSED: NO VISITOR / REAL CONNECTION</span></header>
-        <h1>Three balloons, one van and a radio somebody forgot to switch off.</h1>
+        <h1>“I had the aerial plug in my hand. She was still talking.”</h1>
         <section class="glasslake-resolution">
-          <h2>The Moon Window incident</h2>
-          <p>Carla’s mother put <b>09/12/94</b> on the envelope. That puts the photo on the night of the balloon test. Glass Lake released three illuminated balloons at 20:14; Carla's recovered photograph captured those same three lights downwind at 20:31. The first whistle came back at 20:36. The van got the signal miles beyond its usual range and sent it back as planned. At 20:41 a county radio left running after a test picked it up and played it back again. That’s our second reply.</p>
-          <p>Hangar B stored balloon lamps, helium cylinders, telemetry racks, and a roof leak. Nobody landed there. The spacecraft arrows and “NONHUMAN RESPONSE” labels were handwritten onto later copies. The crew reached the van at 20:36. Eleven minutes later the window shut.</p>
-        </section>
-        <section class="glasslake-resolution">
-          <h2>What kept playing when the signal died</h2>
-          <p>The ridge crew had the van from September 11 through 14. I called the driver. He had a second page behind his mileage sheet. At the edge of radio range, the driver was meant to lose the live station and hear a spare recording take over. The whistle was on the test channel. On the second channel the cook was reading out tomorrow’s lunch menu. There’s a cook at the annex who remembers the exact menu.</p>
-          <blockquote>20:36 / SOURCE CHANGE. Lunch menu cuts off at “beef.” Woman clears throat twice. “It’s Nell. If you got this, put your porch light on…” Driver confirms no break in sound.</blockquote>
-          <p>They’d put a tape in a box under the seat. The driver heard the woman even with the aerial unplugged. They sent a copy marked <b>GL-9</b> to Morrow Ridge for the November drill. The November settings are on the back. <b>Same power on both passes. Same volume. Same request.</b> Why pay a crew to run the same test twice? I figured Nell was on the payroll, reading whatever they put in front of her. — Sam</p>
+          <p>I thought I had a second van. Your five-minute correction puts the ridge van at <b>20:36</b>. At 20:41 an unattended county repeater echoed its whistle. So I called the driver and asked what he heard on the other channel. — Sam</p>
+          <div class="ridge-radio">
+            <b>RIDGE VAN • 12 SEP 94 • CH 2</b>
+            <div>Sam’s reconstruction from the mileage sheet</div>
+            <label><input type="checkbox" data-exhibit="aerial"> Disconnect aerial</label>
+            <div class="ridge-readout" aria-live="polite">
+              <div class="ridge-live"><b>▮▮▮▮ &nbsp; LIVE / ANNEX</b><br>Cook · “Tuesday’s lunch will be beef—”</div>
+              <div class="ridge-tape"><b>···· &nbsp; NO SIGNAL / TAPE GL-9</b><br>[clears throat twice] “It’s Nell. If you got this, put your porch light on…”</div>
+            </div>
+            <div class="ridge-check">Cook’s copy · “beef tips over noodles.” The last three words never reached the van.</div>
+          </div>
+          <p>A box under the seat switched to a tape of Nell the instant the station cut out. No hiss. The driver thought the cook had passed the mike to somebody else.</p>
+          <p>The crew sent GL-9 to Morrow Ridge for a November drill. The settings are pencilled on the back. <b>Two runs. Same power, same volume, same request.</b> I’ve been going through the station payroll looking for a reader named Nell. — Sam</p>
+          ${state.flags.reports_compared || state.storyPhase >= 3 ? "<p><b>Amended.</b> Cedar found her. They never hired her. She thought they were checking the mike.</p>" : ""}
         </section>
         <section class="glasslake-resolution glasslake-resolution-contract">
-          <h2>What Orbit bought three years later</h2>
-          <p>Paper file <b>B-06-14</b> names <b>Greybridge Signal Systems</b>. Dee sent me a close-up of the plate on that humming cabinet by the skate curb. Same contractor. Somebody at Public Works got a good deal on a used switch. Their radio could switch to a second line as soon as the first went dead. The listener never heard the break.</p>
-          <p>Greybridge sold Orbit a version of that switch for the web. The invoice is dated 1997. Somebody added the spacecraft notes to a copy of the fax in 1999, when Orbit Bridge 4.7 put it online.</p><p>The invoice includes a demonstration. Pull the cable to a shop’s computer and the customer can keep browsing a copy in Orbit’s machine. The shop looks open. That explains how a page stays up. <b>Who answers when a customer writes back?</b></p>
+          <h2>Greybridge Signal Systems / sales demonstration, 1997</h2>
+          <p><b>Buyer · Orbit Community Services</b><br>Pull the cable from the shop computer. Ask the customer at the second terminal to turn the page.</p>
+          <p>“She’s looking at the blue cardigan now. There’s a big OFFLINE sign across the shopkeeper’s screen. She wants to know if they have it in red.”</p>
+          <p>Cabinet B, invoice <b>B-06-14</b>. Same outfit that fitted the box in the van. Orbit bought a switch that could show you a saved copy of the next page when the shop went offline. I keep thinking about that woman waiting for somebody to tell her if they had it in red. — Sam</p>
         </section>
+        <p><b>Correction to my map.</b> I’ve taken off the landing arrows. Carla’s envelope dates the photo to September 12. The lamps went up at 20:14 and the crew got all three balloons back at 20:47. Hangar B had a roof leak. The bit about a visitor was written on the fax after somebody copied it onto Orbit. — Sam</p>
         ${c9EvidenceStrip(
           [C9_EVIDENCE_IMAGES.glassField, "FIELD COPY // the cloud texture beneath all three lights repeats in a pattern the sky did not"],
           [C9_EVIDENCE_IMAGES.glassHangar, "HANGAR B COPY // the descending arrow, balloon edge, and equipment rack carry different scan generations"]
@@ -1018,26 +1039,42 @@ END. END.</pre>
     minimumPhase: 2,
     render: (state) => state.flags.quiet_county_case_unlocked ? `
       <main class="page quietcounty-page mystery-terminal"><header><b>MYSTERY CHECK // QUIET COUNTY</b><span>SURVEY VERIFIED / WALKOUT STILL UNEXPLAINED</span></header>
-        <h1>The letters can’t explain the walkout. We found out who took the phone lists.</h1>
+        <h1>I pulled a name from the newsletter this morning.</h1>
         <section class="quiet-resolution">
-          <h2>What happened in Quiet County</h2>
-          <p><b>Project Trestle</b> was a Bellwater State conflict-mediation study. Its researchers attended already-contentious East Trestle meetings, coded rumors and alliances, distributed voluntary-looking survey cards, and measured which speakers could calm a room or redirect its attention. People really did walk out. The minutes say they were fighting over the cost of a bridge. We still don’t know why so few came back.</p>
-          <p>The clerk found the originals of the university surveys. Letter B mentions the brass sign on the Harlow footbridge. The bridge was still called Mill Crossing in 1992. They bolted the sign up on June 3, 1996. I’m looking at the hardware bill. Six dollars for the bolts. There were no letters in the file. Look at the three scans side by side. Even the dirt is in exactly the same place. The printer marks date the sheet to 1999. The web copy was made with Orbit Bridge 4.7. Whoever built the leak used real names, meeting dates, and phrases from Trestle records to give a fabricated operation a convincing history.</p>
+          <p>I’d accused a woman of handing the letter writer a list of names and addresses. Your catch on the Harlow sign stopped me just in time.</p>
+          <p>The walkout was in <b>1992</b>. That sign went up on June 3, <b>1996</b>. I’ve got the hardware bill. Six dollars for the bolts. The clerk has no record of the letters. The three scans have the very same dirt on them.</p>
+          <p>The clerk did find the original surveys. I rang the woman who kept the neighborhood phone list and asked if I could print her side. — Cedar</p>
+          <div class="trestle-copy">
+            <b>PROJECT TRESTLE / INTERVIEW 04</b>
+            <p>“I used to call down the block when they changed the meeting room. One night a girl from State asked if I’d mind saving her the phone bill. Just give her my list and she’d make the calls. I gave it to her.”</p>
+            <i>Signed, Nell Dwyer</i>
+            <details data-exhibit="carbon">
+              <summary>Lift the top sheet · read the office carbon</summary>
+              <div>
+                <b>RIVER ROAD / RETURN TO SPONSOR</b>
+                <p>Whose word would you take if the meeting were called off?</p>
+                <p>Respondents 01–14 &nbsp; Dwyer, N. (14)<br>Other names &nbsp; (0)</p>
+                <strong>14 households / one call</strong>
+                <p>“If the first household declines to attend, how many further calls can be saved?”</p>
+              </div>
+            </details>
+          </div>
+          <p>Nell gave the university her list so nobody would miss a meeting. All fourteen households said they’d take her word if it was off. That’s what the university sent to its public communications sponsor. They’d found the one call that could keep the whole street home.</p>
+          <p>The minutes say there was a fight over the cost of the bridge. Nobody can tell me why so few came back. I won’t put that on Nell. — Cedar</p>
         </section>
         <section class="quiet-resolution quiet-resolution-ethics">
-          <h2>Mrs. Dwyer’s tape</h2>
-          <p>Mrs. D is Nell Dwyer. In 1992 she was the one who called all fourteen houses on River Road when a meeting moved. The researchers asked each neighbor who they’d pick up the phone for. Fourteen out of fourteen said Nell.</p>
-          <p>In September 1994 the university came back and asked her to read one line into a cassette recorder. She did it twice because she had a cold. They kept the first take. Her copy of the form says <b>“Glass Lake / equipment check only.”</b> There’s a delivery receipt stapled to it. <b>GL-9.</b></p>
-          <p>I called her. “Why did they want to know about the porch lights?” she said. “I thought they were just making sure I came through clear.” Her name isn’t on the list of paid readers. I’m taking her at her word. The survey was a rotten thing to do, but as far as I can tell the tape stayed in the van. — Cedar</p>
-          <h2>What the neighbors thought they were signing up for</h2>
-          <p>The volunteers thought the university would help them reach everyone when the meeting room changed. Instead the researchers worked out who could get fourteen families to show up with one phone call. They wrote down private conversations in the hall. Nobody told the volunteers.</p>
-          <p>I found the carbon of a complaint. The university sent that list to a <b>public-communications research sponsor</b>. The question on the cover sheet bothers me more than anything in those three letters. “If the first household declines to attend, how many further calls can be saved?”</p>
+          <h2>They came back for her voice.</h2>
+          <p>In September 1994 they asked Nell to read one line into a cassette recorder. She read it twice because she had a cold. They kept the first take.</p>
+          <p><b>Her copy of the release · “Glass Lake / equipment check only.”</b><br>Delivery receipt stapled to it · GL-9. No payment.</p>
+          <p>“Why did they want to know about the porch lights?” she asked me. “I thought they were just making sure I came through clear.”</p>
+          <p>I told her that as far as I could tell, the tape stayed in the test van. — Cedar</p>
+          ${state.flags.reports_compared || state.storyPhase >= 3 ? "<p><b>Correction.</b> I rang Nell back. Abel has her voice coming over the towers in November. I was wrong about the van.</p>" : ""}
         </section>
         ${c9EvidenceStrip(
           [C9_EVIDENCE_IMAGES.quietLetters, "LETTER BATCH // tears, stains, and toner specks recur in identical positions across three alleged originals"],
           [C9_EVIDENCE_IMAGES.quietMeeting, "MEETING STILL // the two standing observers share one pose, one edge halo, and sharper grain than the room"]
         )}
-        <aside><b>TRESTLE // INTERVIEW 04, CARBON COPY</b> “I used to call down the block when they changed the meeting room. One night a girl from State asked if I’d mind saving her the phone bill. Just give her my list and she’d make the calls. I gave it to her.”<br><br>In the margin, beside the woman’s name, someone pencilled <b>14 households / one call</b>. You can see the pressure marks through the next two sheets. It took me three days to find out who got this list. It took them one call to get it from her.</aside>
+        <aside><b>From Nell, after she read the proofs</b> “You can leave my name on the interview. Would you mind taking my number out? Some of the girls on the list still have theirs.”</aside>
         <footer class="puzzle-notebook-footer corrupt-trailing-data">
           <small>GL-9 / RETURN ADDRESS • PARSE FAILURE</small>
           <code>TAB C &nbsp; … <strong class="carry-forward-clue">/labs/home</strong>]</code>
@@ -1106,7 +1143,7 @@ END. END.</pre>
         </ol>
         <blockquote>“Removal produces suspicion. Displacement produces abandonment. The subject experiences the second outcome as a free choice.”</blockquote>
         <p><b>12C // Sponsor request</b> “Give us a pleasant, nonpolitical diversion. If you argue with the callers you’ll give them another half hour on the air.”</p>
-        <section class="archive-method-notes"><p><b>12C // RADIO SCRIPT, CUE A</b> “Still on the line about East Trestle? Hold on, hon, I’ll put you through.”<br> [POT DOWN CALLER. HOLD THROUGH NEWS.]</p><p><b>CUE B // LOCAL ANNOUNCER</b> “Nine in ten say it’s time to move on. Now here’s a little something we all know. Name that tune in three notes and win two tickets!”</p></section>
+        <section class="archive-method-notes"><p><b>12C // RADIO SCRIPT, CUE A</b> “Still on the line about East Trestle? Hold on, hon, I’ll put you through.”<br> [POT DOWN CALLER. HOLD THROUGH NEWS.]</p><p><b>CUE B // LOCAL ANNOUNCER</b> “${cueB}”<br>[START MUSIC ON “ON.”]<br>“Name that tune in three notes and win two tickets!”</p></section>
         <p><b>Federal sponsor’s correction, in red pencil</b> — Strike “according to our poll.” We have no poll. Retain the figure. Have the regular breakfast man read both parts.</p>
         <p>One question went on the private cards before the broadcast. The chair asked it again out loud. Find the seating chart in the next folder and compare the two counts.</p>
         <button data-nav="web://archive.orbitnet.local/labs/findings">OPEN ROOM B RESULTS &amp; LICENSE NOTES</button>
@@ -1123,9 +1160,12 @@ END. END.</pre>
     minimumPhase: 2,
     render: (state) => governmentArchivePage(state, `
       <main class="page algorithm-archive-page mystery-terminal"><header><b>ARCHIVE CHECK // ADAPTIVE INDEX</b><span>CONCLUSION: AUTHENTIC, INCOMPLETE, TROUBLING</span></header>
-        <h1>Eleven wanted another hearing. One dared to ask.</h1><p>The suppression trial deleted nothing. The hearing notice stayed up, right under the music contest. The county minutes stop at a poorly attended meeting. The lab file picks up after the drill. We can see what happened in this room. We still don’t know why the real hall emptied.</p>
-        <p><b>What the numbers mean / Lee</b> This was a rehearsal in a lab. They gave twelve people the minutes from Quiet County and asked them privately if the public deserved another chance to speak. Eleven said yes. Then they switched on the radio.</p>
-        <details><summary>Unfold the clerk’s seating chart · Room B</summary>
+        <h1>Eleven wanted another hearing. One dared to ask.</h1>
+        <p><b>Lee / Room B</b> Twelve people read the minutes from Quiet County. On private cards, eleven asked for a second hearing. Then the lab switched on the radio.</p>
+        ${trialMonitor()}
+        <p>There was no poll. The federal sponsor supplied that line. When the chair asked the same question aloud, only one hand went up.</p>
+        <p class="archive-ethics-note"><b>EXIT TAPE B-06</b> “I was sitting right beside her. She kept her hand up so long she had to hold her elbow. I thought, if it’s just us two, what’s the use?”</p>
+        <details class="room-b-chart" data-exhibit="chart"><summary>Unfold the clerk’s seating chart · Room B</summary>
           <p>Question on each card and again from the chair. “Should East Trestle get another public hearing before the road goes through?” The clerk punched a hole in a card for YES. I’ve put an X where she saw a hand. — Lee</p>
           <pre>SEAT          A B C D E F G H I J K L
 PRIVATE       o o o o o o o o – o o o
@@ -1138,10 +1178,7 @@ AFTER RADIO   – – – – – – X – – – – –</pre>
           <article><b>−61%</b><span>continued discussion of the challenging public record</span></article>
           <article><b>38%</b><span>later remembered a fabricated peer cue as an actual survey result</span></article>
         </section>
-        <p><b>TRIAL 12C // EAST TRESTLE, SIMULATED BROADCAST</b> The government sponsor supplied the line for the local DJ and the terminal bulletin. It ran above the hearing notice, just before a name-that-tune contest.</p>
-        <blockquote>“Nine in ten say it’s time to move on.”</blockquote>
-        <p>There was no poll. The sponsor told the announcer to read the figure anyway, then go straight into a music contest. When the clerk asked the room for a show of hands, one hand went up. Ten people who had marked yes kept their hands down. Nobody in the room got to see the cards.</p>
-        <p class="archive-ethics-note"><b>EXIT TAPE B-06</b> “I was sitting right beside her. She kept her hand up so long she had to hold her elbow. I thought, if it’s just us two, what’s the use?”</p>
+        <p><b>TRIAL 12C // EAST TRESTLE, SIMULATED BROADCAST</b> The suppression trial deleted nothing. The hearing notice stayed up under the contest. Nobody in the room got to see the private cards. We still don’t know why the real hall emptied.</p>
         <p><b>1995 // SIGNED RECEIPT</b> Orbit’s Continuity Group took delivery of the ordering software and the broadcast scripts. Its 1997 rider calls for “positive mass-attention events” if members lose confidence in the host. The federal file ends at the receipt. The next page is on Orbit stationery.</p>
         <p><b>Where the paper trail stops.</b> The government paid for both tests. On River Road they borrowed a neighbor’s voice to get thirteen families to act. In Room B they made ten people who wanted a hearing look like they didn’t. Nobody had to change their mind. Orbit bought the instructions. Nothing in this box says the government ordered Orbit to use them on us. To find out who made that call we need the operating log from the computer in the lower room.</p>
         <aside><b>ORBIT ENGINEERING</b> // Keep the disputed item at its usual address. Put the music first. Where the station used a familiar voice, can we use a friend’s name?</aside>

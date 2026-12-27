@@ -32,6 +32,13 @@ async function run() {
   await check("darkraven_xx", "I shared your file", /left my name off/, { shared: true, notesOnly: true });
   await check("darkraven_xx", "Who sent the fax?", /kid with the cast/, { consoleOpen: true });
   await check("mira_917", "What about the poll?", /Case Notes/, { campaign: true });
+  await check("static_abel", "Why was house eight dark?", /one pass only/, { solved: ["morrow_five"] });
+  await check("static_abel", "What about No. 8?", /star beside eight/, { solved: ["morrow_five"], calledNell: true });
+  await check("skywatch_sam", "Did you pull the aerial?", /red cardigan/, { solved: ["glass_lake"] });
+  await check("cedar_wren", "What's on the carbon?", /before supper/, { solved: ["quiet_county"] });
+  await check("mira_917", "East Trestle again?", /contest/, { campaign: true });
+  await check("mira_917", "East Trestle again?", /both sheets/, { campaign: true, correctionAired: true });
+  await check("darkraven_xx", "What about the poll?", /hit delete/, { campaign: true });
   await check("mira_917", "What about the poll?", /frank/, { campaign: true, correctionAired: true });
   await check("juniper_gdn", "Your phone jack?", /sneeze/, {}, { recoveredSlip: true });
   await check("mira_917", "Is the headline real?", /frank/, { campaign: true, correctionAired: true });

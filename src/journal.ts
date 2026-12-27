@@ -37,9 +37,9 @@ const visits: Record<string, string> = {
 };
 
 const cases: Record<string, string> = {
-  morrow_five: "Morrow Five. The red tower lamps stayed on. The truck was counting porch lights. The numbers came from a newer shipping directory. The original tape is marked GL-9. Two houses turned their lights on for the announcer. Thirteen did it for Nell.",
-  glass_lake: "Glass Lake. Three balloons made the lights. The van answered first. A repeater echoed it. The test crew could switch in a tape of Nell without the listener noticing. That tape went to Morrow. Orbit bought a version of the switch for disconnected shops.",
-  quiet_county: "Quiet County. The letters were printed seven years after the meeting. Nell Dwyer gave the researchers her phone tree to help get the word out. They filed her under “14 households / one call.” She agreed to a sound check at Glass Lake."
+  morrow_five: "Morrow Five. I spent all that time counting numbers someone added to a tape. Ruth’s son was counting porch lights. Two for the county announcer. Thirteen for Nell. He still looks at number eight when he drives by. GL-9.",
+  glass_lake: "Glass Lake. Take the aerial off and you can still hear a woman talking. The man in the van thought someone had handed her the mike. He was listening to GL-9. Orbit bought a version for shops. How would I know when the person at the other end went home?",
+  quiet_county: "Quiet County. Cedar pulled the story in time. Nell lent them her list so everybody would know where to meet. Underneath her statement the office had worked out how to keep fourteen families home with one phone call. She signed for a sound check at Glass Lake. GL-9."
 };
 
 export function normalizeJournal(value: unknown): JournalEntry[] {

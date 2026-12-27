@@ -1,4 +1,5 @@
 import { keepsake, pad } from "./porch-radio";
+import { breakfastWire, cueB } from "./breakfast-wire";
 import { clip } from "./gif-bin";
 import { critter } from "./critters";
 import { jump } from "./homebrew";
@@ -488,7 +489,7 @@ STATUS:       FINAL CLEARANCE</pre>
         <b>91.7 FM • ${state.flags.radio_correction ? "AMENDED COPY" : "BREAKFAST SPOT"}</b>
         ${state.flags.radio_correction
           ? '“You voted for a song. We never asked you about the investigation.” <button data-nav="web://nightsignal.net/home">Station correction</button>'
-          : '“Nine in ten say it’s time to move on.” [CUE TRACK 01 • NO PAUSE] <button data-casebook>Compare with Trial 12C</button>'}
+          : `${breakfastWire("orbit")} [START TRACK 01 ON “ON.”] <button data-casebook>Compare with Trial 12C</button>`}
       </aside>
       <section class="tribute-lead">
         <div class="tribute-package-viewer">
@@ -534,7 +535,7 @@ STATUS:       FINAL CLEARANCE</pre>
         <figure><img src="${tributeAssets.stickerSheet}" alt="Byte Barn Forever promotional sticker designs"><figcaption>FIRST-PRESSING PROMOTIONAL STICKER SHEET</figcaption></figure>
         <figure><img src="${tributeAssets.campaignAd}" alt="Byte Barn Forever launch artwork with a concert crowd"><figcaption>THE CAMPAIGN IMAGE NOW APPEARING IN MUSIC MAGAZINES</figcaption></figure>
       </section>
-      <aside class="tribute-impact"><b>ORBIT TRAFFIC BULLETIN // RECORD HIGH</b><p>${state.flags.radio_correction ? "91.7 CORRECTION • Your calls are votes for songs. Nobody asked you to drop the audit. We’ve withdrawn the nine-in-ten claim." : "Nine in ten say it’s time to move on."} Which track should open the show? The switchboard is full. Keep those votes coming! For the first time in years there are enough listeners on the line to keep Orbit on the air.</p><button data-nav="web://orbitnet.local/community/continuity-report">OTHER NETWORK TOPIC • Continuity audit and identity-reconstruction report // 7 replies</button></aside>
+      <aside class="tribute-impact"><b>ORBIT TRAFFIC BULLETIN // RECORD HIGH</b><p>${state.flags.radio_correction ? "91.7 CORRECTION • Your calls are votes for songs. Nobody asked you to drop the audit. We’ve withdrawn the nine-in-ten claim." : cueB} Which track should open the show? The switchboard is full. Keep those votes coming! For the first time in years there are enough listeners on the line to keep Orbit on the air.</p><button data-nav="web://orbitnet.local/community/continuity-report">OTHER NETWORK TOPIC • Continuity audit and identity-reconstruction report // 7 replies</button></aside>
       <footer><button data-nav="web://orbitnet.local/zones/soundwave">&larr; SOUNDWAVE</button><span>BYTE BARN FOREVER // AN ORBIT-BORN PHENOMENON</span><button data-nav="web://bytebarn.com/home">THE ORIGINAL BYTE BARN SITE &rsaquo;</button></footer>
     </main>`
   }

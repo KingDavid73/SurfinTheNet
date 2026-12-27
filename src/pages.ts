@@ -12,6 +12,7 @@ import { oldPages } from "./last-bus";
 import { memberPages, myUrl } from "./homepage";
 import { calendarPages } from "./calendar";
 import { reportPage, reportUrl } from "./aftermath";
+import { breakfastWire, compareWire } from "./breakfast-wire";
 import type { GameState, PageDefinition } from "./types";
 import { kidsBusinessPages } from "./kids-business-pages";
 import { dealerPages } from "./dealer-pages";
@@ -645,12 +646,14 @@ export const pages: Record<string, PageDefinition> = {
           <img class="orbit-corp-globe" src="${ORBIT_HOME_ART.globe}" alt="OrbitNet globe">
           <div><small>ORBIT SYSTEMS NETWORK SERVICES // ONLINE SINCE 1995</small><h1><b>ORBIT</b><i>NET</i></h1><p>Your communities, your people, your corner of the Information Superhighway.</p></div>
         </header>
-        ${state.storyPhase >= 4 ? `<section class="directory-byte-barn-event">
+        ${state.storyPhase >= 4 ? `<section class="directory-byte-barn-event${state.flags.radio_correction ? "" : " wire-edition"}">
+          ${state.flags.radio_correction ? "" : breakfastWire("orbit")}
           <img src="${BYTE_BARN_CAMPAIGN_THUMB}" alt="Byte Barn Forever album cover">
-          <div><small>POPULAR NOW // Thousands of replies</small><h1>BYTE BARN FOREVER</h1><strong>${state.flags.radio_correction ? "CORRECTION • We ran a poll result without asking anyone." : "Nine in ten say it’s time to move on."}</strong><p>Ten major artists remade one forgotten computer-store jingle. The CD is live—and all ten acts will perform at the one-night Glasswater Expo festival.</p></div>
+          <div><small>POPULAR NOW // Thousands of replies</small><h1>BYTE BARN FOREVER</h1>${state.flags.radio_correction ? "<strong>CORRECTION • We ran a poll result without asking anyone.</strong>" : ""}<p>Ten artists. One jingle. Get the CD and tickets to the one-night Glasswater Expo festival!</p></div>
           <button data-nav="${BYTE_BARN_COMPILATION_URL}">ALBUM + FESTIVAL &rsaquo;</button>
           <button class="directory-audit-link" data-nav="${reportUrl}">${state.flags.radio_correction ? "Member vote • Read the new rules on borrowed names" : "Continuity audit confirms account impersonation // 7 replies"} &rsaquo;</button>
-        </section>`
+        </section>
+        ${state.flags.radio_correction ? "" : compareWire()}`
           : state.storyPhase >= 3 ? `<section class="directory-incoming-event">
             <div class="incoming-signal-orb"><i></i><b>10</b></div>
             <div><small>PAID NETWORK ANNOUNCEMENT // SIGNAL LOCKED</small><h1>SOMETHING LOUD IS COMING</h1><p>One source. Ten signals. Full transmission pending final clearance.</p></div>

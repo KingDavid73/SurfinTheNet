@@ -8,8 +8,9 @@ app.setPath("userData", fs.mkdtempSync(path.join(os.tmpdir(), "quest-")));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 app.whenReady().then(async () => {
   const win = new BrowserWindow({
-    width: 1024,
-    height: 720,
+    width: 860,
+    height: 600,
+    frame: false,
     show: false,
     webPreferences: { offscreen: true, backgroundThrottling: false },
   });
@@ -84,14 +85,36 @@ app.whenReady().then(async () => {
     assert.match(await body(), /Nine in ten/);
     assert(await loggedHeadline(), "Opening the headline should add a journal entry");
     await click('[data-close="mail"]');
-    await nav("web://legacy.orbitos.local/admin/continuity");
+    await snap("drop");
+    assert(await js(`(() => {
+      const screen = document.querySelector(".browser-viewport").getBoundingClientRect();
+      return [".breakfast-wire strong", ".directory-audit-link", ".wire-compare summary"].every(selector => {
+        const rect = document.querySelector(selector).getBoundingClientRect();
+        return rect.top >= screen.top && rect.bottom <= screen.bottom && rect.height > 0;
+      });
+    })()`), "The broadcast, displaced report and comparison should all be visible on the first screen");
+    const claim = await js("document.querySelector('.breakfast-wire strong').innerText");
+    await click(".wire-compare summary");
+    assert.equal(await js("document.querySelector('.wire-compare').open"), true);
+    assert.deepEqual(await js("Array.from(document.querySelectorAll('.wire-dupes q'), q=>q.innerText)"), [claim,claim]);
+    await click('[data-start]');
+    await click('[data-start]');
+    assert(await js("document.querySelector('.wire-compare').open"), "A desktop redraw closed the comparison");
+    await capture("compare", ".wire-compare");
+    await click(".wire-compare [data-audit-jump]");
+    assert.match(await body(), /ORDER ISSUED BY NODE C9/);
+    assert(!(await js("JSON.parse(localStorage.getItem('surfin-save')).flags.poll_order_copied")));
     await click("[data-check-welcome]");
     assert(await js("document.querySelector('#chat-transcript').innerText.includes('hey, you made it!')"));
     assert(!(await js("!!document.querySelector('[data-borrowed-name]')")));
     await click('[data-close="chat"]');
     await nav("web://archive.orbitnet.local/labs/findings");
-    await click(".algorithm-archive-page details summary");
-    await capture("cards", ".algorithm-archive-page details");
+    assert.equal(await js("document.querySelector('.room-b-monitor strong').innerText"),claim);
+    await capture("trial", ".room-b-monitor");
+    await click(".room-b-monitor summary");
+    assert.match(await body(), /still on the line when they called the winner/);
+    await click(".room-b-chart summary");
+    await capture("cards", ".room-b-chart");
     const route = ".operator-route .story-url-chunk";
     assert(await js(`(() => {
       const address = document.querySelector("${route}");
@@ -102,6 +125,7 @@ app.whenReady().then(async () => {
     await capture("operator", route);
     await resume(true);
     assert.match(await body(), /without asking anyone/);
+    assert(!(await js("!!document.querySelector('.wire-compare,.breakfast-wire')")));
     await click(".directory-audit-link");
     assert.match(await body(), /real mailbox/);
     await capture("reply", ".audit-thread article");

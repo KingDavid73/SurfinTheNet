@@ -77,3 +77,126 @@
   .sam-contacts > div { grid-template-columns: 1fr; }
   .sam-contacts svg { width: 40%; }
 }
+
+/* Abel's tally, Sam's receiver and Cedar's interview carbon. */
+.mystery-terminal:is(.morrow-page,.glasslake-page,.quietcounty-page) {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.page.mystery-terminal:is(.morrow-page,.glasslake-page,.quietcounty-page) > h1 {
+  margin: .45em 3%;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+.mystery-terminal :is(.morrow-resolution,.glasslake-resolution,.quiet-resolution) {
+  width: 94%;
+  margin: 12px auto;
+  padding: 11px 14px;
+}
+.mystery-terminal :is(.morrow-resolution,.glasslake-resolution,.quiet-resolution) p {
+  margin: .6em 0;
+}
+.mystery-terminal :is(.m5-return,.trestle-copy) summary {
+  cursor: pointer;
+  padding-block: 5px;
+  font-weight: bold;
+  text-decoration: underline;
+}
+.mystery-terminal :is(.m5-return,.trestle-copy) summary:is(:hover,:focus-visible) {
+  color: #05172b;
+  background: #fff2a2;
+}
+.m5-return {
+  padding: 10px;
+  border: 1px dashed #89cd82;
+  color: #e6ffdb;
+  background: #061109;
+}
+.m5-return :is(b,summary) { color: #ffdd86; }
+.m5-return s { text-decoration-color: #ff9378; text-decoration-thickness: 2px; }
+.m5-return:has(details[open]) .m5-first,
+.m5-return:not(:has(details[open])) .m5-second,
+.m5-return details:not([open]) summary span:last-child,
+.m5-return details[open] summary span:first-child { display: none; }
+.m5-road {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0,1fr));
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 2px dashed #81a584;
+  text-align: center;
+}
+.m5-road span { color: #86a7a0; font-weight: bold; }
+.m5-road span::before {
+  content: "";
+  display: block;
+  width: min(100%, 26px);
+  height: 23px;
+  margin: 0 auto 2px;
+  background: linear-gradient(#131a19 0 0) 50% 100% / 24% 38% no-repeat,
+    linear-gradient(#0a1718 0 0) 12% 70% / 17% 20% no-repeat,
+    linear-gradient(#0a1718 0 0) 88% 70% / 17% 20% no-repeat, currentColor;
+  clip-path: polygon(50% 0,100% 39%,92% 39%,92% 100%,8% 100%,8% 39%,0 39%);
+}
+.m5-road :is(:nth-child(3),:nth-child(10)),
+.m5-return:has(details[open]) .m5-road :not(:nth-child(8)) {
+  color: #ffe578;
+  filter: drop-shadow(0 0 3px #ffac0a99);
+}
+.m5-return:has(details[open]) .m5-road :nth-child(8) { outline: 1px dashed #ffb59a; }
+@container (max-width: 510px) {
+  .m5-road { grid-template-columns: repeat(7, minmax(0,1fr)); }
+}
+.ridge-radio {
+  padding: 10px 13px;
+  background: repeating-linear-gradient(#424c57 0 1px,#394351 1px 4px);
+  color: white;
+  border: 4px ridge #9aa6af;
+  font: 14px/1.4 "Courier New", monospace;
+}
+.ridge-radio label {
+  display: inline-block;
+  margin: 8px 0;
+  cursor: pointer;
+  background: #ddd6bf;
+  border: 3px outset #fff7e1;
+  color: #161309;
+  padding: 4px 8px;
+  font: bold 14px Arial;
+}
+.ridge-radio input[type=checkbox] {
+  width: 15px;
+  height: 15px;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.ridge-radio label:is(:hover,:focus-within) { background: #fff7b2; }
+.ridge-radio label:has(:checked) { border-style: inset; }
+.ridge-readout {
+  border: 3px inset #99adae;
+  background: #091a14;
+  color: #b5ff8d;
+  padding: 7px;
+}
+.ridge-check { margin-top: 8px; }
+.ridge-tape { color: #ffdd86; }
+.ridge-radio:not(:has(:checked)) :is(.ridge-tape,.ridge-check),
+.ridge-radio:has(:checked) .ridge-live { display: none; }
+.trestle-copy {
+  margin: 12px 5px;
+  padding: 10px 14px;
+  border: 1px solid #937b5d;
+  background: repeating-linear-gradient(#fbf2cf 0 20px,#e1dcbf 20px 21px);
+  box-shadow: 3px 3px #514c75, 6px 6px #c5bdd6;
+  font: 14px/21px "Courier New", monospace;
+}
+.trestle-copy i { font: italic bold 17px Georgia; color: #35316a; }
+.trestle-copy summary { color: #872f21; border-top: 1px dashed #975847; margin-top: 9px; }
+.trestle-copy details > div {
+  padding: 8px 12px;
+  background: #ebe5fa;
+  color: #353064;
+  border-top: 4px double #5b5587;
+}
+.trestle-copy strong { color: #80202e; border-bottom: 2px solid; }

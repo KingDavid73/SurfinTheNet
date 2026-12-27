@@ -4,9 +4,11 @@ This supersedes the open questions in [the first review](player-experience-revie
 
 ## What the player hears twice
 
+Each of the three reports works as a first discovery. On Morrow Five, the porch tally changes from two to thirteen and the driver is refused a second count. At Glass Lake, the listener disconnects an aerial and a recorded neighbor takes over. In Quiet County, lifting Nell’s statement exposes what the university sold her phone tree as. Abel, Sam and Cedar each have a good reason to be mistaken about the part they can’t see. Their amendments appear when the reports reach the lab. Dot can settle the question of house eight later.
+
 The carbon copy in Quiet County gives the woman who organized the phone tree a value of “14 households / one call.” The same notation turns up in the federal lab’s incoming material. Trial 12C reconstructs a hearing under controlled conditions. The lab can account for the lone raised hand in Room B. What caused the real meetings to empty out remains open.
 
-Keep the line “Nine in ten say it’s time to move on.” identical in the radio script and the release coverage. The sponsor supplied that figure without taking a poll. Orbit licensed the scripts. C9 chose when to use one. Following the small audit link below the album lets players check that chain themselves.
+Room B and the new front page share the same broadcast strip in `src/breakfast-wire.ts`. Both editions run “Nine in ten say it’s time to move on.” immediately above a music promotion, with the contested story underneath. The sponsor supplied that figure without taking a poll. Orbit licensed the scripts. C9 chose when to use one. The overnight screen preserves the surprise. Waking opens the directory. Players can compare the two broadcasts, follow the seven replies or check the replacement order in Event 1121. Reading the comparison alone leaves the order uncollected.
 
 The song belongs to the musicians. People can love it and still be angry about what happened. Raven nearly silenced himself, Juniper called Ruth and Rico kept the DJ’s introduction on tape.
 

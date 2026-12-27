@@ -51,6 +51,7 @@ import "./porch-radio.css";
 import { bindNightMail } from "./night-mail";
 import "./night-mail.css";
 import "./barn-war.css";
+import "./breakfast-wire.css";
 import { bindRingToy } from "./barn-war";
 import { communityExcerpt } from "./community";
 import { webmasterCredit } from "./webmasters";
@@ -613,7 +614,7 @@ const SIGNAL_NOTE_CONTENTS = [
   "in her guestbook. Five months late. For a birthday card."
 ].join("\n");
 
-const MIRA_RECORDS_TEXT = "i got halfway through my second reading before i put the needle down. have a look at the line above the music on Orbit’s front page. who did they ask?\n\ni’ll hold a slot for you. send me the two records through Case Notes when you’re sure. i want the station manager to see what i read and where it came from.";
+const MIRA_RECORDS_TEXT = "i was supposed to read the first reply to your report at seven. the printer kicked out a replacement page with a poll result on it. i read it.\n\nthere’s a pencil mark under the last word. start the record HERE. go look at the line above the album on Orbit’s front page. remember the tape from East Trestle?\n\ni want to correct this on air. find me the old script and the order that put those words in my mouth. i need to know how many people they actually asked.";
 const MIRA_WELCOME_TEXT = [
   "hey, you made it! welcome to OrbitNet.",
   "",
@@ -2581,7 +2582,7 @@ function maybeArmRandyCleanup() {
 
 function noteMorningEdition() {
   if (awaitingFrontPage(state)) {
-    remember(state, "morning-bulletin", "“Nine in ten say it’s time to move on.” I’ve seen that line before. They’ve put my report under the music. Seven replies.");
+    remember(state, "morning-bulletin", "“Nine in ten say it’s time to move on.” At East Trestle they put the hearing under a music contest. This morning it’s my report under Byte Barn Forever. Seven replies. Who put those words on Mira’s sheet?");
   }
 }
 
@@ -6657,7 +6658,7 @@ function openCaseNotes() {
     else if (data.get("part2") !== "m") status.textContent = "Which crew played the warning over the towers?";
     else {
       state.flags.river_road = true;
-      remember(state, "river-road", "Nell gave permission for a sound check. They played her voice over five towers. Thirteen families heard their neighbor ask them to turn on a light, so they did.");
+      remember(state, "river-road", "Nell gave permission for a sound check. They played her voice over five towers. The truck counted thirteen lights. Did anyone go back for number eight?");
       void saveState();
       dialog.close();
       navigate("web://archive.orbitnet.local/labs/home");
@@ -7888,6 +7889,10 @@ function render() {
       }))
     : [];
   const existingViewport = document.querySelector<HTMLElement>(".browser-viewport");
+  // A message or window change can rebuild Explorer while a player is comparing two records.
+  const openExhibits = new Set(renderedBrowserUrl === state.currentUrl && existingViewport
+    ? Array.from(existingViewport.querySelectorAll<HTMLElement>("[data-exhibit]:is([open],:checked)"), el => el.dataset.exhibit)
+    : []);
   if (existingViewport) {
     const caseId = existingViewport.querySelector<HTMLElement>("[data-case-unlock]")?.dataset.caseUnlock;
     const opened = (caseId && state.flags[MYSTERY_UNLOCK_FLAGS[caseId]]) ||
@@ -8001,6 +8006,18 @@ function render() {
   renderedBrowserUrl = state.currentUrl;
   const savedScrollTop = browserScrollPositions.get(state.currentUrl) ?? 0;
   const restoredViewport = document.querySelector<HTMLElement>(".browser-viewport");
+  restoredViewport?.querySelectorAll<HTMLDetailsElement | HTMLInputElement>("[data-exhibit]").forEach(control => {
+    if (control instanceof HTMLInputElement) {
+      control.checked = openExhibits.has(control.dataset.exhibit);
+      return;
+    }
+    control.open = openExhibits.has(control.dataset.exhibit);
+    control.querySelector("summary")?.addEventListener("click", () => {
+      requestAnimationFrame(() => {
+        if (control.open) control.scrollIntoView({block: "nearest"});
+      });
+    });
+  });
   if (restoredViewport) restoredViewport.scrollTop = savedScrollTop;
   const restoredChatTranscript = document.querySelector<HTMLElement>("#chat-transcript");
   if (restoredChatTranscript) {
@@ -8972,7 +8989,7 @@ function bindEvents() {
   document.querySelector("[data-copy-order]")?.addEventListener("click", () => {
     if (!state.flags.poll_order_copied) {
       state.flags.poll_order_copied = true;
-      remember(state, "poll-order", "Copied the campaign order. The label sent the songs. Orbit added the headline and used the code from the East Trestle test.");
+      remember(state, "poll-order", "The record company sent the music. C9 ordered 91.7 to drop the report and read the first line of Cue B from the federal test. People polled, zero. I’ve got both sheets for Mira.");
       void saveState();
     }
     openCaseNotes();
@@ -9062,6 +9079,10 @@ function bindEvents() {
       void saveState();
     }
     prepareFreshDesktopSession();
+    if (completedPhase === 4 && awaitingFrontPage(state)) {
+      openApp("browser");
+      return;
+    }
     if (completedPhase === 7) {
       openApp("browser");
       navigate(rollCall);
@@ -9900,7 +9921,7 @@ function bindEvents() {
     recordCase(state, caseId);
     registerStoryVisit(state.currentUrl);
     await saveState();
-    showNotification("Report opened. Case Notes has a copy of the damaged address.", 4500);
+    showNotification(caseFiles[caseId].update, 4500);
   }));
   document.querySelector<HTMLFormElement>("[data-continuity-login]")?.addEventListener("submit", async (event) => {
     event.preventDefault();

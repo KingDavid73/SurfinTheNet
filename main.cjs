@@ -1629,7 +1629,14 @@ function createWindow() {
           await capture("story-phase4-overnight.png");
           await wakeFromPhaseTransition(4);
 
-          await address("web://home");
+          if (!await win.webContents.executeJavaScript(`(() => {
+            const issue = document.querySelector('.directory-byte-barn-event');
+            const viewport = document.querySelector('.browser-viewport');
+            const line = issue?.querySelector('.breakfast-wire strong');
+            return line && viewport && line.getBoundingClientRect().top >= viewport.getBoundingClientRect().top &&
+              line.getBoundingClientRect().bottom <= viewport.getBoundingClientRect().bottom &&
+              !!viewport.querySelector('.wire-compare summary');
+          })()`)) throw new Error("Waking up should put Mira’s reused broadcast in view without manual navigation");
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.directory-byte-barn-event [data-nav="web://soundwave.zone/features/byte-barn-forever"]')) && !document.querySelector('.directory-incoming-event') && document.querySelector('.directory-byte-barn-event')?.textContent.includes('Continuity audit confirms account impersonation // 7 replies') && document.querySelector('.directory-byte-barn-event')?.textContent.includes('one-night Glasswater Expo festival')`)) {
             throw new Error("Post-reveal homepage did not bury the continuity report beneath the Byte Barn album and festival");
           }

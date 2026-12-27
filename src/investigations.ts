@@ -15,29 +15,32 @@ const notices = {
   morrow_five: {
     title: "REEL 2 / OWNER’S COPY",
     question: "Did twelve numbers wake five dead towers?",
-    request: "Ruth will let me copy the other side if I can show someone cut into the broadcast. Read the transcript. A game collector in the replies says he’s seen that sequence on a shipping label. — Abel",
+    request: "My tape club’s hunting for group ten. Ruth says she’ll turn her cassette over if we can show somebody cut into the broadcast. Check my transcript against the shipping label a game collector mentions in the replies. — Abel",
     route: '<button data-case-replies>Game collector ↓ See replies</button> Click a writer’s name to visit their site.',
     source: comet, exhibit: "Comet box",
     check: "Match the label to the numbers on either side of the middle splice.",
-    solved: "Ruth let me play the other side. Now I’m counting a different set of lights. — Abel"
+    update: "Please quit hunting for the missing number.",
+    solved: "I sent a correction to the tape club. Somebody cut that gap for us to find. Ruth’s boy kept the sheet from two trips down River Road. One house bothers me. — Abel"
   },
   glass_lake: {
     title: "FIELD REPORT / DRIVER’S CARBON",
     question: "One van sent back our whistle. Who sent it back a second time?",
-    request: "I can pull the driver’s copy if we know which crew had the van. The date washed off the station log. One of the neighbors caught the same lights on film. Can you match the pattern in the log to a print? — Sam",
+    request: "A driver says his radio kept talking after he pulled the aerial out. Which crew had the van? The date’s washed off the station log. Match the lights in the log to a neighbor’s photo and check the envelope. — Sam",
     route: `<button data-nav="${fieldLog}">Weather log &amp; contact sheet</button>`,
     source: porch, exhibit: "Porch photo",
     check: "Use the envelope to pick the crew and the last balloon call to set the clock.",
-    solved: "I’ve got the driver’s carbon. Listen to what he heard after he pulled the aerial out. — Sam"
+    update: "Three balloons. I owe the weather crew an apology.",
+    solved: "I took the landing arrows off my map. The driver let me put his carbon up. Try pulling the plug on the receiver. Greybridge sold Orbit the same trick. — Sam"
   },
   quiet_county: {
     title: "COUNTY FILE / INTERVIEW HELD FOR VERIFICATION",
-    question: "Who sent three letters that broke up a town meeting?",
-    request: "I’ve got a name. If I print it and these letters are fakes, she’ll be answering for them all her life. Check the wording against the county minutes, then track down the missing sheet on my file slip. — Cedar",
+    question: "Did three letters break up a town meeting?",
+    request: "I’m holding the newsletter. If I name her and these letters are fakes, she’ll be answering for them all her life. Check the wording against the county minutes, then track down the missing sheet on my file slip. — Cedar",
     route: `<button data-nav="${letters}">Three letters &amp; Cedar’s file slip</button>`,
     source: survey, exhibit: "Dock survey",
     check: "Check when the county first used each place name. Then decide what the survey proves.",
-    solved: "I pulled the accusation. One of the women on the phone list let me print her side. — Cedar"
+    update: "Correction to this week’s East Trestle story",
+    solved: "I pulled the accusation before the newsletter went out. Mrs. Dwyer gave me leave to print her name here with the interview. The phone list stays in my desk. — Cedar"
   }
 };
 
@@ -47,9 +50,9 @@ export function caseNotice(state: GameState, id: keyof typeof notices) {
   const seen = state.visited.includes(item.source);
   return `<section class="case-objective ${solved ? "case-complete" : ""}">
     <small>${solved ? "OPEN" : "LOCKED"} // ${item.title}</small>
-    <h2>${item.question}</h2>
+    <h2>${solved ? item.update : item.question}</h2>
     <p>${solved ? item.solved : item.request}</p>
-    ${solved ? '<button data-casebook>Compare reports in Case Notes</button>' : `
+    ${solved ? '<button data-casebook>Compare reports in Case Notes</button> Original post below.' : `
       ${seen ? `<button data-nav="${item.source}">Recheck · ${item.exhibit}</button> ${item.check}` : item.route}`}
   </section>`;
 }

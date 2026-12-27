@@ -8,6 +8,7 @@ interface File {
   board: string;
   questionAtStart: string;
   finding: string;
+  update: string;
   terminal: string;
   sources: Source[];
   lead: string;
@@ -22,7 +23,8 @@ const cabinet: Source = ["web://foldedwire.net/cabinet", "Cabinet B", "The paper
 export const files: Record<string, File> = {
   morrow_five: {
     questionAtStart: "Did a string of numbers switch five old towers on? Date the numbers separately from the tape.",
-    finding: "A flood drill. Someone added numbers to the web copy. The original has a woman named Nell asking people to switch on their porch lights. The county announcer got two lights. Nell got thirteen. The tape is marked GL-9.",
+    update: "Abel • I owe Ruth an apology. Turn the tape over and look at what her son counted.",
+    finding: "The numbers were spliced in years later. During the real drill the crew drove past fourteen houses twice. Two lights for the county announcer. Thirteen for Nell asking the same thing. Number eight stayed dark both times they passed. Tape GL-9.",
     name: "Morrow Five", board: "web://morrow-five.net/home", terminal: "web://morrow-five.net/decoded",
     sources: [
       ["web://morrow-five.net/transcript", "Abel’s transcript", "Count the spaces where a number belongs, including the silence. The same damaged number turns up three times."],
@@ -42,7 +44,8 @@ export const files: Record<string, File> = {
   },
   glass_lake: {
     questionAtStart: "Did something in the sky answer the station? Check the lights against the flight log, then follow the radio contractor.",
-    finding: "Three balloons account for the lights. The first reply came from a van. The second was an echo. The van could switch from live radio to a tape of Nell without anyone hearing the break. The crew sent that tape, GL-9, to Morrow. Orbit later bought a version that kept a shop online after its computer went dead.",
+    update: "Sam • The van lost the station. The driver could still hear somebody talking. Try the aerial.",
+    finding: "The photograph shows balloons. The whistles came from the van and a repeater. The driver lost the station and kept listening. A box had switched him to a tape of Nell, GL-9. Orbit bought the same trick for shops. A customer could get an answer from a computer that was off.",
     name: "Glass Lake", board: "web://glasslake-field.gov/home", terminal: "web://glasslake-field.gov/report",
     sources: [
       ["web://glasslake-field.gov/weather", "Field log", "Track the lamps and the radio separately. Who was out beyond the ridge when the signal came back?"],
@@ -62,7 +65,8 @@ export const files: Record<string, File> = {
   },
   quiet_county: {
     questionAtStart: "Could those letters have broken up the meetings? Date a sentence inside one. Check what the researchers actually collected.",
-    finding: "The sign in Letter B went up four years after the walkout. The survey is real. All fourteen households named Nell Dwyer. She agreed to record a line for one equipment check at Glass Lake. Her receipt says GL-9.",
+    update: "Cedar • You stopped me printing her name under those letters. She said I could show you the carbon.",
+    finding: "Letter B mentions a sign four years too early. Cedar pulled the accusation. Nell Dwyer gave the university a phone list to help people get to meetings. The researchers asked whose word would keep them home. All fourteen houses named Nell. Equipment check only, GL-9.",
     name: "Quiet County", board: "web://quiet-county.org/home", terminal: "web://quiet-county.org/case",
     sources: [
       ["web://quiet-county.org/letters", "Letter scans", "Which landmark could a reader in 1992 have recognized? Check the county minutes."],
@@ -115,7 +119,7 @@ function fileSheet(state: GameState, id: string, file: File) {
 function connection(state: GameState) {
   const has = (id: string) => state.discoveredMysteries.includes(id);
   const morrow = has("morrow_five"), glass = has("glass_lake"), quiet = has("quiet_county");
-  if (morrow && glass && quiet) return "Three GL-9s. Abel wants the power settings on Sam’s sheet. Sam wants to know who hired Nell. Cedar thinks the tape never left the van. I’ve got something each of them needs.";
+  if (morrow && glass && quiet) return "Abel’s looking for more power. Sam’s looking for a paid announcer. Cedar thinks the tape stayed in the van. Put the three GL-9 records together and all three of them have a correction to make.";
   if (morrow && glass) return "Abel blames better reception. Sam has the November settings. Same power, same volume, same words. Why would thirteen households listen to a woman Sam thinks was hired to read a line?";
   if (morrow && quiet) return "Cedar thinks the tape stayed in a van. Abel has Nell on a broadcast. Both copies say GL-9. Can I trace that reel from the sound check to the towers?";
   if (glass && quiet) return "Sam took Nell for a paid announcer. Cedar has her permission slip. One equipment check. Why does Sam’s log say a copy went on to Morrow Ridge?";
@@ -128,8 +132,11 @@ export function caseDebrief(state: GameState, id: string) {
   const file = files[id];
   if (!file || !state.discoveredMysteries.includes(id)) return "";
   const count = Object.keys(files).filter(key => state.discoveredMysteries.includes(key)).length;
+  const lead = state.storyPhase >= 4 ? "C9 dressed up the real GL-9 file to keep us looking. The people in those records had to live with the results." :
+    state.storyPhase >= 3 || state.flags.reports_compared ? "The three owners compared notes. The power stayed the same, Nell was a neighbor, and her tape went out over five towers." :
+    connection(state);
   return `<aside class="case-slip"><b>MY NOTES / ${file.name} &nbsp; • &nbsp; ${count} of 3 reports</b>
-    <p>${file.finding}</p><p>${state.storyPhase === 2 ? connection(state) : "The originals all came from the federal study on River Road. Somebody turned them into puzzles and sent us chasing the wrong story."}</p>
+    <p>${file.finding}</p><p>${lead}</p>
     <button data-casebook>${count === 3 && state.storyPhase === 2 ? "Fit the three reports together in Case Notes" : "Compare the records in Case Notes"}</button></aside>`;
 }
 
