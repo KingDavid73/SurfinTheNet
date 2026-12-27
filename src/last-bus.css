@@ -1,0 +1,483 @@
+.six {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 12px auto;
+  padding: 14px 20px;
+  font:
+    15px/1.45 Georgia,
+    serif;
+  background: #fff;
+  color: #161333;
+  text-align: left;
+}
+.six h1 {
+  margin: 4px 0 10px;
+  font:
+    bold 32px/1 Georgia,
+    serif;
+  color: inherit;
+}
+.six small {
+  font:
+    bold 12px "Courier New",
+    monospace;
+}
+.six button,
+.six select,
+.six-stub {
+  cursor: pointer;
+  background: #e1ded1;
+  color: #161640;
+  font:
+    bold 12px Tahoma,
+    sans-serif;
+  border: 2px outset white;
+  padding: 4px 7px;
+}
+.six button:active {
+  border-style: inset;
+}
+.six.missing {
+  font:
+    16px/1.5 "Times New Roman",
+    serif;
+  min-height: 260px;
+}
+.six.missing button {
+  font: inherit;
+  text-decoration: underline;
+  color: #0000c0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.six.missing pre {
+  font:
+    13px/2 "Courier New",
+    monospace;
+  overflow: auto;
+}
+.six.missing li {
+  margin-bottom: 9px;
+}
+.six .six-ring,
+.six footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0 0;
+}
+.six .six-ring button,
+.six-stub {
+  font:
+    bold 12px "Courier New",
+    monospace;
+  letter-spacing: 0.04em;
+  color: #ffe983;
+  background: #181648;
+  border: 3px outset #8d8ca9;
+}
+.six-stub .six-coach {
+  display: inline-block;
+  width: 42px;
+  vertical-align: middle;
+  margin-right: 9px;
+}
+.six.club,
+.six.night {
+  background: #13112b;
+  color: #fef1cc;
+  border: 5px ridge #9897ae;
+  font:
+    13px/1.5 Verdana,
+    sans-serif;
+}
+.six.club header {
+  text-align: center;
+}
+.six.club h1,
+.six.night h1 {
+  font: italic bold 40px Georgia;
+  color: #ffd479;
+  text-shadow: 2px 2px #bd3456;
+}
+.six.club section {
+  background: #ede4be;
+  color: #251a33;
+  border: 3px double #562c36;
+  padding: 9px 13px;
+  margin: 12px 0;
+}
+.six.club section p {
+  margin: 6px 0;
+}
+.six-street {
+  position: relative;
+  overflow: hidden;
+  height: 145px;
+  background:
+    radial-gradient(#ffdab6 1px, transparent 1px) 0 0/47px 29px,
+    linear-gradient(#121337 5%, #412957 42%, #d26971 75%, #331d38 75%);
+  border: 3px inset #b0a8a9;
+  isolation: isolate;
+}
+.six-street i {
+  position: absolute;
+  font: 42px/1 Georgia;
+  right: 7%;
+  top: 2px;
+  color: #fff19c;
+}
+.six-street > div {
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  height: 105px;
+  border-bottom: 6px solid #cd7f66;
+}
+.six-street b {
+  position: relative;
+  display: block;
+  background:
+    repeating-linear-gradient(90deg, #141331 0 9px, #f5a562 9px 17px, #141331 17px 26px) left bottom/100% 17px
+      no-repeat,
+    #171533;
+  width: 21%;
+  height: 54px;
+  padding-top: 4px;
+  color: #ffe77b;
+  border-top: 4px solid #c26d56;
+  font:
+    bold 18px/1.4 "Courier New",
+    monospace;
+  text-shadow: 0 0 6px #ff5470;
+  text-align: center;
+}
+.six-street b:nth-child(2) {
+  height: 75px;
+  color: #97ebff;
+  animation: six-flicker 4s steps(1) infinite;
+}
+.six-street b:nth-child(3) {
+  height: 45px;
+}
+.six-street b:last-child {
+  height: 62px;
+  color: #ff98bd;
+}
+.six-street .six-coach {
+  position: absolute;
+  width: 86px;
+  bottom: 7px;
+  left: 3%;
+  animation: six-run 12s steps(70) infinite;
+}
+@keyframes six-run {
+  0% {
+    left: -90px;
+  }
+  11%,
+  18% {
+    left: 5%;
+  }
+  32%,
+  42% {
+    left: 28%;
+  }
+  56%,
+  66% {
+    left: 54%;
+  }
+  80%,
+  91% {
+    left: 77%;
+  }
+  100% {
+    left: 101%;
+  }
+}
+@keyframes six-flicker {
+  30%,
+  34% {
+    color: #08404c;
+  }
+  32%,
+  36% {
+    color: #97ebff;
+  }
+}
+.six-tickets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.six-tickets button {
+  background: #ffcb95;
+  border: 2px dashed #391e36;
+  flex: 1 0 117px;
+  font:
+    12px/1.6 "Courier New",
+    monospace;
+}
+.six-tickets b {
+  display: block;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.six-tickets button:nth-child(even) {
+  background: #afe5e0;
+}
+.six button:hover,
+.six-stub:hover {
+  background: #ffefa2;
+  color: #41132c;
+}
+.six form label {
+  display: inline-block;
+  margin: 5px 0;
+}
+.six output {
+  display: block;
+  color: #84002c;
+  font-weight: bold;
+}
+.six.rex {
+  background: repeating-linear-gradient(90deg, #420915, #210613 24px);
+  color: #ffe9c0;
+  border: 5px ridge #bd8841;
+}
+.six.rex header {
+  text-align: center;
+  background: #ffecbc;
+  color: #48142c;
+  border: 5px dotted #ee9732;
+  padding: 8px;
+}
+.six.rex h1 {
+  font:
+    900 38px Impact,
+    serif;
+  letter-spacing: 0.12em;
+}
+.six .six-find {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px dashed;
+  background: #fff5d6;
+  color: #301535;
+}
+.six .six-find p:last-child {
+  font:
+    13px "Courier New",
+    monospace;
+  border-top: 1px dashed;
+  padding-top: 8px;
+  margin-bottom: 0;
+}
+.six-film {
+  display: grid;
+  justify-items: center;
+  background: #161119;
+  color: #eadbc1;
+  font: 48px/1.5 monospace;
+  margin: 0 0 8px;
+}
+.six-film b {
+  grid-area: 1/1;
+  animation: six-frame 0.7s steps(1) both;
+}
+.six-film b:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.six-film b:nth-child(3) {
+  animation-delay: 1.4s;
+}
+.six-film b:last-child {
+  animation: six-go 2.1s steps(1) both;
+}
+@keyframes six-frame {
+  0%,
+  100% {
+    visibility: hidden;
+  }
+  1% {
+    visibility: visible;
+  }
+}
+@keyframes six-go {
+  0% {
+    visibility: hidden;
+  }
+  100% {
+    visibility: visible;
+  }
+}
+.six.wash {
+  color: #10435a;
+  background: #b6f7f8;
+  border: 8px double #307790;
+  font-family: "Comic Sans MS", sans-serif;
+}
+.six.wash h1 {
+  color: #cf1972;
+  text-shadow: 2px 2px white;
+}
+.six-pockets {
+  display: flex;
+  gap: 10px;
+}
+.six-pockets details {
+  flex: 1;
+  text-align: center;
+  font: 13px/1.5 Verdana;
+}
+.six-pockets summary {
+  margin: auto;
+  background: #1a567d;
+  color: white;
+  border: 8px ridge #f4f4f4;
+  width: 66px;
+  border-radius: 50%;
+  font: 34px/64px Georgia;
+  list-style: none;
+  cursor: pointer;
+}
+.six.grill {
+  text-align: center;
+  background: #fcde9f;
+  color: #85222a;
+  border: 7px dotted #ad3537;
+}
+.six.grill h1 {
+  font: bold italic 41px Georgia;
+  text-shadow: 2px 2px white;
+}
+.six-check {
+  margin: 14px auto;
+  background: white;
+  color: #173871;
+  font:
+    15px/1.5 "Courier New",
+    monospace;
+  padding: 12px;
+  width: 190px;
+  text-align: left;
+  box-shadow: 3px 3px #be9b7b;
+  transform: rotate(-2deg);
+}
+.six.clock {
+  background: #111e16;
+  color: #c7ff99;
+  font:
+    15px/1.6 "Courier New",
+    monospace;
+  border: 4px ridge #939895;
+}
+.six.clock h1 {
+  color: #ffcd72;
+}
+.six.clock table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.six.clock :is(td, th) {
+  border: 1px solid #77a97a;
+  padding: 6px;
+}
+.six.night summary {
+  cursor: pointer;
+  background: repeating-linear-gradient(#b19175, #f4ddb9 8px, #624832 10px);
+  padding: 32px 0;
+  text-align: center;
+  font: bold 17px Tahoma;
+  color: #211328;
+}
+.six.night details[open] summary {
+  padding: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .six-street .six-coach,
+  .six-street b:nth-child(2),
+  .six-film b:last-child {
+    animation: none;
+  }
+  .six-film b:not(:last-child) {
+    display: none;
+  }
+}
+.six-street b button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 16px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-shadow: inherit;
+  border: 0;
+}
+.six-street b button:hover {
+  background: #ffa75540;
+  color: white;
+}
+.six-street .six-coach {
+  pointer-events: none;
+}
+.six-log output {
+  color: #ffe18b;
+  margin-top: 7px;
+}
+.six-check[data-six-find] {
+  cursor: pointer;
+}
+.six-light {
+  animation: six-sign 12s steps(1) infinite;
+}
+.six-street b:nth-child(2) span {
+  animation-name: six-second;
+}
+.six-street b:nth-child(3) span {
+  animation-name: six-third;
+}
+.six-street b:last-child span {
+  animation-name: six-last;
+}
+@keyframes six-sign {
+  0% {
+    opacity: 0.2;
+  }
+  11% {
+    opacity: 1;
+  }
+}
+@keyframes six-second {
+  0% {
+    opacity: 0.2;
+  }
+  32% {
+    opacity: 1;
+  }
+}
+@keyframes six-third {
+  0% {
+    opacity: 0.2;
+  }
+  56% {
+    opacity: 1;
+  }
+}
+@keyframes six-last {
+  0% {
+    opacity: 0.2;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .six-street b .six-light {
+    animation: none;
+  }
+}

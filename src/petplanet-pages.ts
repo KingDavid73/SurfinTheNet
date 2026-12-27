@@ -1,3 +1,5 @@
+import { memberLoop, toy } from "./grid-pets";
+import { jump } from "./homebrew";
 import type { PageComment, PageDefinition } from "./types";
 
 const PET_PLANET_URL = "web://orbitnet.local/zones/petplanet";
@@ -72,6 +74,7 @@ const petFlourish = (className: string) => {
       <summary><img src="${PET_ARCHIVE_GIFS.rabbit}" alt=""> unroll the Bun Brigade floor plan</summary>
       <div><span>ENTRANCE BOX</span><i>➜</i><span>PARSLEY COURT</span><i>➜</i><span>SECRET SIDE DOOR</span></div>
       <p>Maple planned the main route. Mochi added the side door during construction.</p>
+      <details><summary>What’s through the side door?</summary><p>The spare room. I had to knock on my own door with a bunch of parsley to get the deposit on the rug back.</p></details>
     </details>`;
   if (className === "hal-page") return `
     <section class="pet-page-flourish hal-telemetry">
@@ -91,6 +94,7 @@ ROUTE      UNPREDICTABLE</pre></details>
     <details class="pet-page-flourish sam-incident-file">
       <summary><img src="${PET_ARCHIVE_GIFS.skunk}" alt="Animated cartoon skunk"> UNSEAL INCIDENT REPORT 031</summary>
       <p><b>LOCATION:</b> cereal cabinet<br><b>MISSING:</b> one wooden spoon<br><b>SUSPECT:</b> asleep in floral bed<br><b>CASE STATUS:</b> extremely open</p>
+      <details><summary>Lift the cushion</summary><p>Three spoons and the spare latch. Iris says one of those spoons belongs to her. I’m going to need a description.</p></details>
     </details>`;
 };
 
@@ -215,6 +219,26 @@ const samComments: PageComment[] = [
   seed("sam-iris-1", SAM_URL, "skunkuncle_sam", "visitor", "Iguana_Iris", "Weird pet owners' meeting Friday? No demonstrations, no shoulder swaps.", "1999-11-03T19:34:00")
 ];
 
+// Each owner indexes the same three photos differently.
+const paths={
+  "carla-page": ["Staff room", "Timesheet", "Company portrait", "carla"],
+  "ray-page": ["Meet the team", "Play of the day", "Mud cam", "ray"],
+  "bea-page": ["House rules", "The tunnels", "Parsley court", "bea"],
+  "hal-page": ["NODE LIST", "TRIAL 14‑B", "CAM 02", "hal"],
+  "iris-page": ["Offstage", "Bask", "Dinner", "iris"],
+  "sam-page": ["Profile", "Scene", "Exhibit A", "sam"],
+} as const;
+
+function petNav(key:keyof typeof paths){
+ const [intro,feature,portrait,id]=paths[key];
+ return `<nav aria-label="Pet album" data-movie-after>
+   <button data-nav="${PET_PLANET_URL}">&lt; PET PLANET</button>
+   ${jump(key==="bea-page" || key==="hal-page"?".pet-member-facts":".pet-member-intro",intro)}
+   ${memberLoop(id)}
+   ${jump(".pet-member-feature",feature)}${jump(".pet-member-closeup",portrait)}
+ </nav>`;
+}
+
 const pageTemplate = ({
   className,
   eyebrow,
@@ -233,7 +257,7 @@ const pageTemplate = ({
   activityAlt,
   petAlt
 }: {
-  className: string;
+  className: keyof typeof paths;
   eyebrow: string;
   title: string;
   subtitle: string;
@@ -251,16 +275,17 @@ const pageTemplate = ({
   petAlt: string;
 }) => `
   <main class="page pet-member-page ${className}">
-    <header><small>${eyebrow}</small><h1>${title}</h1><p>${subtitle}</p></header>
-    <nav><button data-nav="${PET_PLANET_URL}">&lt; PET PLANET</button></nav>
-    ${petArchiveDecoration(className)}
+    <header>${className==="carla-page"?'<i aria-hidden="true" class="hb-cut hb-cat"></i>':""}<small>${eyebrow}</small><h1>${title}</h1><p>${subtitle}</p></header>
+    ${petNav(className)}
     ${petFlourish(className)}
-    ${petWebDecoration(className)}
-    <section class="pet-member-intro">${petImage(portrait, portraitAlt)}<div><h2>${introTitle}</h2><p>${intro}</p></div></section>
+    <div class="album-leaves">
+    <section class="pet-member-intro">${petImage(portrait, portraitAlt)}<div><h2>${introTitle}</h2><p data-life>${intro}</p></div></section>
     <section class="pet-member-feature">${petImage(activity, activityAlt)}<div><small>NEW PHOTO // NOVEMBER 1999</small><h2>${featureTitle}</h2><p>${feature}</p></div></section>
+    ${className==="carla-page"?toy("keyboard","LET BOOTS TYPE","Memo from the desk of Mr. Boots"):className==="hal-page"?toy("tube","TRACE WIDGET","01 → awaiting movement"):""}
     <section class="pet-member-facts"><article><b>01</b><h2>FAVORITE THING</h2><p>${facts[0]}</p></article><article><b>02</b><h2>STRANGEST HABIT</h2><p>${facts[1]}</p></article><article><b>03</b><h2>HOUSE RULE</h2><p>${facts[2]}</p></article></section>
-    <aside class="pet-member-closeup">${petImage(pet, petAlt)}<div><h2>OFFICIAL PET PORTRAIT</h2><p>${ownerNote}</p></div></aside>
-    <p class="pet-member-owner-note">Leave pet stories, questions, and respectful admiration below.</p>
+    <aside class="pet-member-closeup">${petImage(pet, petAlt)}<div><h2>${paths[className][2]}</h2><p data-life>${ownerNote}</p></div></aside>
+    </div>
+    <p class="pet-member-owner-note">${petArchiveDecoration(className)}Leave pet stories, questions, and respectful admiration below.${petWebDecoration(className)}</p>
   </main>`;
 
 export const petPlanetPages: Record<string, PageDefinition> = {
@@ -281,11 +306,11 @@ export const petPlanetPages: Record<string, PageDefinition> = {
       title: "MR. BOOTS OWNS THIS PAGE",
       subtitle: "I only type here when the management permits it.",
       introTitle: "MEET THE BOSS",
-      intro: "Mr. Boots is seven years old, eighteen pounds, and certain that every soft object was purchased for him. I am Carla, his typist, cook, and door attendant.",
+      intro: "I’m Carla. Mr. Boots is seven and weighs eighteen pounds. When I went back to work I left my good black skirt on the bed and came home to a perfect orange circle on it. Tuesday I put out a towel. Wednesday I put the skirt back. You should have seen him looking for it.",
       featureTitle: "THE GREAT KEYBOARD NAP",
       feature: "He discovered the warm computer keyboard and sent half an email to my sister. She says it was his most concise correspondence.",
       facts: ["Warm laundry, tuna water, and the exact chair somebody else intended to use.", "Sits outside closed doors, then loses interest the instant they open.", "Never move a sleeping cat unless you are prepared for a formal complaint."],
-      ownerNote: "Portrait taken after the towels came out of the dryer. The basket was unavailable for human laundry for two hours.",
+      ownerNote: `I sent this one to <button type="button" class="pen-link" data-nav="web://marcyflash.photo/home">Marcy</button> to ask what she’d charge to get the basket out of the picture. She offered to put the rest of the family in the basket.`,
       portrait: "carla-portrait",
       activity: "carla-activity",
       pet: "carla-pet",
@@ -311,11 +336,11 @@ export const petPlanetPages: Record<string, PageDefinition> = {
       title: "COMET'S BACKYARD ADVENTURE",
       subtitle: "One dog. One disc. Approximately nine thousand throws.",
       introTitle: "PLAYER TWO HAS FOUR PAWS",
-      intro: "I'm Ray and this is Comet, the fastest retriever on our street according to an extremely fair survey of me and Comet. He knows sit, stay, spin, and find whichever shoe Dad needs.",
+      intro: "Dad filmed a whole roll of Comet catching the disc and cut the dog’s head off in every single picture. Took the envelope back to the drugstore to complain and the girl said, Ray, look at the negatives. Anyway that’s why I’m lying on the grass in all the new ones.",
       featureTitle: "THE RED DISC RECORD",
       feature: "Comet caught eleven throws in a row. Throw twelve landed in the hedge and has been removed from the official statistics.",
       facts: ["The red flying disc, tennis balls, garden hoses, and anybody carrying toast.", "Enters the kiddie pool clean and exits somehow covered in mud.", "Dry dog before living-room victory lap. This rule is aspirational."],
-      ownerNote: "This was after the pool incident. Comet regretted nothing and the hose made everything worse.",
+      ownerNote: `<button type="button" class="pen-link" data-nav="web://petplanet.zone/users/catnapcarla/home">Carla</button> says the little splash on the left looks like Mr. Boots. DON’T TELL COMET. He’s been looking in there long enough.`,
       portrait: "ray-portrait",
       activity: "ray-activity",
       pet: "ray-pet",
@@ -341,11 +366,11 @@ export const petPlanetPages: Record<string, PageDefinition> = {
       title: "THE BUN BRIGADE BURROW",
       subtitle: "Maple + Mochi // architects, gardeners, professional loafs",
       introTitle: "TWO RABBITS, MANY OPINIONS",
-      intro: "Maple is brown, bold, and first to inspect everything. Mochi is white and gray, cautious, and usually correct. I'm Bea, provider of greens and rebuilder of cardboard property.",
+      intro: "I brought home a carton from the grocery and spent most of Sunday cutting little round windows in it. Maple went right in. Mochi sat outside with her nose through a window until I cut a second door. She likes to see a way out. So do I, actually. I always get the aisle at the movies. — Bea",
       featureTitle: "TUNNEL DISTRICT OPENS",
       feature: "Three boxes, four doors, one paper-towel bridge. Maple approved the doorway size. Mochi began an unlicensed side entrance.",
       facts: ["Parsley stems, willow toys, clean blankets, and boxes with at least two exits.", "Rearrange every folded towel into a less folded towel.", "Cords stay covered, greens stay fresh, and nobody gets picked up without warning."],
-      ownerNote: "Official parsley portrait. They ate the entire arrangement before I could take a second picture.",
+      ownerNote: `That parsley was from <button type="button" class="pen-link" data-nav="web://rosepatch.home/garden">Ruth’s garden</button>. She asked for a picture of it growing. Sorry Ruth.`,
       portrait: "bea-portrait",
       activity: "bea-activity",
       pet: "bea-pet",
@@ -371,11 +396,11 @@ export const petPlanetPages: Record<string, PageDefinition> = {
       title: "WIDGET'S TUBENET",
       subtitle: "Habitat telemetry for one very small systems administrator.",
       introTitle: "WELCOME TO THE NETWORK",
-      intro: "Widget is a golden Syrian hamster. I am Hal, habitat technician and data enthusiast. TubeNet currently contains seventeen modules, four junctions, and one resident who ignores the route map.",
+      intro: "TubeNet has seventeen modules. I numbered the junctions so I could record which way Widget went each night. My mother has been turning the whole thing around to dust under it. I have three weeks of excellent data on which side of the room the refrigerator is on.",
       featureTitle: "MAZE TRIAL 14-B",
       feature: "Widget reached the sunflower-seed chamber in forty-three seconds, paused to wash his face, then exited through a wall not intended as an exit.",
       facts: ["Sunflower seeds in moderation, cardboard tubes, quiet evenings, and defeating my predictions.", "Stores food in one module, bedding in another, and one mystery paper scrap in both.", "Widget sleeps during daylight. HamCam research hours respect the principal investigator."],
-      ownerNote: "Cheek-capacity trial ended when Widget achieved his personal objective and left the experiment.",
+      ownerNote: `I borrowed <button type="button" class="pen-link" data-nav="web://gamegrid.zone/users/modkitmaddy/home">Maddy’s</button> graph paper for the first layout. She mailed it back with a much shorter route to the sunflower seeds. Widget had already chewed one.`,
       portrait: "hal-portrait",
       activity: "hal-pet",
       pet: "hal-activity",
@@ -401,11 +426,11 @@ export const petPlanetPages: Record<string, PageDefinition> = {
       title: "GOMEZ",
       subtitle: "Ancient expression. Modern heat lamp. Surprisingly fussy salad.",
       introTitle: "NOT A BEGINNER'S DINOSAUR",
-      intro: "Gomez is a large green iguana with a calm disposition and a dramatic profile. I'm Iris. I built his climbing room, prepare his greens, and explain weekly that he is not interested in becoming somebody's shoulder accessory.",
+      intro: "I put a kitchen chair in Gomez’s room for visitors. The first week my aunt sat there with her purse on her lap, expecting the iguana to jump on her. Yesterday I found the two of them in there watching the rain. She’d taken her shoes off.",
       featureTitle: "BASKING STATUS: ABSOLUTE",
       feature: "Gomez spent the afternoon under his lamp, moved two inches, and stared through me. A productive reptile day.",
       facts: ["Warm branches, collard greens, quiet observation, and being taller than the furniture.", "Rejects one leaf from every bowl for reasons known only to him.", "Respect the tail, support the body, and never confuse stillness with permission."],
-      ownerNote: "Lunch was accepted after a six-minute inspection. The rejected leaf remains under review.",
+      ownerNote: `<button type="button" class="pen-link" data-nav="web://petplanet.zone/users/skunkunclesam/home">Sam</button> thought Gomez was asleep when he took this one. See the bit of green hanging out of his mouth? That leaf was whole when Sam went to get the camera.`,
       portrait: "iris-portrait",
       activity: "iris-activity",
       pet: "iris-pet",
@@ -431,11 +456,11 @@ export const petPlanetPages: Record<string, PageDefinition> = {
       title: "PEPPER'S CABINET PATROL",
       subtitle: "Domestic skunk. Amateur locksmith. Floral-bed enthusiast.",
       introTitle: "YES, PEPPER LIVES HERE",
-      intro: "Pepper is a legally kept domestic skunk, not a wild visitor and not a prank. I'm Sam. I provide supervised yard time, puzzle toys, secure cabinets, and explanations to every delivery person.",
+      intro: "Yes, Pepper is a domestic skunk and I have the papers. The fellow who delivers the newspaper used to fling it from the far curb. Now he walks up to the screen and reads her the baseball scores. In the winter I suppose I’ll have to start letting him in. — Sam",
       featureTitle: "CUPBOARD INSPECTION 31",
       feature: "Pepper opened the cereal cabinet, rejected the cereal, removed one wooden spoon, and went to sleep. Motive remains unclear.",
       facts: ["Dig boxes, puzzle feeders, clean towels, and any latch I have not improved yet.", "Carries wooden spoons into rooms where no spoon business is occurring.", "Never approach wild skunks. Pepper's life is unusual, supervised, and very specifically domestic."],
-      ownerNote: "Pepper selected this floral bed over three expensive alternatives. Pattern confidence recognizes pattern confidence.",
+      ownerNote: `<button type="button" class="pen-link" data-nav="web://petplanet.zone/users/iguanairis/home">Iris</button> made the cover out of an old dress. When I brought it home Pepper went straight to the pocket. There was a grocery list in there.`,
       portrait: "sam-portrait",
       activity: "sam-activity",
       pet: "sam-pet",

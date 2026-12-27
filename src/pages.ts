@@ -1,3 +1,17 @@
+import { desk } from "./night-mail";
+import { keepsake } from "./porch-radio";
+import { sticker } from "./curb-depot";
+import { memberLoop } from "./grid-pets";
+import { clip } from "./gif-bin";
+import { critter } from "./critters";
+import { spoolPages,spool,loose } from "./pagespool";
+import { tomorrowPages } from "./tomorrow";
+import { streetPages } from "./evening-street";
+import { roomPages } from "./roomcam";
+import { oldPages } from "./last-bus";
+import { memberPages, myUrl } from "./homepage";
+import { calendarPages } from "./calendar";
+import { reportPage, reportUrl } from "./aftermath";
 import type { GameState, PageDefinition } from "./types";
 import { kidsBusinessPages } from "./kids-business-pages";
 import { dealerPages } from "./dealer-pages";
@@ -28,6 +42,7 @@ import {
   newcomerPages,
   phaseTwoOddityPages
 } from "./newcomer-pages";
+import { shiftPages } from "./second-shift";
 import { BARNRAISERS_ZONE_URL, BYTE_BARN_BITES_ZONE_URL, FEUD_MEMBERS, RANDY_FIRST_URL, RANDY_ZONE_PAGES, revivalPages } from "./orbit-revival";
 
 const escapeHtml = (value: string) =>
@@ -223,7 +238,7 @@ const BYTE_BARN_COMMERCIAL_VIDEO = new URL(
   import.meta.url
 ).href;
 const byteBarnHeader = (detail: string) =>
-  `<header class="bytebarn-header"><div class="bytebarn-brand-lockup">${businessAsset("bytebarn-masthead-logo", "Byte Barn Computer Superstore logo")}</div><em>${detail}</em></header>`;
+  `<header class="bytebarn-header"><div class="bytebarn-brand-lockup">${businessAsset("bytebarn-masthead-logo", "Byte Barn Computer Superstore logo")}</div>${clip("screwloose")}<em>${detail}</em></header>`;
 const NAV_BUTTON_ASSETS: Record<string, string> = {
   "gamegrid-zone": new URL("../assets/images/navigation-buttons/gamegrid-zone.png", import.meta.url).href,
   "xtreme-zone": new URL("../assets/images/navigation-buttons/xtreme-zone.png", import.meta.url).href,
@@ -421,21 +436,21 @@ function randyZoneDirectoryCard(zoneId: string, state: GameState) {
 function zoneDirectoryBody(zoneId: string, state: GameState) {
   if (zoneId === "gamegrid") return `
     <section class="gamegrid-member-directory member-page-directory">
-      <header><span>SELECT A PLAYER</span><b>${gameGridMembers.filter((member) => !("minimumPhase" in member) || member.minimumPhase <= state.storyPhase).length} PAGES LOADED</b><span>INSERT COIN / CLICK</span></header>
+      <header><span>SELECT A PLAYER</span><b>${gameGridMembers.filter((member) => !("minimumPhase" in member) || member.minimumPhase <= state.storyPhase).length} PAGES LOADED</b><span>PICK A BADGE</span></header>
       ${randyZoneDirectoryCard(zoneId, state)}
-      <div>${gameGridMembers.filter((member) => !("minimumPhase" in member) || member.minimumPhase <= state.storyPhase).map((member) => `<button class="gamegrid-member-card member-${member.className}" data-nav="${member.url}">${gameGridPageBadge(member.className, `${member.handle}'s custom page badge`)}${member.className === "cardforge" || member.className === "minimarshal" || member.className === "bitbunker" ? "" : gameGridZoneArt(member.className, `${member.handle}'s margin sticker`)}${navButtonArt(member.className === "dex" ? "codedex" : member.className, `${member.handle}'s original page button`, "member-button-art")}<span><strong>${member.title}</strong><small>${member.description}</small><b>PLAYS: ${member.console}</b></span>${zoneAction("gamegrid", "LOAD<br>PAGE")}</button>`).join("")}</div>
+      <div>${gameGridMembers.filter((member) => !("minimumPhase" in member) || member.minimumPhase <= state.storyPhase).map((member) => `<button class="gamegrid-member-card member-${member.className}" data-nav="${member.url}">${memberLoop(member.className,true)}${gameGridPageBadge(member.className, `${member.handle}'s custom page badge`)}${member.className === "cardforge" || member.className === "minimarshal" || member.className === "bitbunker" ? "" : gameGridZoneArt(member.className, `${member.handle}'s margin sticker`)}${navButtonArt(member.className === "dex" ? "codedex" : member.className, `${member.handle}'s original page button`, "member-button-art")}<span><strong>${member.title}</strong><small>${member.description}</small><b>PLAYS: ${member.console}</b></span>${zoneAction("gamegrid", "LOAD<br>PAGE")}</button>`).join("")}</div>
     </section>`;
   if (zoneId === "xtreme") return `
     <section class="xtreme-member-directory member-page-directory">
       <header><span>THE RIDE WALL</span><b>${xtremeMembers.length} RIDERS / 0 HELMETS MISSING</b><span>CLICK A CREW PAGE</span></header>
       ${randyZoneDirectoryCard(zoneId, state)}
-      <div>${xtremeMembers.map((member) => `<button class="xtreme-member-card member-${member.className}" data-nav="${member.url}">${xtremePageBadge(member.className, `${member.handle}'s custom page badge`)}${xtremeZoneArt(member.className, `${member.discipline.toLowerCase()} margin sticker`)}${navButtonArt(member.className, `${member.handle}'s original page button`, "member-button-art")}<span><strong>${member.title}</strong><small>${member.description}</small><b>RIDES: ${member.discipline}</b></span>${zoneAction("xtreme", "DROP IN ›")}</button>`).join("")}</div>
+      <div>${xtremeMembers.map((member) => `<button class="xtreme-member-card member-${member.className}" data-nav="${member.url}">${sticker(member.className,true)}${xtremePageBadge(member.className, `${member.handle}'s custom page badge`)}${xtremeZoneArt(member.className, `${member.discipline.toLowerCase()} margin sticker`)}${navButtonArt(member.className, `${member.handle}'s original page button`, "member-button-art")}<span><strong>${member.title}</strong><small>${member.description}</small><b>RIDES: ${member.discipline}</b></span>${zoneAction("xtreme", "DROP IN ›")}</button>`).join("")}</div>
     </section>`;
   if (zoneId === "petplanet") return `
     <section class="petplanet-member-directory member-page-directory">
-      <header><span>NEIGHBOR PET PAGES</span><b>${petPlanetMembers.length} HAPPY HOMES</b><span>CLICK A PAWPRINT</span></header>
+      <header><span>NEIGHBOR PET PAGES</span><b>${petPlanetMembers.length} HAPPY HOMES</b><span>PICK A PET</span></header>
       ${randyZoneDirectoryCard(zoneId, state)}
-      <div>${petPlanetMembers.map((member) => `<button class="petplanet-member-card member-${member.className}" data-nav="${member.url}">${petPlanetPageBadge(member.className, `${member.handle}'s custom page badge`)}${petPlanetZoneArt(member.className, `${member.handle}'s margin snapshot`)}${navButtonArt(member.className === "hal" ? "pet-hal" : member.className, `${member.handle}'s original page button`, "member-button-art")}<span><strong>${member.title}</strong><small>${member.description}</small><b>PETS: ${member.pets}</b></span>${zoneAction("petplanet", "VISIT<br>HOME")}</button>`).join("")}</div>
+      <div>${petPlanetMembers.map((member) => `<button class="petplanet-member-card member-${member.className}" data-nav="${member.url}">${memberLoop(member.className,true)}${petPlanetPageBadge(member.className, `${member.handle}'s custom page badge`)}${petPlanetZoneArt(member.className, `${member.handle}'s margin snapshot`)}${navButtonArt(member.className === "hal" ? "pet-hal" : member.className, `${member.handle}'s original page button`, "member-button-art")}<span><strong>${member.title}</strong><small>${member.description}</small><b>PETS: ${member.pets}</b></span>${zoneAction("petplanet", "VISIT<br>HOME")}</button>`).join("")}</div>
     </section>`;
   if (zoneId === "fanverse") return `
     <section class="fandom-member-directory member-page-directory">
@@ -450,7 +465,7 @@ function zoneDirectoryBody(zoneId: string, state: GameState) {
     <section class="yesterday-member-directory member-page-directory">
       ${randyZoneDirectoryCard(zoneId, state)}
       <header><div><small>PERSONAL HOME PAGES // BEST VIEWED AT 800×600</small><h2>Yesterday Online Neighbors</h2></div><span>${yesterdayMembers.length} pages indexed (probably)</span></header>
-      <div>${yesterdayMembers.map((member) => `<button class="yesterday-member-card member-${member.className}" data-nav="${member.url}">${yesterdayPageBadge(member.className, `${member.handle}'s personal homepage badge`)}<img class="yesterday-card-gif" src="${yesterdayCardGif(member.className)}" alt="Decorative animated GIF">${navButtonArt(member.className === "hal" ? "old-hal" : member.className, `${member.handle}'s original homemade page button`, "member-button-art")}<span><strong>${member.title}</strong><small>${member.description}</small><b>TOPIC: ${member.interest}</b></span><em><img src="${YESTERDAY_ZONE_ART.enter}" alt="">CLICK<br>HERE!!!</em></button>`).join("")}</div>
+      <div>${yesterdayMembers.map((member) => `<button class="yesterday-member-card member-${member.className}" data-nav="${member.url}">${sticker(member.className,true)}${yesterdayPageBadge(member.className, `${member.handle}'s personal homepage badge`)}<img class="yesterday-card-gif" src="${yesterdayCardGif(member.className)}" alt="Decorative animated GIF">${navButtonArt(member.className === "hal" ? "old-hal" : member.className, `${member.handle}'s original homemade page button`, "member-button-art")}<span><strong>${member.title}</strong><small>${member.description}</small><b>TOPIC: ${member.interest}</b></span><em><img src="${YESTERDAY_ZONE_ART.enter}" alt="">CLICK<br>HERE!!!</em></button>`).join("")}</div>
       <footer><img src="${YESTERDAY_ZONE_ART.globe}" alt="Spinning globe"><img src="${YESTERDAY_ZONE_ART.arrow}" alt="Golden arrow"><img src="${YESTERDAY_ZONE_ART.construction}" alt="Under construction"><img src="${YESTERDAY_ZONE_ART.dancer}" alt="Dancing oddity"><img src="${YESTERDAY_ZONE_ART.mailbox}" alt="Mailbox"><b>THIS PAGE HAS BEEN VISITED ${yesterdayMembers.length * 86} TIMES</b></footer>
     </section>`;
   if (zoneId === "cozycommons") return `
@@ -458,8 +473,8 @@ function zoneDirectoryBody(zoneId: string, state: GameState) {
       <header><div><small>OLD TEA // SLOW PAGES</small><h2>Neighbors Around the Commons</h2></div><span>${cozyMembers.length + 1} garden gates listed</span></header>
       ${randyZoneDirectoryCard(zoneId, state)}
       <div>
-        <button class="cozy-member-card member-juniper" data-nav="web://rainbow.gdn/home">${cozyMemberBadge("juniper", "Juniper's handmade garden icon")}<span><strong>~* Rainbow Garden *~</strong><small>Juniper's scrapbook of flowers, scanner art, tiny poems, rainy radio, and her orange cat Modem.</small><b>PATCH: GARDENS &amp; JOURNALS</b></span><em class="cozy-visit-action">VISIT<br>GARDEN</em></button>
-        ${cozyMembers.map((member) => `<button class="cozy-member-card member-${member.className}" data-nav="${member.url}">${cozyMemberBadge(member.className, `${member.handle}'s handmade page icon`)}<span><strong>${member.title}</strong><small>${member.description}</small><b>PATCH: ${member.patch}</b></span><em class="cozy-visit-action">VISIT<br>HOME</em></button>`).join("")}
+        <button class="cozy-member-card member-juniper" data-nav="web://rainbow.gdn/home">${keepsake("juniper",true)}${cozyMemberBadge("juniper", "Juniper's handmade garden icon")}<span><strong>~* Rainbow Garden *~</strong><small>Juniper's scrapbook of flowers, scanner art, tiny poems, rainy radio, and her orange cat Modem.</small><b>PATCH: GARDENS &amp; JOURNALS</b></span><em class="cozy-visit-action">VISIT<br>GARDEN</em></button>
+        ${cozyMembers.map((member) => `<button class="cozy-member-card member-${member.className}" data-nav="${member.url}">${keepsake(member.className,true)}${cozyMemberBadge(member.className, `${member.handle}'s handmade page icon`)}<span><strong>${member.title}</strong><small>${member.description}</small><b>PATCH: ${member.patch}</b></span><em class="cozy-visit-action">VISIT<br>HOME</em></button>`).join("")}
         <aside class="cozy-abandoned-note"><b>WEB RING NOTICE</b><p>Several neighbors have not updated in a while. Broken counters and quiet guestbooks are normal. Please leave the porch light on.</p></aside>
       </div>
     </section>`;
@@ -508,7 +523,8 @@ const orbitZonePages = Object.fromEntries(ORBIT_ZONES.map((zone) => [zone.url, {
         <div><small>ORBITNET COMMUNITY ZONE // SPOILERS, SHRINES &amp; STRONG FEELINGS</small><h1>FAN<span>VERSE</span></h1><p>Fan art, tape trades, lore arguments, theories, bootlegs, and evidence that no fictional detail is ever too small to catalog.</p></div>
       </header>
       ${zoneDirectoryBody(zone.id, state)}
-      <footer>OrbitNet Community Services Â· Zone ID: FANVERSE Â· Last indexed 11/03/1999</footer>
+      <nav class="zone-network-nav"><button data-nav="web://home">⌂ OrbitNet Home</button>${zoneNavigation(state, zone.id)}</nav>
+      <footer>OrbitNet Community Services · Zone ID: FANVERSE · Last indexed 11/03/1999</footer>
     </main>` : zone.id === "petplanet" ? `
     <main class="page orbit-zone-page zone-petplanet petplanet-zone-home">
       <header class="petplanet-zone-hero">
@@ -517,7 +533,8 @@ const orbitZonePages = Object.fromEntries(ORBIT_ZONES.map((zone) => [zone.url, {
         <div><small>ORBITNET COMMUNITY ZONE // GOOD PETS WELCOME</small><h1>Pet <i>Planet</i></h1><p>Snapshots, stories, questionable pet advice, and an unreasonable amount of evidence that every animal is the best animal.</p></div>
       </header>
       ${zoneDirectoryBody(zone.id, state)}
-      <footer>OrbitNet Community Services Â· Zone ID: PETPLANET Â· Last indexed 11/03/1999</footer>
+      <nav class="zone-network-nav"><button data-nav="web://home">⌂ OrbitNet Home</button>${zoneNavigation(state, zone.id)}</nav>
+      <footer>OrbitNet Community Services · Zone ID: PETPLANET · Last indexed 11/03/1999</footer>
     </main>` : zone.id === "gamegrid" ? `
     <main class="page orbit-zone-page zone-gamegrid gamegrid-zone-home">
       <header class="gamegrid-zone-hero">
@@ -525,7 +542,8 @@ const orbitZonePages = Object.fromEntries(ORBIT_ZONES.map((zone) => [zone.url, {
         <div><small>ORBITNET COMMUNITY ZONE // NO STRATEGY GUIDES REQUIRED</small><h1>GAME <i>GRID</i></h1><p>Arcade regulars, couch co-op experts, modders, and people who definitely found that secret room first.</p></div>
       </header>
       ${zoneDirectoryBody(zone.id, state)}
-      <footer>OrbitNet Community Services Â· Zone ID: GAMEGRID Â· Last indexed 11/03/1999</footer>
+      <nav class="zone-network-nav"><button data-nav="web://home">⌂ OrbitNet Home</button>${zoneNavigation(state, zone.id)}</nav>
+      <footer>OrbitNet Community Services · Zone ID: GAMEGRID · Last indexed 11/03/1999</footer>
     </main>` : zone.id === "xtreme" ? `
     <main class="page orbit-zone-page zone-xtreme xtreme-zone-home">
       <header class="xtreme-zone-hero">
@@ -533,6 +551,7 @@ const orbitZonePages = Object.fromEntries(ORBIT_ZONES.map((zone) => [zone.url, {
         <div><small>ORBITNET COMMUNITY ZONE // BUILT BY THE CREW</small><h1>X-TREME <i>EDGE</i></h1><p>Local riders, scraped knees, bad ramps, and too much confidence. Pick a page and drop in.</p></div>
       </header>
       ${zoneDirectoryBody(zone.id, state)}
+      <nav class="zone-network-nav"><button data-nav="web://home">⌂ OrbitNet Home</button>${zoneNavigation(state, zone.id)}</nav>
       <footer>OrbitNet Community Services · Zone ID: XTREME · Last indexed 11/03/1999</footer>
     </main>` : zone.id === "backchannel" ? `
     <main class="page orbit-zone-page zone-backchannel backchannel-zone-home">
@@ -548,6 +567,7 @@ const orbitZonePages = Object.fromEntries(ORBIT_ZONES.map((zone) => [zone.url, {
       </header>
       <div class="backchannel-alert-strip"><img src="${BACKCHANNEL_GIFS.antenna}" alt="Animated antenna"><marquee scrollamount="5">WARNING: new nodes may be hiding in plain sight // compare clocks // archive first // do not trust an address just because it answers //</marquee><img src="${BACKCHANNEL_GIFS.ravenOrbit}" alt="Animated orbiting raven"></div>
       ${zoneDirectoryBody(zone.id, state)}
+      <nav class="zone-network-nav"><button data-nav="web://home">⌂ OrbitNet Home</button>${zoneNavigation(state, zone.id)}</nav>
       <footer><img src="${BACKCHANNEL_ART.dish}" alt=""> ORBITNET COMMUNITY SERVICES // BACKCHANNEL RING // THIS PAGE IS PROBABLY WATCHED <img src="${BACKCHANNEL_ART.eye}" alt=""></footer>
     </main>` : zone.id === "newcomers" ? `
     <main class="page orbit-zone-page zone-newcomers newcomers-zone-home">
@@ -562,6 +582,7 @@ const orbitZonePages = Object.fromEntries(ORBIT_ZONES.map((zone) => [zone.url, {
       </header>
       <div class="newcomers-alert-strip"><img src="${NEWCOMER_ZONE_ART.enter}" alt=""><marquee scrollamount="5">NEW ACCOUNTS DETECTED // WHO SENT YOU? // POST YOUR WEIRDEST FIND // REMEMBER TO SAVE THE GOOD LINKS //</marquee><img src="${NEWCOMER_ZONE_ART.lily}" alt=""></div>
       ${zoneDirectoryBody(zone.id, state)}
+      <nav class="zone-network-nav"><button data-nav="web://home">⌂ OrbitNet Home</button>${zoneNavigation(state, zone.id)}</nav>
       <footer><img src="${NEWCOMER_ZONE_ART.rayna}" alt=""> NEWBIE NEBULA // 5 FIRST PAGES // WELCOME, PROBABLY <img src="${NEWCOMER_ZONE_ART.zack}" alt=""></footer>
     </main>` : `
     <main class="page orbit-zone-page zone-${zone.id} ${zone.id === "yesterday" ? "yesterday-zone-home" : ""}">
@@ -580,6 +601,13 @@ const orbitZonePages = Object.fromEntries(ORBIT_ZONES.map((zone) => [zone.url, {
 } satisfies PageDefinition]));
 
 export const pages: Record<string, PageDefinition> = {
+  ...spoolPages,
+  ...tomorrowPages,
+  ...streetPages,
+  ...roomPages,
+  ...oldPages,
+  ...memberPages,
+  ...calendarPages,
   ...kidsBusinessPages,
   ...dealerPages,
   ...fillerBusinessPages,
@@ -592,6 +620,7 @@ export const pages: Record<string, PageDefinition> = {
   ...yesterdayPages,
   ...cozyPages,
   ...mysteryPages,
+  [reportUrl]: reportPage,
   ...rumorPages,
   ...legacyFragmentPages,
   ...coreCharacterPages,
@@ -599,6 +628,7 @@ export const pages: Record<string, PageDefinition> = {
   ...phaseTwoOddityPages,
   ...soundwavePages,
   ...revivalPages,
+  ...shiftPages,
   "web://home": {
     url: "web://home",
     title: "OrbitNet Directory",
@@ -615,23 +645,27 @@ export const pages: Record<string, PageDefinition> = {
           <img class="orbit-corp-globe" src="${ORBIT_HOME_ART.globe}" alt="OrbitNet globe">
           <div><small>ORBIT SYSTEMS NETWORK SERVICES // ONLINE SINCE 1995</small><h1><b>ORBIT</b><i>NET</i></h1><p>Your communities, your people, your corner of the Information Superhighway.</p></div>
         </header>
-        <section class="orbit-corporate-tools" aria-label="OrbitNet services"><button type="button" data-open="mail"><img src="${ORBIT_HOME_ART.mail}" alt=""><b>ORBIT MAIL</b><small>Messages &amp; replies</small></button><button type="button" data-open="files"><img src="${ORBIT_HOME_ART.downloads}" alt=""><b>MY FILES</b><small>Downloads &amp; saved pages</small></button><button type="button" data-home-guide><img src="${ORBIT_HOME_ART.guide}" alt=""><b>NETWORK GUIDE</b><small>Browse communities &amp; helpful links</small></button><button type="button" ${state.flags.orbit_pal_installed ? "data-open=\"helper\"" : "data-download-helper"}><img src="${ORBIT_HOME_ART.help}" alt=""><b>NEED HELP?</b><small>${state.flags.orbit_pal_installed ? "Talk to Orbit Pal" : "Download Orbit Pal"}</small></button></section>
-        <header class="directory-logo"><span>ORBIT</span><b>NET</b></header>
-        <p class="directory-tagline">${availableZones(state).length} communities. Thousands of interests. One friendly corner of the Information Superhighway!</p>
-        <form class="search-box orbit-search-form"><input name="query" placeholder="Search pages, people, and phrases..." aria-label="Search OrbitNet"><button>Search</button></form>
         ${state.storyPhase >= 4 ? `<section class="directory-byte-barn-event">
           <img src="${BYTE_BARN_CAMPAIGN_THUMB}" alt="Byte Barn Forever album cover">
-          <div><small>BREAKING // BIGGEST TRAFFIC DAY IN ORBIT HISTORY</small><h1>BYTE BARN FOREVER</h1><p>Ten major artists remade one forgotten computer-store jingle. The CD is live—and all ten acts will perform at the one-night Glasswater Expo festival.</p><em>Other network news: Continuity audit confirms account impersonation // 7 replies</em></div>
+          <div><small>POPULAR NOW // Thousands of replies</small><h1>BYTE BARN FOREVER</h1><strong>${state.flags.radio_correction ? "CORRECTION • We ran a poll result without asking anyone." : "Nine in ten say it’s time to move on."}</strong><p>Ten major artists remade one forgotten computer-store jingle. The CD is live—and all ten acts will perform at the one-night Glasswater Expo festival.</p></div>
           <button data-nav="${BYTE_BARN_COMPILATION_URL}">ALBUM + FESTIVAL &rsaquo;</button>
+          <button class="directory-audit-link" data-nav="${reportUrl}">${state.flags.radio_correction ? "Member vote • Read the new rules on borrowed names" : "Continuity audit confirms account impersonation // 7 replies"} &rsaquo;</button>
         </section>`
           : state.storyPhase >= 3 ? `<section class="directory-incoming-event">
             <div class="incoming-signal-orb"><i></i><b>10</b></div>
             <div><small>PAID NETWORK ANNOUNCEMENT // SIGNAL LOCKED</small><h1>SOMETHING LOUD IS COMING</h1><p>One source. Ten signals. Full transmission pending final clearance.</p></div>
             <button data-nav="${BYTE_BARN_TEASER_URL}">OPEN COUNTDOWN &rsaquo;</button>
           </section>` : ""}
+        <section class="orbit-corporate-tools" aria-label="OrbitNet services"><button type="button" data-open="mail"><img src="${ORBIT_HOME_ART.mail}" alt=""><b>ORBIT MAIL</b><small>Messages &amp; replies</small></button><button type="button" data-open="files"><img src="${ORBIT_HOME_ART.downloads}" alt=""><b>MY FILES</b><small>Downloads &amp; saved pages</small></button><button type="button" data-home-guide><img src="${ORBIT_HOME_ART.guide}" alt=""><b>NETWORK GUIDE</b><small>Browse communities &amp; helpful links</small></button><button type="button" ${state.flags.orbit_pal_installed ? "data-open=\"helper\"" : "data-download-helper"}><img src="${ORBIT_HOME_ART.help}" alt=""><b>NEED HELP?</b><small>${state.flags.orbit_pal_installed ? "Talk to Orbit Pal" : "Download Orbit Pal"}</small></button></section>
+        <header class="directory-logo"><span>ORBIT</span><b>NET</b></header>
+        <p class="directory-tagline">${availableZones(state).length} communities. Thousands of interests. One friendly corner of the Information Superhighway!</p>
+        <form class="search-box orbit-search-form"><input name="query" placeholder="Search pages, people, and phrases..." aria-label="Search OrbitNet"><button>Search</button></form>
+        ${state.storyPhase === 4 && !state.flags.radio_correction ? '<div class="orbit-bulletin">91.7 FM / Mira’s holding a slot for you. Send her two records when you’re ready. <button data-casebook>Open Case Notes</button></div>' : ""}
+        <aside class="ps-stamp"><b>Bellwater Library</b> &nbsp; <button data-nav="${spool}">PageSpool • Old web pages</button> | <button data-nav="${loose}">Loose Ends • Message board</button></aside>
+        <div data-local-bulletin></div>
         <section class="zone-directory-intro"><div><small>START EXPLORING</small><h1>Choose Your Community</h1></div><p>Every OrbitNet member page belongs to a neighborhood. Pick a zone or search the entire network.</p></section>
         <section class="zone-directory-grid">
-          ${availableZones(state).map((zone) => `<button class="zone-directory-card zone-${zone.id}" data-nav="${zone.url}">${navButtonArt(`${zone.id}-zone`, `${zone.title} community button`, "zone-card-art")}<span class="zone-card-copy"><strong>${zone.title}</strong><small>${zone.tagline}</small></span><b>ENTER ZONE ›</b></button>`).join("")}
+          ${availableZones(state).map((zone) => `<button class="zone-directory-card zone-${zone.id}" data-nav="${zone.url}">${NAV_BUTTON_ASSETS[`${zone.id}-zone`] ? navButtonArt(`${zone.id}-zone`, `${zone.title} community button`, "zone-card-art") : `<span class="zone-card-art zone-card-badge" aria-hidden="true">${zone.badge}</span>`}<span class="zone-card-copy"><strong>${zone.title}</strong><small>${zone.tagline}</small></span><b>ENTER ZONE ›</b></button>`).join("")}
         </section>
         <section class="orbit-pal-promo">
           <div class="orbit-pal-mini" aria-hidden="true"></div>
@@ -661,15 +695,19 @@ export const pages: Record<string, PageDefinition> = {
       createdAt: "1999-11-02T22:41:00",
       revealAfterVisit: 0
     }],
-    render: () => `
+    render: (state) => `
       <main class="page rainbow-page rainbow-garden-page">
         <header class="rainbow-masthead">
           ${rainbowHandmade("rainbow", "A crayon rainbow cutout")}${rainbowHandmade("sun", "A smiling hand-drawn sun")}${rainbowHandmade("sparkles", "Scanned pastel sparkles")}
-          <div class="sparkles">* . o . * . o . *</div><small>JUNIPER'S SCRAPBOOK / PLANTS / SMALL WEATHER</small>
+          ${clip("wildflowers")}<small>JUNIPER'S SCRAPBOOK / PLANTS / SMALL WEATHER</small>
           <h1>Rainbow <i>Garden</i></h1>
           <marquee scrollamount="3">~ welcome, web traveler! mind the seedlings and please do not feed Modem after midnight ~</marquee>
         </header>
-        <div class="rainbow-home-grid">
+        ${state.storyPhase === 1 ? `<aside class="garden-call">
+          <b>Has anybody else had a call from their own house?</b> Dad says I dreamed it. Modem heard the first click before I did. I put the time under the picture in <button data-nav="web://rainbow.gdn/modem">Cat Corner</button>.
+          <br>Raven, please take that thing about your password out of my <button data-nav="web://rainbow.gdn/guestbook">guestbook</button>. Dad reads this.
+        </aside>` : ""}
+        <div class="rainbow-home-grid" data-movie-after>
           <section class="garden-feature">
             <div class="garden-photo">${rainbowHandmade("flower", "A crayon flower sticker")}${rainbowHandmade("butterfly", "A handmade butterfly sticker")}${finalPageArt("juniper-garden", "A slightly blurry snapshot of Juniper's last orange and yellow marigolds before frost")}<img class="garden-rose-gif" src="${RAINBOW_GARDEN_ART.rose}" alt="Tiny animated blooming rose GIF"><span>the last marigolds before frost</span></div>
             <article class="garden-update">${rainbowHandmade("pressed", "A scanned pressed flower") }<small>GARDEN LOG // NOV. 3</small><h2>Hello from my little patch of the web!</h2><p>I made this place for drawings, tiny poems, plant notes, and an unreasonable number of pictures of my cat, <b>Modem</b>.</p><blockquote>the rain taps the glass<br>the modem answers softly<br>someone else is there</blockquote><details class="rainbow-seed-drawer"><summary>open the seed drawer</summary><p>Inside: a moonflower packet, a library receipt, and three perfect seeds that Juniper is saving until spring.</p></details></article>
@@ -677,8 +715,8 @@ export const pages: Record<string, PageDefinition> = {
           <aside class="rainbow-sidebar">
             ${rainbowHandmade("watering", "A homemade watering can") }<h2>Garden Paths</h2>
             <nav class="page-links">
-              <button data-nav="web://rainbow.gdn/about"><b>ME + MODEM</b><small>who maintains this mess?</small></button>
               <button data-nav="web://rainbow.gdn/modem"><b>CAT CORNER</b><small>daily schedule & evidence</small></button>
+              <button data-nav="web://rainbow.gdn/about"><b>ME + MODEM</b><small>my profile &amp; birthday</small></button>
               <button data-nav="web://rainbow.gdn/scrapbook"><b>PRESSED BOOK</b><small>flowers, scraps & folded notes</small></button>
               <button data-nav="web://rainbow.gdn/guestbook"><b>GUESTBOOK</b><small>leave muddy footprints</small></button>
               <button data-nav="web://nightsignal.net/home"><b>NIGHT SIGNAL</b><small>Mira's very cool radio page</small></button>
@@ -686,6 +724,7 @@ export const pages: Record<string, PageDefinition> = {
             <div class="seed-swap">${rainbowHandmade("seedpacket", "A hand-scanned seed packet") }<b>VIRTUAL SEED SWAP</b><p>Currently offering: moonflower, marigold, and one mystery envelope Dad says not to open indoors.</p></div>
           </aside>
         </div>
+        <div class="seed-share">${keepsake("juniper")}<button>plant a mystery seed</button><output aria-live="polite">my windowsill simulator v.1 • no waiting for spring</output></div>
         <section class="rainbow-windowsill"><div>${rainbowHandmade("seedling", "A potted seedling") }<p><b>WINDOWSILL STATUS</b><span>three sprouts / one mystery leaf</span></p></div><div>${rainbowHandmade("paw", "A cat paw print") }<p><b>MODEM'S REPORT</b><span>sat on the keyboard. no regrets.</span></p></div><div>${rainbowHandmade("map", "A doodled garden map") }<p><b>RAIN MAP</b><span>muddy path → radio window → tea</span></p></div><img src="${RAINBOW_GARDEN_ART.butterfly}" alt="Animated pink butterfly GIF"></section>
         <div class="contact-strip rainbow-contact"><span>Want to say something privately?</span><button data-email-owner="juniper_gdn">Email Juniper</button></div>
         <footer><span>Best viewed at 800x600</span><b>Member of the Cozy Corners Web Ring</b><span>Made with Notepad</span></footer>
@@ -697,14 +736,15 @@ export const pages: Record<string, PageDefinition> = {
     site: "rainbow",
     ownerId: "juniper_gdn",
     summary: "Juniper introduces herself, her cat Modem, her scanner art hobby, and a strange voice she hears beneath 91.7 FM.",
-    render: () => `
+    render: (state) => `
       <main class="page rainbow-page about-page">
-        <header class="rainbow-subhead"><small>YOU ARE HERE: /ABOUT/ME.HTML</small><h1>About the Webmaster</h1></header>
+        <header class="rainbow-subhead"><small>YOU ARE HERE: /ABOUT/ME.HTML</small><h1>About the Webmaster</h1>${clip("pearls")}</header>
         <div class="profile-layout">
           <div class="juniper-polaroid">${finalPageArt("juniper-and-modem", "An awkward snapshot of Juniper holding her orange cat Modem, with a thumb at the edge")}<span>taken by Dad, thumb cropped out</span></div>
           <section class="juniper-profile">
             <h2>Juniper, age 23</h2>
             <dl><div><dt>BIRTHDAY</dt><dd>June 14 (Raven forgot once and now has a “system”)</dd></div><div><dt>LIKES</dt><dd>gardening, scanner art, rainy radio, cinnamon tea</dd></div><div><dt>DISLIKES</dt><dd>broken links, olives, chain email, wet socks</dd></div><div><dt>WEB SKILLS</dt><dd>HTML, image maps (almost), turning it off and on</dd></div></dl>
+            ${state.visited.includes("web://raven.web/vault") && !state.flags.darkraven_vault_unlocked ? '<button class="text-link" data-nav="web://raven.web/vault">Try Raven’s “system” again</button>' : ""}
             <div class="currently-box"><b>CURRENTLY...</b><p>reading: <i>The Orchard at Dusk</i><br>listening: 91.7 FM<br>growing: moonflowers in the kitchen</p></div>
           </section>
         </div>
@@ -720,14 +760,14 @@ export const pages: Record<string, PageDefinition> = {
     summary: "A shrine to Juniper's orange cat Modem, including his daily schedule and a blurry picture of him staring at the phone jack.",
     render: () => `
       <main class="page rainbow-page cat-page">
-        <header class="cat-corner-header"><span>=^..^=</span><div><small>THE OFFICIAL SHRINE</small><h1>Modem's Cat Corner</h1></div><span>=^..^=</span></header>
+        <header class="cat-corner-header"><div><small>THE OFFICIAL SHRINE</small><h1>Modem's Cat Corner</h1></div>${clip("dialtone")}</header>
         <div class="cat-corner-grid">
           <div class="modem-photo">${finalPageArt("modem-phone-jack", "Juniper's orange cat Modem staring suspiciously at a beige telephone jack")}<b>SUBJECT: MODEM</b><small>orange / loud / denies everything</small></div>
+          <article class="cat-news"><small>BREAKING CAT NEWS</small><h2>Modem knows something.</h2><p>Last night he went straight to the phone jack when I shut the computer off. A minute later the phone rang once. Same thing Monday. I’d like somebody to explain to him that we pay by the minute.</p><p>${clip("pointer")} Mira asked for the caller ID. I wrote it under Dad’s photo &rarr; <button class="text-link" data-nav="web://rainbow.gdn/old/phonejack.html">phonejack_2.htm</button></p></article>
           <section class="modem-dossier">
             <h2>Daily Transmission Schedule</h2>
-            <ol><li><b>6:04</b> breakfast alarm</li><li><b>8:30</b> window surveillance</li><li><b>11:17</b> phone-jack inspection</li><li><b>13:00</b> nap (classified)</li><li><b>18:02</b> hallway sprint</li><li><b>23:17</b> keyboard assistance</li></ol>
+            <ol><li><b>6:04</b> breakfast alarm</li><li><b>8:30</b> window surveillance</li><li><b>11:17</b> steal Dad’s chair</li><li><b>13:00</b> nap (classified)</li><li><b>18:02</b> hallway sprint</li><li><b>23:17</b> inspect phone jack</li></ol>
           </section>
-          <article class="cat-news"><small>BREAKING CAT NEWS</small><h2>Modem knows something.</h2><p>Last night he stared at the phone jack for twenty minutes before the modem rang. Cats know more than they admit!!!</p><p class="tiny-old-link">old camera test: <button class="text-link" data-nav="web://rainbow.gdn/old/phonejack.html">phonejack_2.htm</button></p></article>
           <aside class="cat-poll"><b>MODEM'S FAVORITES</b><p>Box: printer paper<br>Toy: receipt<br>Food: yours<br>Enemy: downstairs vacuum</p></aside>
         </div>
         <nav class="rainbow-bottom-nav"><button data-nav="web://rainbow.gdn/about">&lt; About Juniper</button><button data-nav="web://rainbow.gdn/home">Garden Home</button></nav>
@@ -745,9 +785,10 @@ export const pages: Record<string, PageDefinition> = {
     render: () => `
       <main class="page rainbow-page old-page">
         <h2>camera test please ignore</h2>
-        ${finalPageArt("phone-jack-closeup", "A blurry early digital-camera test photo of a beige telephone jack with Modem in the foreground")}
+        <figure class="dad-cam">${finalPageArt("phone-jack-closeup", "A blurry early digital-camera test photo of a beige telephone jack with Modem in the foreground")}<figcaption>DSC00002.JPG</figcaption></figure>
         <p>trying dad's digital camera. this is where Modem keeps staring.</p>
-        <p><small>note to self: incoming call log says 000-0000 at 11:17 again. probably broken?</small></p>
+        <p><small>11/02, 11:17 PM. 000-0000 again. I picked up fast enough this time. Two little clicks, then I heard my own voice saying “leave it after the beep.” Dad threw that answering machine away last spring.</small></p>
+        <p>I used that same recording for my old Orbit voice greeting. <button class="text-link" data-nav="web://nightsignal.net/fieldlog">Mira was still at the station</button>. Her end of the call sounds different.</p>
         <button class="text-link" data-nav="web://rainbow.gdn/home">← home</button>
       </main>`
   },
@@ -761,12 +802,13 @@ export const pages: Record<string, PageDefinition> = {
       const entries = state.guestbookEntries["rainbow"] ?? [];
       const signed = Boolean(state.flags.rainbow_guestbook_signed);
       return `<main class="page rainbow-page guestbook-page">
-        <h1>Rainbow Guestbook</h1>
+        <h1>${clip("ghostwriter")} Rainbow Guestbook</h1>
         <div class="guestbook-signatures">
-          <p><b>Mira_917:</b> Your cat picture is enormous. I love it. P.S. archive password is still <code>ORBIT</code>.</p>
-          <p><b>xX_DarkRaven_Xx:</b> nice site. visit mine when it is done.</p>
+          <p><b>Mira_917:</b> your cat took six minutes to load. worth it. check your caller ID for last night? i need the exact minute.</p>
+          <p><b>xX_DarkRaven_Xx:</b> i owe you a birthday card. i’ve made it physically impossible to forget the date again. <button class="text-link" data-nav="web://raven.web/home">see my new security system</button></p>
+          <p><b>Juniper:</b> if it’s that date, Raven, it’s right there on <button class="text-link" data-nav="web://rainbow.gdn/about">Me + Modem</button>. at least tell me you didn’t use it for the Black File.</p>
           <p><b>GardenerDad:</b> Please call your father.</p>
-          ${entries.map((entry) => `<p class="player-signature"><b>${escapeHtml(entry.author)}:</b> ${escapeHtml(entry.text)}</p>`).join("")}
+          ${entries.map((entry) => `<p class="player-signature">${state.homepage && entry.author===state.playerName ? `<button data-nav="${myUrl}">${escapeHtml(entry.author)}</button>` : `<b>${escapeHtml(entry.author)}</b>`}: ${escapeHtml(entry.text)}</p>`).join("")}
         </div>
         ${signed
           ? `<p class="guestbook-thanks">Thanks for signing! Your message is now part of the guestbook.</p>`
@@ -789,16 +831,17 @@ export const pages: Record<string, PageDefinition> = {
       <main class="page signal-page signal-station-page">
         <header class="signal-masthead"><img class="signal-antenna-gif" src="${NIGHT_SIGNAL_ART.antenna}" alt="Animated pink antenna gif">${signalHandmade("night", "A dithered midnight sky") }<div><span>NIGHT</span> SIGNAL</div><small>91.7 FM // MERCER COUNTY // AFTER HOURS</small><em>FIELD RECEIVER / VOL. 03</em></header>
         <div class="frequency-scale"><span>88</span><i></i><span>90</span><i></i><b>91.7</b><i></i><span>94</span><i></i><span>98</span><i></i><span>104</span>${signalHandmade("dot", "A red recording indicator")}</div>
+        <nav class="signal-nav band-keys" aria-label="Station index" data-movie-after><button data-nav="web://nightsignal.net/archive"><i>01</i> RECORDINGS</button><button data-nav="web://nightsignal.net/fieldlog"><i>02</i> FIELD LOG</button><button data-nav="web://nightsignal.net/desk"><i>03</i> MIRA'S DESK</button><button data-nav="web://rainbow.gdn/home"><i>04</i> RAINBOW GARDEN</button></nav>
+        ${desk("mira")}
         <div class="signal-console">
           <aside class="signal-rack">
             <div class="rack-lights"><i></i><i></i><i></i><i></i><i></i></div>${signalHandmade("receiver", "A handmade radio receiver") }
-            <b>STATION INDEX</b>
-            <nav class="signal-nav"><button data-nav="web://nightsignal.net/archive">01 / RECORDINGS</button><button data-nav="web://nightsignal.net/fieldlog">02 / FIELD LOG</button><button data-nav="web://nightsignal.net/desk">03 / MIRA'S DESK</button><button data-nav="web://rainbow.gdn/home">04 / RAINBOW GARDEN</button></nav>
+            ${clip("onair","On air")}
             <small>REMOTE LINK: 2400 BAUD<br>UPLINK: UNSTABLE</small>${signalHandmade("battery", "A hand-drawn battery")}
           </aside>
           <section class="signal-transmission">
             <div class="signal-scope" role="img" aria-label="Green radio waveform display"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>LIVE INPUT / NO CARRIER</span>${signalHandmade("wave", "A chunky green waveform")}</div>
-            <div class="signal-transmission-note">${signalHandmade("notebook", "A small spiral notebook") }<div><h1>For people who are still awake.</h1><p>Night Signal collects unusual broadcasts, answering-machine fragments, numbers read by strangers, and sounds without obvious owners. Mira keeps the observations separate from the theories, even when everyone else is getting ahead of themselves.</p></div>${signalHandmade("microphone", "A hand-drawn microphone") }</div>
+            <div class="signal-transmission-note">${signalHandmade("notebook", "A small spiral notebook") }<div><h1>For people who are still awake.</h1><p>I was alone at the station when the request line lit up. Before I could say hello I heard a woman ask for “the lower room.” Then I heard a phone ring at her end. Juniper says it was hers. Check my <button data-nav="web://nightsignal.net/fieldlog">field log</button> against the time she wrote down.</p></div>${signalHandmade("microphone", "A hand-drawn microphone") }</div>
             <div class="contact-strip signal-contact"><span>Mira is currently online.</span><button data-aim-owner="mira_917">IM Mira_917</button></div>
           </section>
           <aside class="signal-status">
@@ -821,7 +864,7 @@ export const pages: Record<string, PageDefinition> = {
       const downloaded = state.downloads.some((file) => file.id === "signal-note");
       return `
         <main class="page signal-page archive-page">
-          <header class="signal-subhead"><span>RECORDING ARCHIVE</span><small>NS-917 / TAPE LIBRARY</small></header>
+          <header class="signal-subhead"><div class="cassette-label"><span>RECORDING ARCHIVE</span><small>NS-917 / TAPE LIBRARY</small></div>${clip("tapeworm")}</header>
           <div class="archive-meta"><span>Recovered directory listing</span><b>LAST SYNC 11/03/1999 22:48</b><span>4.6 MB FREE</span></div>
           <table><thead><tr><th>FILE</th><th>DESCRIPTION</th><th>STATUS</th></tr></thead><tbody>
             <tr><td>rain_004.wav</td><td>Seven minutes of rainfall; voice at 05:42?</td><td class="archive-bad">CORRUPT</td></tr>
@@ -840,15 +883,17 @@ export const pages: Record<string, PageDefinition> = {
     title: "Operator Field Log",
     site: "signal",
     ownerId: "mira_917",
-    summary: "Mira's operator log notes that the same unknown transmission returned at 11:17 PM on three consecutive nights.",
-    render: () => `
+    summary: "Mira's operator log notes that the same unknown transmission came in at 11:17 PM two nights running.",
+    render: (state) => `
       <main class="page signal-page fieldlog-page">
-        <header class="signal-subhead"><span>OPERATOR FIELD LOG</span><small>M. VALE / DESK 2</small></header>
+        <header class="signal-subhead"><span>OPERATOR FIELD LOG</span><small>${clip("wavefile")}M. VALE / DESK 2</small></header>
         <section class="log-timeline">
           <article><time>11/01<br><b>23:17</b></time><div><small>ENTRY 041</small><h2>Carrier under normal programming.</h2><p>Three words. Too muddy to transcribe. Receiver B's signal meter moved although its antenna was disconnected.</p></div><em>UNCONFIRMED</em></article>
-          <article><time>11/02<br><b>23:17</b></time><div><small>ENTRY 042</small><h2>Connection found, then lost.</h2><p>A voice came through clearly enough to say “lower room.” I had the connection for eleven seconds, then lost it. Station clock lost four seconds immediately afterward.</p></div><em>LOST</em></article>
-          <article class="pending-log"><time>11/03<br><b>--:--</b></time><div><small>ENTRY 043</small><h2>If it returns tonight...</h2><p>I am recording the full band. Juniper says her phone rang at the same minute. That is not evidence yet.</p></div><em>OPEN</em></article>
+          <article><time>11/02<br><b>23:17</b></time><div><small>ENTRY 042</small><h2>Connection found, then lost.</h2><p>A voice came through clearly enough to say “lower room.” I had the connection for eleven seconds, then lost it. Station clock slipped back four seconds just as the line went dead. The stopwatch kept good time.</p></div><em>LOST</em></article>
+          <article class="pending-log"><time>11/03<br><b>--:--</b></time><div><small>ENTRY 043</small><h2>If it returns tonight...</h2><p>I’ve put a fresh tape in. Raven saw a <button data-nav="web://raven.web/orbit">maintenance window</button> right when <button data-nav="web://rainbow.gdn/old/phonejack.html">Juniper’s phone rang</button>. All three of us had Orbit’s old voice mail. Anybody else get a call?</p></div><em>OPEN</em></article>
         </section>
+        ${state.visited.includes("web://orbitnet.local/below") && !state.flags.line_test ? '<aside class="case-slip">The station’s clock prints the time on its copy. The stopwatch just tells me how long I was on the line. <button data-nav="web://orbitnet.local/below">Try the clock check</button></aside>' : ""}
+        ${state.flags.darkraven_vault_unlocked && !state.flags.darkraven_conclusion_unlocked ? '<aside class="case-slip">Raven wanted the room on tape. Now he’s got a whole book of equipment photos. <button data-nav="web://legacy.orbitos.local/home">Old OrbitOS catalog</button> <button data-nav="web://raven.web/vault">Black File</button></aside>' : ""}
         <aside class="signal-method"><b>FIELD METHOD</b><span>two receivers / synchronized clocks / fresh tape / write it down before inventing a theory</span></aside>
         <nav class="signal-bottom-nav"><button data-nav="web://nightsignal.net/home">&lt; STATION</button><button data-nav="web://nightsignal.net/archive">RECORDINGS &gt;</button></nav>
       </main>`
@@ -871,11 +916,16 @@ export const pages: Record<string, PageDefinition> = {
           <div class="raven-stars">+ . * . + . * . +</div><h1>xX_DarkRaven_Xx's VOID</h1><p class="raven-warning">YOU HAVE ENTERED A DOMAIN OF SECRETS</p>
           ${ravenHandmade("star", "A jagged purple sparkle")}
         </header>
+        <nav class="raven-nav grave-row" aria-label="Case index" ${state.storyPhase === 1 ? "" : "data-movie-after"}><button data-nav="web://raven.web/orbit"><i>01</i> THE ORBIT HOLE</button><button data-nav="web://raven.web/files"><i>02</i> FORBIDDEN FILES</button><button data-nav="web://raven.web/links"><i>03</i> SHADOW LINKS</button><button data-nav="web://raven.web/about"><i>??</i> ABOUT THE FIGURE</button><button data-nav="web://raven.web/vault"><i>!</i> BLACK FILE [${state.flags.darkraven_conclusion_unlocked ? "OPEN" : state.flags.darkraven_vault_unlocked ? "1/2" : "LOCKED"}]</button><button data-nav="web://rainbow.gdn/guestbook"><i>J</i> JUNIPER'S GUESTBOOK</button></nav>
+        ${state.storyPhase === 1 ? `<aside class="raven-tip" data-movie-after>
+          ${state.flags.darkraven_vault_unlocked
+            ? 'THE FAX IS REAL. Mira got a room on tape. Match it to the machine in the old Orbit catalog. <button data-nav="web://raven.web/vault">Black File • second lock</button>'
+            : 'I pulled the cord. Orbit welcomed me back ANYWAY. The fax and the missing address are in my <button data-nav="web://raven.web/vault">Black File • 4 digits</button>. If you’re Juniper, I REMEMBERED this year. Check your guestbook.'}
+        </aside>` : ""}
+        ${desk("raven")}
         <div class="raven-desk-floor">
           <aside class="raven-sidebar raven-case-index">
             <div class="raven-sigil">${finalPageArt("darkraven-sigil", "DarkRaven's homemade black raven and purple crescent web sigil")}${ravenHandmade("moon", "A badly cropped crescent moon")}</div>
-            <b class="raven-index-label">CASE INDEX</b>
-            <nav class="raven-nav"><button data-nav="web://raven.web/orbit"><i>01</i> THE ORBIT HOLE</button><button data-nav="web://raven.web/files"><i>02</i> FORBIDDEN FILES</button><button data-nav="web://raven.web/links"><i>03</i> SHADOW LINKS</button><button data-nav="web://raven.web/about"><i>??</i> ABOUT THE FIGURE</button><button data-nav="web://raven.web/vault"><i>!</i> BLACK FILE [PRIVATE]</button><button data-nav="web://rainbow.gdn/guestbook"><i>J</i> JUNIPER'S GUESTBOOK</button></nav>
             <small>VOID VISITORS<br><b>00000666</b></small>
           </aside>
           <section class="raven-center raven-evidence-desk">
@@ -883,9 +933,9 @@ export const pages: Record<string, PageDefinition> = {
             <article class="raven-manifesto"><small>LAST UPDATED 11.03.99 // DO NOT MIRROR</small><h2>THE TRUTH IS UNDER CONSTRUCTION</h2><p>I investigate deleted game levels, forbidden cheat codes, haunted shareware, and pages OrbitNet pretends do not exist.</p><p>Most rumors are fake. The interesting ones are only <em>mostly</em> fake.</p></article>
             <section class="raven-caseboard" aria-label="DarkRaven's active investigation board">
               <span class="raven-string string-a"></span><span class="raven-string string-b"></span><span class="raven-string string-c"></span>
-              <article class="raven-case-card orbit-card"><img src="${RAVEN_DESK_ART.archiveEye}" alt="Animated eye GIF"><b>CASE 01</b><span>ORBIT HOLE</span><small>status: watching</small></article>
-              <article class="raven-case-card signal-card">${ravenHandmade("portal", "A handmade purple portal") }<b>CASE 02</b><span>91.7 SIGNAL</span><small>status: repeating</small></article>
-              <article class="raven-case-card jack-card">${ravenHandmade("alien", "A crude purple alien doodle") }<b>CASE 03</b><span>PHONE JACK</span><small>status: cat involved</small></article>
+              <button type="button" data-nav="web://raven.web/orbit" class="raven-case-card orbit-card"><img src="${RAVEN_DESK_ART.archiveEye}" alt="Animated eye GIF"><b>CASE 01</b><span>ORBIT HOLE</span><small>status: watching</small></button>
+              <button type="button" data-nav="web://nightsignal.net/home" class="raven-case-card signal-card">${ravenHandmade("portal", "A handmade purple portal") }<b>CASE 02</b><span>91.7 SIGNAL</span><small>status: repeating</small></button>
+              <button type="button" data-nav="web://rainbow.gdn/modem" class="raven-case-card jack-card">${ravenHandmade("alien", "A crude purple alien doodle") }<b>CASE 03</b><span>PHONE JACK</span><small>status: cat involved</small></button>
               <div class="raven-case-scrap"><img src="${RAVEN_DESK_ART.evidenceSheet}" alt="A scanned contact sheet of Raven's strange evidence"><span>NOT EVERYTHING FITS IN THE DIRECTORY.</span></div>
             </section>
             <div class="contact-strip raven-contact"><span>OIM STATUS: ONLINE</span><button data-aim-owner="darkraven_xx">MESSAGE xX_DarkRaven_Xx</button></div>
@@ -912,11 +962,11 @@ export const pages: Record<string, PageDefinition> = {
     summary: "DarkRaven claims OrbitNet keeps an unlisted maintenance page that briefly appears when the directory clock reaches 11:17 PM.",
     render: () => `
       <main class="page raven-page orbit-hole-page">
-        <header class="raven-case-header"><small>CASE FILE 01 // OPEN</small><h1>THE ORBIT HOLE</h1><b>HOST CLAIM: CACHE ERROR</b></header>
+        <header class="raven-case-header">${clip("spudnik")}<small>CASE FILE 01 // OPEN</small><h1>THE ORBIT HOLE</h1><b>HOST CLAIM: CACHE ERROR</b></header>
         <div class="orbit-evidence-grid">
-          <section><h2>What happened</h2><p>I saw an unlisted maintenance page flash behind the directory at exactly <b>11:17 PM</b>. The address ended in <code>/below</code>.</p><p>Everyone says it was a cache error. Cache errors do not know your screen name.</p><table><tbody><tr><th>TIME</th><td>23:17:04</td></tr><tr><th>WINDOW TITLE</th><td>ORBIT SERVICE BELOW</td></tr><tr><th>VISIBLE TEXT</th><td>WELCOME BACK, RAVEN</td></tr><tr><th>WITNESSES</th><td>1 (me, counts double)</td></tr></tbody></table></section>
+          <section><h2>What happened</h2><p>I saw an unlisted maintenance page flash behind the directory at exactly <b>11:17 PM</b>. The address ended in <code>/below</code>.</p><p>It said WELCOME BACK, RAVEN. I’d pulled the modem cord out to let Mom make a call. So I’m looking at a machine that’s counting me as logged in while Mom’s ordering curtains on the same line.</p><table><tbody><tr><th>TIME</th><td>23:17:04</td></tr><tr><th>WINDOW TITLE</th><td>ORBIT SERVICE BELOW</td></tr><tr><th>VISIBLE TEXT</th><td>WELCOME BACK, RAVEN</td></tr><tr><th>WITNESSES</th><td>1 (me, counts double)</td></tr></tbody></table></section>
           <div class="raven-evidence"><span>EVIDENCE_01.BMP</span><b>[ IMAGE REMOVED BY HOST ]</b><small>checksum changed after upload</small></div>
-          <aside><h2>Recovered address</h2><code>web://orbitnet.local/below</code><p>The status bar swallowed most of it, but the host label and final route were clear enough to reconstruct. I wrote it down before the window vanished.</p><button data-nav="web://nightsignal.net/fieldlog">COMPARE 11:17 LOG</button></aside>
+          <aside><h2>Recovered address</h2><b>CALL SLIP • CLOCK LOCK</b><p>Want to know who got credit for the call? Try the clock check. You can still open my Black File without this slip.</p><code>web://orbitnet.local/below</code><p>Type this in the address bar. It asks for the station clock. Mira timed the call on a stopwatch too. I put everything I got in the <button data-nav="web://raven.web/vault">Black File</button>.</p><button data-nav="web://nightsignal.net/fieldlog">COMPARE 11:17 LOG</button></aside>
         </div>
         <nav class="raven-bottom-nav"><button data-nav="web://raven.web/home">&lt; VOID HOME</button><button data-nav="web://raven.web/links">SHADOW LINKS &gt;</button></nav>
       </main>`
@@ -932,11 +982,12 @@ export const pages: Record<string, PageDefinition> = {
     searchTerms: ["darkraven files", "forbidden files", "deleted game", "shareware", "utilities", "downloads"],
     render: () => `
       <main class="page raven-page raven-files-page">
-        <header class="raven-case-header"><small>DIRECTORY /VOID/FILES</small><h1>FORBIDDEN FILES</h1><b>DOWNLOAD AT YOUR OWN RISK</b></header>
+        <header class="raven-case-header">${clip("volts")}<small>DIRECTORY /VOID/FILES</small><h1>FORBIDDEN FILES</h1><b>DOWNLOAD AT YOUR OWN RISK</b></header>
         <section class="forbidden-file-list">
           <article><i>EXE</i><div><h2>CACHESEER 0.4</h2><p>Shows titles left behind in the Orbit Explorer cache. Crashes if you have more than 8 MB free memory, somehow.</p></div><strong>QUARANTINED</strong></article>
           <article><i>ZIP</i><div><h2>GRAVEYARD_SHIFT_99_MAPS</h2><p>Supposed deleted multiplayer maps. Contents are three screenshots and a text file arguing about fog.</p></div><strong>UNVERIFIED</strong></article>
           <article><i>TXT</i><div><h2>PORTAL_ERRORS.TXT</h2><p>List of error-page phrases collected by Raven. Entry 17 includes a response addressed to the visitor.</p></div><strong>HOST REMOVED</strong></article>
+          <article><i>CD</i><div><h2>NORTHBRIDGE / NIGHT WALK</h2><p>The floor they said I made up. Kit kept my letter.</p></div><button data-nav="web://junior.freeport.net/~directory/night.htm">READ IT</button></article>
           <article><i>BAT</i><div><h2>MODEM_GHOST.BAT</h2><p>Plays a sound when the phone rings. Juniper says Modem already does this without software.</p></div><strong>POINTLESS</strong></article>
         </section>
         <p class="raven-disclaimer">No download buttons remain because OrbitNet removed the files twice and Dad says executable attachments are why the computer makes that noise.</p>
@@ -954,7 +1005,7 @@ export const pages: Record<string, PageDefinition> = {
     searchTerms: ["darkraven links", "shadow links", "mystery pages", "11:17", "phone jack", "night signal"],
     render: () => `
       <main class="page raven-page raven-links-page">
-        <header class="raven-case-header"><small>FOLLOW THE THREADS // VERSION 4</small><h1>SHADOW LINKS</h1><b>LINKS DIE. SCREENSHOTS LIE.</b></header>
+        <header class="raven-case-header">${clip("spikes")}<small>FOLLOW THE THREADS // VERSION 4</small><h1>SHADOW LINKS</h1><b>LINKS DIE. SCREENSHOTS LIE.</b></header>
         <section class="shadow-intro">
           ${ravenHandmade("tower", "A dithered homemade computer tower")}
           <div><small>RAVEN'S EXPLANATION SO FAR</small><h2>THESE PAGES ARE NOT RANDOM.</h2><p>I started this because the Orbit Hole, Mira's recordings, and Juniper's phone test all had the same irritating habit: they looked normal until you paid attention to what <em>wasn't</em> being explained.</p><p>I am not saying the phone jack is haunted. I am saying it knows when people are looking at it, which is worse.</p></div>
@@ -991,10 +1042,11 @@ export const pages: Record<string, PageDefinition> = {
         ${byteBarnHeader("LOCALLY COMPUTED SINCE 1987")}
         <nav class="bytebarn-nav"><button data-nav="web://bytebarn.com/home">HOME</button><button data-nav="web://bytebarn.com/systems">SYSTEMS & UPGRADES</button><button data-nav="web://bytebarn.com/software">SOFTWARE</button><button data-nav="web://bytebarn.com/service">STORE & SERVICE</button></nav>
         <div class="bytebarn-alert">WEEKEND WAREHOUSE SALE! &nbsp; FREE 20' PHONE CORD WITH ANY MODEM &nbsp; WHILE SUPPLIES LAST</div>
-        <section class="computer-hero">
+        <section class="computer-hero" data-movie-after>
           <div class="bytebarn-product">${businessAsset("bytebarn-system", "A complete beige Byte Barn family computer system")}${businessAsset("bytebarn-warehouse-sale", "Byte Barn weekend warehouse sale graphic", "sale-burst-art")}</div>
-          <div><p class="catalog-code">SYSTEM 11-99 / HOME OFFICE</p><h1>Put CopperPeak Power in the Family Room!</h1><p>The complete <b>ORBIT 350</b> pairs a CopperPeak Summit II processor with everything needed to get homework, games, and the Information Superhighway off one desk and onto another desk.</p><ul><li>350MHz Summit II processor</li><li>64MB memory</li><li>4.3GB hard drive</li><li>15&quot; color monitor</li><li>56K modem &amp; speakers</li></ul><strong class="hero-price"><small>COMPLETE SYSTEM</small>$1,299</strong><button data-nav="web://bytebarn.com/systems">COMPARE SYSTEMS &gt;</button></div>
+          <div><p class="catalog-code">SYSTEM 11-99 / HOME OFFICE</p><h1>Put CopperPeak Power in the Family Room!</h1><p>The <b>ORBIT 350</b> comes with a CopperPeak Summit II processor. Bring in your old machine and we’ll move your schoolwork and address book over while you wait.</p><ul><li>350MHz Summit II processor</li><li>64MB memory</li><li>4.3GB hard drive</li><li>15&quot; color monitor</li><li>56K modem &amp; speakers</li></ul><strong class="hero-price"><small>COMPLETE SYSTEM</small>$1,299</strong><button data-nav="web://bytebarn.com/systems">COMPARE SYSTEMS &gt;</button></div>
         </section>
+        <aside class="counter-slip"><b>From the service bench</b><p data-life>For the kid who picks up our odds and ends, there’s a keyboard in the back with your name on it. Come in through the front this time. The bow on the last box was my daughter’s idea. — Chip</p></aside>
         <section class="bytebarn-commercial">
           <header><div><small>BYTE BARN VIDEO VAULT</small><h2>Watch our classic TV spot!</h2></div><span>BB-TV // ARCHIVE</span></header>
           <div class="bytebarn-video-deck">
@@ -1119,12 +1171,12 @@ export const pages: Record<string, PageDefinition> = {
     searchTerms: ["pizza", "food", "restaurant", "dinner", "lunch", "delivery", "takeout", "coupon", "pepperoni", "arcade", "wings", "breadsticks"],
     render: () => `
       <main class="page pizza-page">
-        <header class="cosmic-header"><div><span>COSMIC</span><b>CRUST</b><i>★</i></div><small>PIZZA &amp; GALACTIC ARCADE</small></header>
+        <header class="cosmic-header crust-counter"><button class="squidney" data-nav="web://cosmiccrust.biz/alienclub" title="Squidney’s Alien Club">${critter("slice")}<span>ALIEN CLUB</span></button><div><span>COSMIC</span><b>CRUST</b><i>★</i></div><small>PIZZA &amp; GALACTIC ARCADE</small></header>
         <nav class="cosmic-nav"><button data-nav="web://cosmiccrust.biz/home">HOME PLANET</button><button data-nav="web://cosmiccrust.biz/menu">MENU & COUPONS</button><button data-nav="web://cosmiccrust.biz/arcade">ARCADE SCORES</button><button data-nav="web://cosmiccrust.biz/alienclub">ALIEN CLUB</button></nav>
         <div class="pizza-marquee">HOT &middot; FRESH &middot; DELIVERED TO EARTH AND SURROUNDING SUBURBS &middot; CALL 555-PIES</div>
         <section class="pizza-splash">
           <div class="cosmic-pizza-hero">${businessAsset("cosmiccrust-pizza", "A bubbling Cosmic Crust pepperoni pizza surrounded by planets")}<span class="cosmic-burst">OUT OF<br>THIS WORLD!</span></div>
-          <div><p class="cosmic-kicker">NOW ORBITING YOUR NEIGHBORHOOD</p><h1>The Future of Dinner Is Round!</h1><p>Family sauce. Properly crispy crust. Cheese with enough gravitational pull to bring everybody to the table.</p><button data-nav="web://cosmiccrust.biz/menu">VIEW THE GALACTIC MENU &gt;&gt;</button><small>Online ordering coming as soon as Toni trusts the computer.</small></div>
+          <div><p class="cosmic-kicker">NOW ORBITING YOUR NEIGHBORHOOD</p><h1>The Future of Dinner Is Round!</h1><p data-life>Kids at <button type="button" class="pen-link" data-nav="web://gamegrid.zone/users/player4ever/home">Player Four’s house</button> asked me to cut a large into sixteen slices. They had eight people and nobody trusted anybody to cut one in half. We’ll do that for you too. Ask for Toni.</p><button data-nav="web://cosmiccrust.biz/menu">VIEW THE GALACTIC MENU &gt;&gt;</button><small>Online ordering coming as soon as Toni trusts the computer.</small></div>
         </section>
         <section class="cosmic-specials">
           <article>${businessAsset("cosmiccrust-meal", "A Cosmic Crust pizza meal with takeout box and sodas")}<div><span>MISSION FOR FOUR</span><b>1 LARGE + BREADSTICKS + 2 SODAS</b><strong>$14.99</strong></div></article>
@@ -1219,10 +1271,10 @@ export const pages: Record<string, PageDefinition> = {
       <main class="page pets-page">
         <header class="paws-header"><div><span>PAWS</span><i>&</i><b>CLAWS</b></div><small>PET EMPORIUM &middot; 22 WILLOW LANE</small></header>
         <nav class="paws-nav"><button data-nav="web://pawsnclaws.net/home">WELCOME</button><button data-nav="web://pawsnclaws.net/adoption">ADOPTION DAY</button><button data-nav="web://pawsnclaws.net/departments">DEPARTMENTS</button><button data-nav="web://pawsnclaws.net/photos">PET PHOTO WALL</button></nav>
-        <div class="paw-trail">●　●　●　●　●　●　●</div>
+        <div class="paw-trail">${clip("mouse")}<span>Fifteen minutes and Pickles still hasn't caught that mouse.</span></div>
         <section class="pet-welcome">
           <div class="pickles-card">${businessAsset("pawsnclaws-pickles", "Pickles the orange shop cat asleep beside the cash register")}<small>Pickles, Assistant Manager<br>(currently on break)</small></div>
-          <div><p class="paws-note">A NOTE FROM BEV:</p><h1>Everything for Your Best Friend!</h1><p>Food, toys, tanks, tiny sweaters, and advice from people who genuinely want to see your pet photos.</p><p>We are a small store. That means we remember your dog's name and we will absolutely notice if you buy the wrong fish food.</p><button data-nav="web://pawsnclaws.net/adoption">MEET SATURDAY'S PETS &gt;</button></div>
+          <div><p class="paws-note">A NOTE FROM BEV:</p><h1>Everything for Your Best Friend!</h1><p>Food, toys, tanks, tiny sweaters, and advice from people who genuinely want to see your pet photos.</p><p data-life>We keep a box of clean cartons by the door for <button type="button" class="pen-link" data-nav="web://petplanet.zone/users/bunbrigadebea/home">Bea and her two rabbits</button>. If you’re moving, help yourself to the big ones. Please leave her the ones with the round hand holes. She makes windows out of those.</p><button data-nav="web://pawsnclaws.net/adoption">MEET SATURDAY'S PETS &gt;</button></div>
         </section>
         <section class="pet-departments">
           <article>${businessAsset("pawsnclaws-supplies", "Leashes, toys, bowls, grooming tools, and a pet sweater")}<b>DOG &amp; CAT</b><span>Food &middot; beds &middot; leashes &middot; toys &middot; tiny seasonal clothing</span></article>
@@ -1335,7 +1387,7 @@ export const pages: Record<string, PageDefinition> = {
         <div class="pulse-status"><i></i> NETWORK STATUS: LIVE &nbsp;//&nbsp; 1,993 PLAYERS CONNECTED &nbsp;//&nbsp; 11.11.99</div>
         <section class="pulse-hero">
           <div class="pulse-rings">${consoleAsset("pulse-cgi-network", "")}${consoleAsset("pulse-cgi-console", "The white PULSE/NET console", "pulse-machine")}</div>
-          <div><p class="pulse-kicker">ARCADE. HOME. EVERYWHERE.</p><h1>THE WORLD IS<br><em>PLAYER TWO.</em></h1><p>Rivals do not go home anymore. Neither do you. PULSE/NET puts a 56K connection in every box and the arcade in every room.</p><strong class="pulse-price">$199</strong><button data-nav="web://pulsenet.red/network">ENTER THE NETWORK &gt;</button></div>
+          <div><p class="pulse-kicker">ARCADE. HOME. EVERYWHERE.</p><h1>THE WORLD IS<br><em>PLAYER TWO.</em></h1><p data-life>There’s a 56K modem in every box. At our last demo <button type="button" class="pen-link" data-nav="web://gamegrid.zone/users/lagmaster99/home">LagMaster</button> asked for a rematch against Ohio. Could the two brothers who took turns on that connection please contact Jax? We have one prize shirt and two different sizes on the form.</p><strong class="pulse-price">$199</strong><button data-nav="web://pulsenet.red/network">ENTER THE NETWORK &gt;</button></div>
         </section>
         <section class="pulse-panels">
           <article>${consoleAsset("pulse-cgi-racers", "Two orange arcade racing cars")}<b>SPEED HAS A SCREEN NAME.</b><span>RACE // RANK // REMATCH</span></article>
@@ -1384,7 +1436,7 @@ export const pages: Record<string, PageDefinition> = {
         <header><div class="vanta-mark">VANTA<sup>2</sup></div><nav><button data-nav="web://vanta2.com/home">01 / ARRIVAL</button><button data-nav="web://vanta2.com/spec">02 / SYSTEM</button></nav></header>
         <section class="vanta-hero">
           <div class="vanta-machine">${consoleAsset("vanta-editorial-portal", "")}${consoleAsset("vanta-editorial-console", "The tall black VANTA2 console", "vanta-console")}</div>
-          <div><p class="vanta-node">NODE 01.1999 // SIGNAL ACQUIRED</p><h1>LEAVE REALITY<br><span>RUNNING.</span></h1><p class="vanta-manifesto">Games remember you.<br>Films surround you.<br>Music lives here.</p><button data-nav="web://vanta2.com/spec">OPEN THE SECOND DOOR</button></div>
+          <div><p class="vanta-node">NODE 01.1999 // SIGNAL ACQUIRED</p><h1>LEAVE REALITY<br><span>RUNNING.</span></h1><p data-life>At the press preview we switched the lights on at the end of the film. All six reviewers were still holding their controllers. One asked to go back and try the other door.</p><button data-nav="web://vanta2.com/spec">OPEN THE SECOND DOOR</button></div>
         </section>
         <section class="vanta-strip"><div>300 MHz<br><small>VECTOR SOUL</small></div><div>4.7 GB<br><small>DVD MEDIA</small></div><div>1,100+<br><small>WORLDS RETURN</small></div><div>$299<br><small>WINTER 2000</small></div></section>
         <p class="business-owner">The Axiom Liaison monitors this transmission. Product questions will be acknowledged.</p>
@@ -1434,7 +1486,7 @@ export const pages: Record<string, PageDefinition> = {
         <div class="cubit-marquee">*** PURE PLAY! *** FOUR CONTROLLER PORTS! *** NO LOADING A MOVIE BY ACCIDENT! ***</div>
         <section class="cubit-hero">
           <div class="cubit-product">${consoleAsset("cubit-gouache-console", "The hand-painted indigo CUBIT console with carrying handle")}${consoleAsset("cubit-gouache-mascot", "Cubby, the hand-painted smiling yellow star mascot", "cubit-star")}</div>
-          <div><span class="sticker">JUST<br>$189!</span><h1>BRING<br>EVERYBODY.</h1><p>No movies. No spreadsheets. No excuses. Pick a controller.</p><button data-nav="web://cubit.fun/games">SEE THE GAMES &gt;&gt;</button></div>
+          <div><span class="sticker">JUST<br>$189!</span><h1>BRING<br>EVERYBODY.</h1><p data-life>We tried putting numbers on the controllers. At our test party everyone wanted to be first. Then we tried colors. Now everyone wants purple. <button type="button" class="pen-link" data-nav="web://gamegrid.zone/users/player4ever/home">Settle it on the couch!</button></p><button data-nav="web://cubit.fun/games">SEE THE GAMES &gt;&gt;</button></div>
         </section>
         <section class="cubit-features">
           <article>${consoleAsset("cubit-gouache-multiplayer", "Four colorful hand-painted controllers")}<b>FOUR'S A PARTY!</b><p>Four ports right on the front. No adapter scavenger hunt.</p></article>
@@ -1479,7 +1531,7 @@ export const pages: Record<string, PageDefinition> = {
     listed: false,
     hubId: "system",
     searchTerms: ["below", "maintenance", "11:17", "synchronization"],
-    render: () => `
+    render: (state) => `
       <main class="page system-hidden-page">
         <header>ORBIT NETWORK OPERATIONS</header>
         <h1>Maintenance Node /below</h1>
@@ -1488,6 +1540,24 @@ export const pages: Record<string, PageDefinition> = {
 NODE STATUS: LISTENING
 PUBLIC INDEX: FALSE
 ROUTE OWNER: [ unavailable ]</pre>
+        <section class="sync-test">
+          <b>11/02 &nbsp; / &nbsp; REMOTE CLOCK CHECK &nbsp; / &nbsp; STATION 91.7</b>
+          ${state.flags.line_test ? `<pre>23:17:00    LOWER ROOM  /  open return circuit
+23:17:01    GARDEN EXT. /  ring once, suppress number
+23:17:07    STATION     /  carrier lost (remote time)
+23:17:11    LOWER ROOM  /  release line (host time)
+            OPERATOR    /  no answer
+            USE LAST SUCCESSFUL GREETING
+            SENDER      /  retain previous name</pre>
+          <p>Failed to reach a live operator. Played the member’s old voice greeting. If the next call fails, send a written greeting under the same screen name. Count the member as active.</p>
+          <p><b>Billing carbon / 11-02</b> &nbsp; Station operator • time signed in 00:00 • member visits +1.</p>
+          <p>Juniper picked up at home. Nobody signed in at the station. Why did the station get credit for a visit?</p>
+          <button data-nav="web://raven.web/vault">Compare Raven’s Black File</button>` :
+          `<p>CALL SLIP LOCKED • Includes the name billed for this call. The carrier opened at 23:17:00. Enter the seconds the station clock showed at disconnect. See entry 042 for elapsed time and clock trouble.</p>
+          <form data-line-test><label>Station time &nbsp; 23:17:<input name="seconds" size="2" maxlength="2" inputmode="numeric" placeholder="SS" autocomplete="off"></label> <button>Pull slip</button></form>
+          <p class="story-form-error" role="alert" data-story-error="line"></p>
+          <button data-nav="web://nightsignal.net/fieldlog">91.7 / operator’s log</button>`}
+        </section>
         <p class="system-warning">If you reached this page through a member link, please notify your community host.</p>
         <button data-nav="web://home">Return to OrbitNet</button>
       </main>`

@@ -1,7 +1,7 @@
 {
   "name": "surfin-the-net",
   "productName": "Surfin' the Net",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A tiny old-internet exploration game vertical slice.",
   "main": "main.cjs",
   "author": "David",
@@ -35,7 +35,8 @@
     "music:generate": "node scripts/generate-page-music.mjs",
     "package": "npm run build && electron-forge package",
     "make": "npm run build && electron-forge make",
-    "make:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-installer.ps1"
+    "make:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-installer.ps1",
+    "patch:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-installer.ps1 -PatchOnly"
   },
   "devDependencies": {
     "@electron-forge/cli": "^7.8.3",

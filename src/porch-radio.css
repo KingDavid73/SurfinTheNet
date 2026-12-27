@@ -1,0 +1,1427 @@
+/* The Commons' guest quilt and Soundwave's tape case. */
+.page .porch-art {
+  display: block;
+  width: 100%;
+  max-width: 112px;
+  align-self: center;
+  justify-self: center;
+  min-width: 0;
+}
+.page .porch-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.page:is(.zone-cozycommons, .zone-soundwave) .member-page-directory button .porch-art {
+  display: none;
+  grid-area: 1/1;
+}
+.page:is(.zone-cozycommons, .zone-soundwave) .member-page-directory button:is(:hover, :focus-visible) .porch-art {
+  display: block;
+  z-index: 3;
+}
+.page:is(.zone-cozycommons, .zone-soundwave)
+  .member-page-directory
+  :is(.cozy-member-card, .soundwave-member-card):is(:hover, :focus-visible)
+  :is(.cozy-member-badge, i) {
+  visibility: hidden;
+}
+.page:is(.zone-cozycommons, .zone-soundwave) .member-page-directory button:is(:hover, :focus-visible) {
+  outline: 3px dotted #ec5e3a;
+  outline-offset: 2px;
+  z-index: 4;
+}
+.page.zone-cozycommons .cozy-zone-hero {
+  margin: 0 0 8px;
+  overflow: hidden;
+  padding: 16px 21%;
+  border: 5px double #fff7cc;
+  border-radius: 50% 50% 12px 12px / 36px 36px 12px 12px;
+  background:
+    repeating-linear-gradient(55deg, #ffe8b211 0 7px, transparent 7px 14px), linear-gradient(120deg, #3b674a, #7d4542);
+}
+.page.zone-cozycommons .cozy-zone-hero > div {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+}
+.page.zone-cozycommons .cozy-zone-hero > img {
+  max-width: 16%;
+  object-fit: contain;
+}
+.page.zone-cozycommons .cozy-zone-hero .cozy-hero-garden {
+  left: 10%;
+  width: 10%;
+  bottom: 1px;
+}
+.page.zone-cozycommons .cozy-zone-hero .cozy-hero-crafts {
+  right: 12%;
+  width: 9%;
+}
+.page.zone-cozycommons .cozy-zone-hero > img:nth-of-type(3) {
+  right: 6%;
+  width: 12%;
+}
+.page.zone-cozycommons .cozy-zone-hero h1 {
+  font: bold italic 6.8cqi/1 Georgia;
+  letter-spacing: -0.06em;
+}
+.page.zone-cozycommons .cozy-zone-hero p {
+  font: bold 12px/1.2 Georgia;
+  color: #fff5d9;
+}
+.page.zone-cozycommons .cozy-member-directory > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: repeating-linear-gradient(45deg, #744255 0 3px, #985a5b 3px 8px);
+  padding: 8px;
+}
+.page.zone-cozycommons .cozy-member-directory > div > button.cozy-member-card {
+  --cloth: #9d4752;
+  --linen: #fff1d1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr) !important;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 10px 6px;
+  border: 3px dashed #fff4d0;
+  outline: 3px solid var(--cloth);
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, var(--cloth) 0 14%, transparent 14%),
+    linear-gradient(-45deg, var(--cloth) 0 9%, transparent 9%), var(--linen);
+  box-shadow: inset 0 0 0 3px var(--cloth);
+  transform: none;
+  text-align: left;
+  color: #361d23;
+}
+.page.zone-cozycommons .cozy-member-directory > div > button:is(.member-tom, .member-ellen) {
+  --cloth: #336848;
+  --linen: #e6f3cd;
+}
+.page.zone-cozycommons .cozy-member-directory > div > button:is(.member-pam, .member-juniper) {
+  --cloth: #724574;
+  --linen: #ffe7f5;
+}
+.page.zone-cozycommons .cozy-member-directory .cozy-member-badge {
+  grid-area: 1/1;
+  max-width: 100%;
+  height: auto;
+}
+.page.zone-cozycommons .cozy-member-directory .cozy-visit-action {
+  display: none;
+}
+.page.zone-cozycommons .cozy-member-card > span {
+  display: block;
+  grid-area: 1/2;
+  padding: 4px 4px 7px 0 !important;
+}
+.page.zone-cozycommons .cozy-member-card strong {
+  font: bold 15px/1.05 Georgia;
+  color: var(--cloth);
+  text-decoration: underline;
+}
+.page.zone-cozycommons .cozy-member-card small {
+  display: block;
+  margin: 5px 0;
+  font: 12px/1.22 Georgia;
+  color: #311f27;
+}
+.page.zone-cozycommons .cozy-member-card span b {
+  color: var(--cloth);
+  font: bold 10px "Courier New";
+}
+.page.zone-soundwave .soundwave-zone-hero {
+  padding-inline: 23%;
+  background:
+    repeating-linear-gradient(0deg, #30134048 0 1px, transparent 1px 3px),
+    linear-gradient(115deg, #0b2869, #962675 62%, #07897b);
+  border: 5px ridge #8371a6;
+  overflow: hidden;
+}
+.page.zone-soundwave .soundwave-zone-hero > div {
+  position: relative;
+  z-index: 5;
+}
+.page.zone-soundwave .soundwave-zone-hero > img {
+  max-width: 17%;
+}
+.page.zone-soundwave .soundwave-zone-hero > img:nth-of-type(2) {
+  left: 10%;
+  width: 12%;
+}
+.page.zone-soundwave .soundwave-zone-hero > img:nth-of-type(4) {
+  right: 10%;
+  width: 12%;
+}
+.page.zone-soundwave .soundwave-zone-hero h1 {
+  font: italic 8.8cqi/1 Impact;
+}
+.page.zone-soundwave .soundwave-zone-hero p {
+  font: bold 12px/1.2 Arial;
+  background: #17123799;
+  color: white;
+  padding: 2px;
+}
+.page.zone-soundwave .soundwave-member-directory > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  background: repeating-linear-gradient(#101521 0 10px, #242437 10px 12px);
+  padding: 10px;
+}
+.page.zone-soundwave .soundwave-member-directory > div > button.soundwave-member-card {
+  --spine: #ed649e;
+  display: grid;
+  grid-template-columns: 17% minmax(0, 1fr) 17% !important;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  min-height: 96px;
+  width: 96%;
+  padding: 8px 2%;
+  border: 5px outset #494653;
+  border-radius: 7px;
+  transform: rotate(-1deg);
+  background: linear-gradient(
+    #17131f 0 13%,
+    var(--spine) 13% 20%,
+    #211e2a 20% 80%,
+    var(--spine) 80% 87%,
+    #17131f 87%
+  );
+  box-shadow: 2px 4px #050309;
+  text-align: left;
+}
+.page.zone-soundwave .soundwave-member-directory > div > button.soundwave-member-card:nth-child(2n) {
+  justify-self: end;
+  transform: rotate(1deg);
+}
+.page.zone-soundwave .soundwave-member-directory > div > button.member-punk {
+  --spine: #fc463c;
+}
+.page.zone-soundwave .soundwave-member-directory > div > button.member-grunge {
+  --spine: #bebb8a;
+}
+.page.zone-soundwave .soundwave-member-directory > div > button.member-breakbeat {
+  --spine: #b4f42f;
+}
+.page.zone-soundwave .soundwave-member-directory > div > button.member-country {
+  --spine: #f3ac68;
+}
+.page.zone-soundwave .soundwave-member-directory > div > button.member-rap {
+  --spine: #61daff;
+}
+.page.zone-soundwave .soundwave-member-card > i {
+  grid-area: 1/1;
+  justify-self: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 4px ridge var(--spine);
+  border-radius: 50%;
+}
+.page.zone-soundwave .soundwave-member-card > span {
+  grid-area: 1/2;
+  background: repeating-linear-gradient(#fdf8e4 0 17px, #cbc0ab 18px);
+  gap: 2px;
+  padding: 6px 8px !important;
+  transform: rotate(0.5deg);
+}
+.page.zone-soundwave .soundwave-member-card strong {
+  color: #241535;
+  font: italic bold 16px/1 "Comic Sans MS";
+}
+.page.zone-soundwave .soundwave-member-card small {
+  color: #20202c;
+  font: 12px Arial;
+}
+.page.zone-soundwave .soundwave-member-card span b {
+  color: #7b1f22;
+  font: bold 11px "Courier New";
+}
+.page.zone-soundwave .soundwave-member-card > em {
+  grid-area: 1/3;
+  white-space: normal;
+  font: bold 11px Arial;
+  background: #1f1925;
+  color: var(--spine);
+  text-align: center;
+  padding: 3px;
+}
+.page.zone-soundwave .soundwave-member-card > em:before {
+  content: "";
+  display: block;
+  margin: 0 auto 4px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #100820 0 28%, transparent 29% 47%, var(--spine) 48% 59%, #332b3c 60%),
+    repeating-conic-gradient(var(--spine) 0 20deg, #2d2830 20deg 60deg);
+}
+@container document (max-width:555px) {
+  .page.zone-cozycommons .cozy-member-directory > div {
+    grid-template-columns: 1fr;
+  }
+  .page.zone-soundwave .soundwave-member-directory > div > button.soundwave-member-card {
+    width: 100%;
+  }
+}
+/* Mail-order seeds and neighbors' handwork */
+.page.cozy-page article p {
+  font-size: 14px;
+  line-height: 1.32;
+}
+.page.cozy-page summary {
+  cursor: pointer;
+}
+.page.cozy-page :is(button, summary, input):focus-visible,
+.page [data-audition] button:focus-visible,
+.page .seed-share button:focus-visible {
+  outline: 3px solid #075bb2;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffee65;
+}
+.page.rainbow-garden-page .seed-share {
+  display: grid;
+  grid-template-columns: 18% 27% 1fr;
+  align-items: center;
+  gap: 8px;
+  background: repeating-linear-gradient(165deg, #f9ffbd 0 6px, #fff2b3 6px 12px);
+  color: #5a2b60;
+  border: 3px dashed #b75980;
+  border-radius: 50px 4px 38px 8px;
+  padding: 4px 4%;
+  font: bold 13px "Comic Sans MS";
+  margin: 14px 4%;
+  transform: rotate(-1deg);
+}
+.page .seed-share button {
+  background: #f6b9d1;
+  border: 4px outset pink;
+  padding: 6px 2px;
+  color: #56204b;
+  font: bold 13px Georgia;
+}
+.page .seed-share[data-pot="1"] picture {
+  filter: hue-rotate(80deg);
+}
+.page .seed-share[data-pot="2"] picture {
+  filter: hue-rotate(180deg);
+}
+.browser-viewport .page.cozy-ruth-page > header {
+  padding: 17px 9% 15px 27%;
+  margin: auto;
+  border: 6px double #a6bf67;
+  background: radial-gradient(ellipse at 60% 100%, #56853a, #284831);
+  border-radius: 70px 70px 9px 9px;
+  position: relative;
+}
+.browser-viewport .page.cozy-ruth-page > header h1 {
+  font: italic bold 5.2cqi/1 Georgia;
+  text-shadow: 2px 3px #562634;
+}
+.page.cozy-ruth-page > header > span {
+  display: none;
+}
+.page.cozy-ruth-page marquee {
+  margin: 4px auto;
+  width: 93%;
+}
+.page .ruth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 21% 1fr 1fr;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(transparent 43%, #604827 43%, #bda367 54%, #755431 58%, transparent 58%);
+  margin-bottom: 12px;
+}
+.browser-viewport .page .ruth-row button {
+  background: radial-gradient(ellipse at top left, #a6ca55, #41642b 70%);
+  border: 2px outset #61833b;
+  border-radius: 70% 0;
+  padding: 9px 1px;
+  transform: rotate(-9deg);
+  color: #fffad4;
+  font: bold 13px Georgia;
+  text-shadow: 1px 1px #213616;
+}
+.browser-viewport .page .ruth-row button:nth-child(even) {
+  transform: rotate(9deg);
+  border-radius: 0 70%;
+}
+.page .cozy-ruth-grid {
+  grid-template-columns: 42% 1fr;
+  gap: 8px;
+}
+.page .cozy-ruth-grid figure {
+  margin: 2px;
+  transform: rotate(-4deg);
+}
+.page .cozy-ruth-grid article {
+  background: #fff8dd;
+  border: 3px double #67612b;
+  padding: 10px;
+}
+.page .cozy-ruth-grid h2 {
+  font: italic bold 21px Georgia;
+  color: #893526;
+  margin: 5px 0;
+}
+.page.cozy-ruth-page .seed-box {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: center;
+  background: #674329;
+  border: 6px ridge #a77c52;
+  padding: 8px 3px 16px;
+}
+.page .seed-box h2 {
+  margin: 0 0 4px;
+  font: italic 18px Georgia;
+  color: #ffedab;
+  width: 100%;
+  text-align: center;
+}
+.page .seed-box details {
+  width: 30%;
+  transform: rotate(-3deg);
+  font: 13px/1.22 Georgia;
+  background: #fae7b5;
+  padding: 7px;
+  color: #613527;
+  border: 2px dashed #ae855b;
+}
+.page .seed-box details:nth-child(3) {
+  background: #ffefba;
+  transform: rotate(4deg);
+}
+.page .seed-box summary {
+  font: bold 12px "Courier New";
+  text-align: center;
+  padding: 12px 0 5px;
+  background: linear-gradient(165deg, #e0c697 0 16%, transparent 17%);
+}
+.page .seed-box details[open] {
+  width: 90%;
+  transform: none;
+}
+.page.cozy-ruth-page .cozy-generated-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 6px 3%;
+  gap: 7px;
+}
+.page.cozy-ruth-page .cozy-generated-gallery figure {
+  border: 4px double #568345;
+  border-radius: 50% 50% 2px 2px;
+  overflow: hidden;
+  text-align: center;
+}
+/* Ellen's sewing book */
+.browser-viewport .page.cozy-ellen-page {
+  padding-inline: 5%;
+  background-color: #f6eed4;
+}
+.browser-viewport .page.cozy-ellen-page > header {
+  margin: 0 4%;
+  background: #fbf1ceeb;
+  border: 5px double #785b3f;
+  border-radius: 50% 50% 7px 7px / 42px 42px 7px 7px;
+  padding: 20px 5% 12px;
+  color: #4c3920;
+}
+.browser-viewport .page.cozy-ellen-page > header h1 {
+  font: italic 6.7cqi/1.1 Georgia;
+  letter-spacing: -0.05em;
+}
+.page.cozy-ellen-page .ellen-index {
+  display: grid;
+  grid-template-columns: 1fr 24% 1fr;
+  align-items: center;
+  padding: 5px 7%;
+  background: linear-gradient(transparent 48%, #8d2c36 49% 51%, transparent 52%);
+}
+.browser-viewport .page .ellen-index button {
+  padding: 9px 6px;
+  font: italic bold 14px Georgia;
+  color: #fff3da;
+  background: #7e313b;
+  border: 2px dashed #d6b88e;
+  box-shadow: 0 0 0 3px #7e313b;
+}
+.page.cozy-ellen-page > section {
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  align-items: start;
+  gap: 0;
+  background: linear-gradient(90deg, #f1dfb7, #fff7dc 35%, #bb9f75 40%, #eed4a8 42%, #fff7dc 50%);
+  box-shadow: 3px 5px 2px #65452780;
+  border: 4px double #835535;
+}
+.page.cozy-ellen-page > section article {
+  background: none;
+  border: none;
+  padding: 13px 9%;
+  font-family: Georgia;
+}
+.page.cozy-ellen-page > section article p:first-letter {
+  float: left;
+  font: 32px/1 Georgia;
+  color: #844228;
+  padding-right: 2px;
+}
+.page .hem-pocket {
+  margin: 9px auto;
+  padding: 9px;
+  color: #fffbe1;
+  background: repeating-linear-gradient(45deg, #3a5260 0 4px, #485e69 4px 6px);
+  border: 2px dashed #f0d7ab;
+  box-shadow: 0 0 0 4px #3a5260;
+  border-radius: 3px 3px 42% 42% / 3px 3px 16px 16px;
+}
+.page .hem-pocket div {
+  margin: 10px auto;
+  background: #fcf0c5;
+  transform: rotate(-3deg);
+  color: #453a35;
+  font: 14px "Comic Sans MS";
+  padding: 8px;
+}
+.page.cozy-ellen-page .cozy-generated-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 6px 4%;
+}
+.page.cozy-ellen-page .cozy-generated-gallery figure:nth-child(even) {
+  transform: rotate(4deg);
+  margin-top: 12px;
+}
+.page.cozy-ellen-page .cozy-generated-gallery img {
+  height: auto;
+}
+
+/* Sue's fridge door and blanket fort */
+.browser-viewport .page.cozy-sue-page > header {
+  background: linear-gradient(115deg, #b3c8bc, #fffdf3 43%, #bad0c5);
+  border: 6px ridge #c8d1c1;
+  border-radius: 32px 32px 0 0;
+  padding: 13px 4%;
+  color: #374761;
+}
+.browser-viewport .page.cozy-sue-page > header h1 {
+  font: bold 5cqi/0.99 "Comic Sans MS";
+  color: #c33e32;
+  transform: rotate(-2deg);
+  text-shadow: 2px 2px white;
+}
+.page.cozy-sue-page .fridge-magnet {
+  flex-shrink: 0;
+  border: 3px outset #fff8;
+  box-shadow: 2px 4px #32503980;
+}
+.page.cozy-sue-page .fort-post {
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  align-items: center;
+  margin: 7px 4%;
+  padding: 10px 3%;
+  background: #fef6db;
+  color: #3c284c;
+  border: 7px solid transparent;
+  border-image: repeating-linear-gradient(
+      120deg,
+      #325b93 0 10px,
+      #eee8cf 10px 19px,
+      #b33e34 19px 28px,
+      #eee8cf 28px 37px
+    )
+    7;
+  transform: rotate(1deg);
+  font: 14px/1.3 "Comic Sans MS";
+  box-shadow: 4px 4px #59291845;
+}
+.page .fort-post summary {
+  color: #184077;
+  font-weight: bold;
+  text-decoration: underline;
+}
+.page .fort-post details details {
+  border-left: 3px dotted #9a2844;
+  padding-left: 6px;
+}
+.page .fort-post p {
+  margin: 4px;
+}
+.page.cozy-sue-page .sue-corkboard {
+  grid-template-columns: 1fr 41%;
+  gap: 9px;
+  background: repeating-linear-gradient(30deg, #c18b58 0 2px, #c29264 2px 4px);
+  border: 5px ridge #965522;
+  padding: 10px 5%;
+}
+.page .sue-corkboard .yellow-note {
+  grid-row: 1/3;
+  font-family: "Comic Sans MS";
+}
+.page .sue-corkboard .broken-photo {
+  min-height: 98px;
+  transform: rotate(4deg);
+}
+.page .sue-corkboard .blue-note {
+  min-height: 0;
+  transform: rotate(-4deg);
+}
+.page .sue-corkboard article:before {
+  content: "";
+  display: block;
+  margin: -15px auto 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(at 35% 30%, white, red, #680134);
+  box-shadow: 1px 3px #48282370;
+}
+.page.cozy-sue-page .cozy-generated-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 4px 3%;
+}
+.page.cozy-sue-page .cozy-generated-gallery figure:first-child {
+  grid-row: span 2;
+  transform: rotate(-5deg);
+}
+.page.cozy-sue-page .cozy-generated-gallery figure:first-child img {
+  height: auto;
+}
+.page .rainy-list {
+  border: 0;
+  border-left: 6px dotted #b27e68;
+  transform: rotate(2deg);
+  background: repeating-linear-gradient(#fcfaee 0 18px, #c2c7d7 19px);
+  font: 14px/19px "Comic Sans MS";
+}
+/* Tom: topographic field guide */
+.browser-viewport .page.cozy-tom-page > header {
+  padding: 18px 6% 25px;
+  gap: 8px;
+  border-radius: 38px 10px 6px 5px;
+  background: linear-gradient(115deg, #573e2e 0 25%, #372a1e 25% 27%, #33452d 27%);
+  clip-path: polygon(0 0, 100% 0, 100% 87%, 68% 87%, 64% 100%, 33% 100%, 30% 87%, 0 87%);
+}
+.browser-viewport .page.cozy-tom-page > header h1 {
+  font: bold 4.6cqi/1 Georgia;
+  color: #fff5b4;
+}
+.page .tom-blind {
+  margin: 10px 4%;
+  background: #28382a;
+  border: 6px ridge #9e734b;
+  padding: 9px;
+  color: #fef4ca;
+}
+.page .tom-blind summary {
+  text-align: center;
+  font: bold 14px "Courier New";
+}
+.page .tom-blind picture {
+  display: inline-block;
+  width: 19%;
+  vertical-align: middle;
+}
+.page .tom-blind > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.page .tom-blind label {
+  padding: 7px;
+  cursor: pointer;
+  background: #192117;
+  text-align: center;
+  font: 13px Georgia;
+}
+.page .tom-blind span,
+.page .tom-blind p {
+  display: none;
+}
+.page .tom-blind :checked + span {
+  display: block;
+}
+.page .tom-blind label img {
+  display: block;
+  margin: 6px auto;
+  width: 86%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px double #9c8d61;
+}
+.page .tom-blind > div:has(label:first-child :checked):has(label:nth-child(2) :checked) p {
+  display: block;
+  grid-column: 1/-1;
+  margin: 0;
+  font: 14px Georgia;
+}
+/* Pam's folding table */
+.browser-viewport .page.cozy-pam-page > header {
+  padding: 18px 4% 22px;
+  gap: 6px;
+  background: linear-gradient(40deg, #d49bb0 19%, transparent 19%), linear-gradient(-40deg, #e2b0bb 19%, #fff5d6 19%);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 78% 78%, 70% 100%, 30% 100%, 22% 78%, 0 78%);
+  border: 0;
+  color: #662247;
+}
+.browser-viewport .page.cozy-pam-page > header h1 {
+  font: italic bold 5.3cqi/0.95 Georgia;
+}
+.page .pam-trimmings {
+  display: flex;
+  justify-content: center;
+  margin: 9px auto;
+  gap: 6px;
+}
+.browser-viewport .page .pam-trimmings button {
+  min-width: 26%;
+  padding: 7px 3px;
+  background: #973e67;
+  color: white;
+  transform: rotate(-4deg);
+  border: 2px dashed #ffe3ea;
+  font: bold 13px Georgia;
+}
+.browser-viewport .page .pam-trimmings button:nth-child(2) {
+  transform: rotate(3deg);
+  background: #336c69;
+}
+.page.cozy-pam-page .craft-scraps {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 8px;
+  margin: 10px 4%;
+}
+.page.cozy-pam-page .craft-scraps article {
+  padding: 10px 8%;
+  background: #fff7e1;
+  transform: rotate(-2deg);
+}
+.page.cozy-pam-page .craft-scraps article + article {
+  grid-column: 2;
+  grid-row: 1/3;
+  transform: rotate(2deg);
+  background: #e2f4f3;
+}
+.page.cozy-pam-page .craft-photo {
+  min-height: 83px;
+  transform: rotate(-5deg);
+  background: #f7cdde;
+  border: 5px solid white;
+}
+.page .pam-card {
+  display: grid;
+  grid-template-columns: 20% 1fr;
+  gap: 7px;
+  align-items: center;
+  margin: 18px 4%;
+  padding: 12px 3%;
+  background: #fff9d8;
+  border: 4px dashed #90435c;
+  box-shadow: 4px 5px #68294e44;
+  transform: rotate(-1deg);
+  font: bold 15px Georgia;
+  color: #85314b;
+}
+.page .pam-card button {
+  width: 30%;
+  font: bold 12px Georgia;
+  background-color: #c98da1;
+  background-image: repeating-linear-gradient(45deg, #fff8 0 3px, transparent 3px 7px);
+  padding: 10px 2px;
+  color: #2f1520;
+  transform: rotate(-6deg);
+  margin: 10px 1%;
+  border: 3px outset #f4c6cf;
+}
+.page .pam-card button:nth-child(2) {
+  background:
+    radial-gradient(white 0 1px, transparent 2px) 0/9px 9px,
+    #ffc2bd;
+  transform: rotate(7deg);
+}
+.page .pam-card button:nth-child(3) {
+  background: repeating-linear-gradient(-45deg, #265580 0 8px, #4984a6 8px 11px);
+  color: white;
+}
+.page .pam-card button[aria-pressed="true"] {
+  transform: none;
+  border: 3px dashed white;
+  box-shadow: 0 0 0 2px #823e67;
+}
+.page .pam-card output {
+  display: block;
+  color: #395250;
+  font: 14px Georgia;
+}
+.page.cozy-pam-page .cozy-generated-gallery {
+  display: grid;
+  grid-template-columns: 53% 1fr;
+  gap: 8px;
+  margin: 8px 4%;
+}
+.page.cozy-pam-page .cozy-generated-gallery figure:first-child {
+  grid-row: span 2;
+}
+.page.cozy-pam-page .cozy-generated-gallery figure:first-child img {
+  height: auto;
+}
+
+/* Soundwave • each member built a player */
+.page [data-audition] output {
+  display: block;
+  font-size: 13px;
+  line-height: 1.28;
+  margin: 4px 0;
+}
+.page [data-audition] button {
+  cursor: pointer;
+  border: 3px outset #d7d5cc;
+  min-height: 32px;
+  padding: 4px 8px;
+  margin: 2px;
+  font: bold 13px Arial;
+  background: #ddd;
+  color: #211525;
+}
+.page [data-audition] button:active {
+  border-style: inset;
+}
+.page [data-audition] button:hover {
+  outline: 2px dotted currentColor;
+  outline-offset: 1px;
+}
+.page.sound-user-page :is(section, article) p {
+  line-height: 1.34;
+}
+.page.sound-user-page .sound-user-header small {
+  line-height: 1.25;
+}
+.page.sound-user-page .sound-user-footer button {
+  padding: 5px 7px;
+  font-size: 12px;
+}
+.page.sound-user-page .sound-scrapbook article {
+  font-size: 14px;
+}
+/* Steph bedazzled the pager herself */
+.browser-viewport .page.sound-boyband > header {
+  border: 6px double #fff6de;
+  box-shadow: 4px 3px #a3488e;
+  background: radial-gradient(at 55% 90%, #ffd7ee, #ad2188 70%, #60226d);
+  border-radius: 80px 20px 72px 18px;
+  transform: rotate(-1deg);
+  padding: 15px 7%;
+  margin: 5px 2%;
+}
+.browser-viewport .page.sound-boyband > header h1 {
+  font: italic bold 5.8cqi/0.97 "Comic Sans MS";
+  letter-spacing: -0.05em;
+  color: #fffbce;
+  text-shadow:
+    2px 3px #692258,
+    -1px -1px #6b3c62;
+}
+.page.sound-boyband > header p {
+  text-shadow: none;
+  color: #742056;
+  background: #ffedf7;
+  padding: 2px 8px;
+  display: inline-block;
+  font: bold 12px Georgia;
+}
+.page.sound-boyband marquee {
+  padding: 4px;
+  color: #fffba3;
+  background: #5e1b60;
+}
+.page .steph-pager {
+  width: 92%;
+  margin: 12px auto;
+  padding: 6px 5% 9px;
+  background: linear-gradient(#fdc4fb, #c381cd 65%, #684577);
+  border: 5px outset #fbbbf6;
+  border-radius: 45px 14px 38px 32px;
+  box-shadow: 3px 4px #442454;
+}
+.page .steph-pager > div {
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  align-items: center;
+  gap: 5px;
+}
+.page .steph-pager output {
+  font: bold 13px/1.14 "Courier New";
+  padding: 6px;
+  color: #21311f;
+  background: repeating-linear-gradient(#cbe985 0 2px, #c0df87 3px);
+  border: 4px inset #a280b6;
+  border-radius: 6px;
+}
+.page .steph-pager nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.browser-viewport .page .steph-pager button {
+  border-radius: 45%;
+  border: 3px outset #fdf4ff;
+  color: #5f215c;
+  font: bold 12px Arial;
+  background: linear-gradient(white, #ffc7fe);
+  padding: 4px 7px;
+}
+.browser-viewport .page .steph-pager button[aria-pressed="true"] {
+  background: #ffe75c;
+  border-style: inset;
+}
+.page.sound-boyband .sound-scrapbook {
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 14px 3%;
+  padding: 8px;
+}
+.page.sound-boyband .sound-scrapbook article {
+  background: #fff4fd;
+  color: #592544;
+  border: 3px dashed #db61bd;
+  border-radius: 28px 5px;
+}
+.page.sound-boyband .sound-scrapbook article:nth-child(2) {
+  background: #f3e0fa;
+  border-color: #754d88;
+  grid-area: 1/2/3/3;
+  transform: rotate(1deg);
+}
+.page.sound-boyband .sound-scrapbook article:nth-child(2):before {
+  content: "1    2    3    4";
+  white-space: pre;
+  display: block;
+  background: #6c327f;
+  color: #ffed4f;
+  font: bold 13px "Courier New";
+  padding: 8px 3px;
+  text-align: center;
+  margin-bottom: 8px;
+  transform: rotate(-6deg);
+}
+/* Sid's torn gig tickets */
+.browser-viewport .page.sound-punk > header {
+  padding: 15px 6%;
+  transform: rotate(-2deg);
+  background: repeating-linear-gradient(92deg, #db2240 0 4px, #d01c39 4px 6px);
+  clip-path: polygon(
+    0 0,
+    14% 5%,
+    16% 0,
+    37% 6%,
+    44% 1%,
+    76% 4%,
+    81% 0,
+    100% 4%,
+    98% 94%,
+    77% 100%,
+    68% 93%,
+    52% 100%,
+    24% 95%,
+    20% 100%,
+    1% 95%
+  );
+}
+.browser-viewport .page.sound-punk > header h1 {
+  font: 6.3cqi/0.98 Impact;
+  color: black;
+  background: white;
+  padding: 1px 6px;
+  display: table;
+  text-shadow: 2px 2px #ccc;
+}
+.page .sid-stubs {
+  display: grid;
+  grid-template-columns: 1fr 21% 1fr 1fr;
+  gap: 6px;
+  align-items: center;
+  margin: 7px 3%;
+  background: linear-gradient(transparent 44%, #131117 44% 57%, transparent 57%);
+}
+.browser-viewport .page .sid-stubs button {
+  transform: rotate(4deg);
+  padding: 7px 3px;
+  color: #141114;
+  background: #ffea81;
+  border: 0;
+  border-inline: 4px dashed #151215;
+  font: 16px Impact;
+  text-transform: uppercase;
+}
+.browser-viewport .page .sid-stubs button:last-child {
+  transform: rotate(-6deg);
+  background: #faf6ee;
+}
+.page.sound-punk .punk-chords {
+  color: #fffcef;
+  background: #151211;
+  border: 4px solid #f72c50;
+  transform: rotate(2deg);
+}
+.page .punk-chords button {
+  background: #f5f3ee;
+  color: black;
+  font: 21px Impact;
+  border-radius: 48% 50% 49% 50% / 35% 36% 65% 64%;
+  min-width: 44px;
+  min-height: 45px;
+  transform: rotate(-9deg);
+}
+.page .punk-chords button[aria-pressed="true"] {
+  background: #ff3558;
+  color: #1c0210;
+}
+.page.sound-punk .sound-scrapbook {
+  grid-template-columns: 58% 1fr;
+  margin: 14px 3%;
+  gap: 7px;
+}
+.page.sound-punk .sound-scrapbook article {
+  border: 4px solid black;
+  box-shadow: 4px 5px #da2546;
+  transform: rotate(2deg);
+  font-family: "Raven Typewriter", "Courier New";
+}
+.page.sound-punk .sound-scrapbook article + article {
+  transform: rotate(-3deg);
+  background: #ffec8c;
+}
+/* Mason found this wood grain in the disk that came with the scanner */
+.browser-viewport .page.sound-grunge > header {
+  border: 0;
+  border-left: 7px double #cec09b;
+  box-shadow: 2px 4px #150f11;
+  transform: rotate(-1.4deg);
+  padding: 12px 5%;
+  margin-inline: 2%;
+  background: repeating-linear-gradient(175deg, #201916 0 3px, #2e2320 4px, #221913 8px);
+}
+.browser-viewport .page.sound-grunge > header h1 {
+  color: #f9e9b8;
+  text-transform: lowercase;
+  font:
+    4.9cqi/1 "Raven Typewriter",
+    "Courier New";
+  letter-spacing: -0.06em;
+}
+.page .mason-board {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  align-items: center;
+  padding: 9px 3%;
+  margin: 9px 3%;
+  background: repeating-conic-gradient(#232323 0 25%, #131413 0 50%) 0/5px 5px;
+  border: 7px ridge #8b765c;
+  border-radius: 11px;
+  color: #eff1d1;
+  font: 14px "Courier New";
+  box-shadow: inset 0 0 0 2px #af9b6e;
+}
+.page .mason-board button {
+  background: radial-gradient(#4c4337, #161718);
+  border: 4px ridge #937745;
+  min-width: 57px;
+  font: bold 12px "Courier New";
+  border-radius: 50%;
+  color: #f1e4b4;
+  padding: 7px;
+}
+.page .mason-board button[aria-pressed="true"] {
+  box-shadow: inset 0 0 5px #ff782d;
+  border-color: #f08e4e;
+  color: #ffaf36;
+}
+.page .mason-board output {
+  font-family: "Courier New";
+}
+.page.sound-grunge .grunge-settings {
+  margin: 15px 2%;
+  background: linear-gradient(125deg, #342b29, #181717);
+  border: 4px outset #665d55;
+  padding: 10px;
+}
+.page .grunge-settings dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+.page .grunge-settings dl div {
+  display: block;
+  border: 0;
+  font-size: 13px;
+}
+.page .grunge-settings dt {
+  background: #b9ac92;
+  color: #271813;
+  text-align: center;
+  padding: 5px;
+  transform: rotate(-3deg);
+  font: bold 14px "Courier New";
+}
+.page .grunge-settings dd {
+  padding: 6px 0;
+  margin: 0;
+}
+.page.sound-grunge .mason-listening-log {
+  margin-inline: 5%;
+  border-left: 6px dotted #ecddb8;
+  padding: 9px 4%;
+  transform: rotate(-1deg);
+}
+/* Simon's transit sampler */
+.browser-viewport .page.sound-breakbeat > header {
+  color: #d8ff46;
+  background: repeating-linear-gradient(0deg, #140f35 0 2px, #231951 2px 4px);
+  padding: 15px 7%;
+  clip-path: polygon(5% 0, 77% 0, 81% 6%, 100% 6%, 100% 78%, 93% 100%, 26% 100%, 23% 91%, 0 91%, 0 28%);
+  border: 0;
+}
+.browser-viewport .page.sound-breakbeat > header h1 {
+  font: italic bold 5.3cqi/0.97 Arial;
+  letter-spacing: -0.08em;
+  text-shadow: 3px 2px #6e1aca;
+}
+.page .simon-bus {
+  margin: 6px 1%;
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  gap: 8px;
+  align-items: center;
+  background: linear-gradient(115deg, #ecb926 0 24%, #14182e 24%);
+  border: 4px ridge #acaee0;
+  padding: 7px 4%;
+  color: #93ffef;
+  font: bold 13px "Courier New";
+  border-radius: 40px 4px 4px 18px;
+}
+.page .simon-bus button {
+  background: linear-gradient(#b0e9ff, #559ac0);
+  box-shadow: 0 3px #080727;
+  color: #101125;
+  transform: skew(-9deg);
+  border-color: #94b0da;
+  font: bold 12px "Courier New";
+}
+.page .simon-bus button[aria-pressed="true"] {
+  background: #eaff32;
+  box-shadow: 0 0 7px #de3dda;
+}
+.page .simon-bus output {
+  color: #f4ebff;
+}
+.page.sound-breakbeat .breakbeat-panel {
+  border: 6px double #627bea;
+  background: repeating-linear-gradient(90deg, #131133 0 24px, #171744 24px 25px);
+  border-radius: 7px 44px 7px 28px;
+}
+.page.sound-breakbeat .breakbeat-panel dl div {
+  border: 3px inset #6d71b3;
+  background: #100c28;
+  color: #ccff91;
+}
+/* Cass's portable radio */
+.browser-viewport .page.sound-country > header {
+  padding: 18px 7% 12px;
+  background: radial-gradient(ellipse at top, #934726, #51231d);
+  border: 6px double #eac776;
+  border-radius: 50% 50% 7px 7px / 38px 38px 7px 7px;
+  box-shadow: inset 0 0 0 2px #5b271f;
+}
+.browser-viewport .page.sound-country > header h1 {
+  font: bold italic 5.1cqi/1 Georgia;
+  letter-spacing: -0.04em;
+  color: #ffe7b6;
+  text-shadow: 3px 3px #371e19;
+}
+.page .cass-wire {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 4%;
+  background: repeating-linear-gradient(4deg, #5b301f 0 1px, #6a3b27 2px 5px);
+  border: 6px ridge #bf8355;
+  box-shadow: 3px 5px #37151480;
+  border-radius: 24px;
+  padding: 8px;
+  color: #fff4bf;
+  font: italic 15px Georgia;
+}
+.page .cass-wire picture {
+  display: grid;
+  max-width: 132px;
+  align-items: center;
+  border-radius: 50%;
+  border: 5px ridge #cd9e5c;
+  aspect-ratio: 1.45;
+  background:
+    radial-gradient(#3e2308 1px, transparent 2px) 0/5px 5px,
+    #ddb273;
+}
+.page .cass-wire button {
+  color: #44190d;
+  background: #fee3a9;
+  border-color: #e2bf87;
+  box-shadow: 2px 3px #381d0f;
+  min-width: 22%;
+  border-radius: 4px;
+}
+.page .cass-wire button[aria-pressed="true"] {
+  border-style: inset;
+  background: #ffb047;
+}
+.page .cass-wire output {
+  background: #35180c;
+  color: #ffd79b;
+  font: 14px Georgia;
+  padding: 5px;
+}
+.page.sound-country .country-notebook {
+  transform: rotate(-3deg);
+  border-left: 6px dotted #905840;
+  line-height: 24px;
+}
+.page.sound-country .country-notebook p {
+  line-height: 24px;
+  font: 15px/24px "Comic Sans MS";
+}
+/* Rico's record crate and one-speaker A/B test */
+.browser-viewport .page.sound-rap > header {
+  padding: 14px 5%;
+  border: 5px ridge #dfb765;
+  background: repeating-linear-gradient(130deg, #21132e 0 8px, #2b163b 8px 11px);
+  border-radius: 6px 44px 0 6px;
+}
+.browser-viewport .page.sound-rap > header h1 {
+  font: italic 6cqi/1 Impact;
+  text-shadow: 3px 3px #6b306c;
+  transform: rotate(-2deg);
+  color: #ffe26c;
+}
+.page .rico-dub,
+.page .rico-compare {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(65deg, #12101d 0 32%, #272339 32%);
+  border: 5px ridge #c5b578;
+  padding: 7px 4%;
+  margin: 11px 2%;
+  color: #ffdb72;
+  font: bold 13px "Courier New";
+}
+.page .rico-dub {
+  border-radius: 55px 11px 22px 55px;
+  box-shadow: inset 0 0 0 3px #201629;
+}
+.page .rico-dub button,
+.browser-viewport .page .rico-compare button {
+  background: #f1cf55;
+  color: #2c142c;
+  border: 3px outset #fff2aa;
+  font: bold 13px "Courier New";
+  padding: 4px 6px;
+}
+.page .rico-dub button[aria-pressed="true"],
+.page .rico-compare button[aria-pressed="true"] {
+  color: #1b1524;
+  background: #65f3d9;
+  border-style: inset;
+}
+.page .rico-dub output,
+.page .rico-compare output {
+  color: #fff1fa;
+}
+.page.sound-rap .rico-session-strip {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4%;
+}
+.page.sound-rap .rico-session-strip figure:first-child {
+  grid-row: span 2;
+  transform: rotate(-5deg);
+  border: 5px solid #ffebac;
+}
+.page.sound-rap .rico-session-strip figure:first-child img {
+  height: auto;
+}
+.page.sound-rap .rap-rhyme-book {
+  margin: 15px 5%;
+  transform: rotate(-1.8deg);
+  color: #211427;
+  background: repeating-linear-gradient(#fff9d3 0 22px, #95b6b1 23px);
+  border-left: 6px dotted #211427;
+}
+.page.sound-rap .rap-rhyme-book h2 {
+  color: #6d2750;
+}
+.page.rico-deep-cuts > header {
+  padding: 14px 6%;
+  background: repeating-radial-gradient(circle at 90% 50%, #221835 0 4px, #342043 5px 7px);
+  border-bottom: 6px double #eebe55;
+}
+.page.rico-deep-cuts > header h1 {
+  font: italic 7.4cqi/1 Impact;
+  color: #ffea7c;
+  transform: rotate(-2deg);
+}
+.page .rico-compare {
+  margin: 14px 5%;
+  transform: rotate(1deg);
+  background: #1c1721;
+  border-color: #ab5895;
+}
+.page .rico-guide-archive {
+  grid-template-columns: 40% 1fr;
+  gap: 8px;
+}
+.page .rico-guide-archive figure:last-child {
+  grid-area: 1/2/3/3;
+  align-self: center;
+}
+.page .rico-guide-archive figure:last-child img {
+  height: auto;
+}
+.page .rico-guide-list article {
+  width: 93%;
+  border-left: 7px solid #f5c545;
+  border-radius: 0 40px 12px 0;
+  grid-template-columns: 12% minmax(0, 1fr);
+}
+.page .rico-guide-list article:nth-child(even) {
+  margin-left: auto;
+  border-color: #ab77ff;
+}
+@container document (max-width:545px) {
+  .page.cozy-ellen-page > section {
+    grid-template-columns: 1fr;
+    background: #fff6d7;
+  }
+  .page.cozy-ellen-page > section article {
+    border-bottom: 2px double #956c58;
+  }
+  .page.cozy-pam-page .craft-scraps,
+  .page.cozy-sue-page .sue-corkboard {
+    margin-inline: 2%;
+  }
+  .page .grunge-settings dl {
+    grid-template-columns: 1fr;
+  }
+  .page.sound-boyband .sound-scrapbook article:nth-child(2):before {
+    white-space: normal;
+  }
+  .page .rico-guide-list article {
+    width: 100%;
+    gap: 5px;
+    padding: 8px;
+  }
+}
+
+/* Printed backs within the browser's wallpaper frame. */
+.user-page-frame:has(> .cozy-ruth-page) {
+  background-image:
+    radial-gradient(circle at 4px 5px, #707c4026 2px, transparent 3px),
+    repeating-linear-gradient(90deg, #866c2820 0 2px, transparent 2px 26px);
+  background-size:
+    26px 26px,
+    auto;
+}
+.user-page-frame:has(> .cozy-ellen-page) {
+  background-image:
+    repeating-linear-gradient(0deg, #73471e10 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, #65492710 0 1px, transparent 1px 5px);
+  border-inline: 5px double #af9468;
+}
+.user-page-frame:has(> .cozy-sue-page) {
+  background-image:
+    repeating-linear-gradient(90deg, #5b989630 0 11px, transparent 11px 22px),
+    repeating-linear-gradient(0deg, #55968d33 0 11px, transparent 11px 22px);
+}
+.user-page-frame:has(> .cozy-tom-page) {
+  background-image:
+    linear-gradient(90deg, #42532c1c 1px, transparent 1px), linear-gradient(#40562726 1px, transparent 1px);
+  background-size: 17px 17px;
+}
+.user-page-frame:has(> .cozy-pam-page) {
+  background-image:
+    radial-gradient(#bd48865e 0.9px, transparent 1.5px), radial-gradient(#7c8b9f6b 1px, transparent 1.6px);
+  background-position:
+    0 0,
+    10px 10px;
+  background-size: 20px 20px;
+}
+.user-page-frame:has(> .sound-punk) {
+  background-image: repeating-linear-gradient(-75deg, #dfdfdf09 0 1px, transparent 2px 5px);
+  border-inline: 9px dashed #f6eee1;
+}
+.user-page-frame:has(> .sound-country) {
+  background-image: repeating-linear-gradient(4deg, #c5945714 0 4px, transparent 5px 16px);
+  border-inline: 6px double #814619;
+}
+.user-page-frame:has(> .sound-grunge) {
+  background-image:
+    repeating-linear-gradient(90deg, #a761461a 0 18px, transparent 18px 42px),
+    repeating-linear-gradient(0deg, #714a333b 0 17px, transparent 17px 40px);
+}
+.page.cozy-page:not(.cozy-tom-page) .cozy-generated-gallery {
+  overflow: visible;
+}
+.page.cozy-page .cozy-generated-gallery figcaption {
+  font: 12px/1.25 Georgia;
+}
+.page.rainbow-garden-page .rainbow-windowsill > div {
+  font-size: 11px;
+}
+.page.rainbow-garden-page .rainbow-windowsill b {
+  font-size: 10px;
+}
+@container document (max-width:560px) {
+  .page.rainbow-garden-page .rainbow-windowsill {
+    grid-template-columns: 1fr 1fr;
+  }
+  .page.rainbow-garden-page .seed-swap {
+    padding: 6px;
+  }
+  .page.rainbow-garden-page .seed-swap p {
+    font-size: 11px;
+  }
+  .page.rainbow-garden-page .seed-swap .rainbow-handmade-seedpacket {
+    position: static;
+    float: left;
+    margin-right: 4px;
+  }
+  .page.cozy-sue-page .fort-post details details {
+    padding-left: 3px;
+  }
+  .page.sound-punk .punk-chords button {
+    min-width: 38px;
+  }
+  .page .mason-board button {
+    min-width: 48px;
+  }
+}

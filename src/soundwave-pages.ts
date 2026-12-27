@@ -1,3 +1,8 @@
+import { keepsake, pad } from "./porch-radio";
+import { clip } from "./gif-bin";
+import { critter } from "./critters";
+import { jump } from "./homebrew";
+import { stamp } from "./homebrew";
 import {
   BYTE_BARN_COMPILATION_TRACKS,
   BYTE_BARN_COMPILATION_URL,
@@ -153,7 +158,7 @@ export const SOUNDWAVE_HOME_URLS: Record<string, string> =
   Object.fromEntries(soundwaveMembers.map((member) => [member.ownerId, member.url]));
 
 function pageHeader(kicker: string, title: string, handle: string) {
-  return `<header class="sound-user-header"><small>${kicker}</small><h1>${title}</h1><p>maintained by ${handle}</p></header>`;
+  return `<header class="sound-user-header">${handle===memberByClass.boyband.handle?stamp("heart"):handle===memberByClass.breakbeat.handle?stamp("meter"):handle===memberByClass.rap.handle?stamp("tape"):""}<small>${kicker}</small><h1>${title}</h1><p>maintained by ${handle}</p></header>`;
 }
 
 function returnToZone() {
@@ -177,7 +182,7 @@ export function soundwaveDirectoryBody(state: GameState) {
           <b>OPEN COUNTDOWN &rsaquo;</b>
         </button>` : ""}
       ${soundwaveMembers.map((member) => `<button class="soundwave-member-card member-${member.className}" data-nav="${member.url}">
-        <i><img src="${soundwavePortraitByClass[member.className]}" alt=""></i>
+        <i><img src="${soundwavePortraitByClass[member.className]}" alt=""></i>${keepsake(member.className,true)}
         <span><strong>${member.title}</strong><small>${member.description}</small><b>${member.handle} // ${member.genre}</b></span>
         <em>LISTEN IN &rsaquo;</em>
       </button>`).join("")}
@@ -203,13 +208,16 @@ export const soundwavePages: Record<string, PageDefinition> = {
     render: () => `<main class="page sound-user-page sound-boyband">
       ${pageHeader("THE UNOFFICIAL 5TH EXIT ONLINE HOTLINE", "STEPH'S 5TH EXIT HOTLINE", memberByClass.boyband.handle)}
       <marquee>*** ELIAS IS THE DREAMY ONE // MARCUS HAS THE BEST VOICE // DO NOT EMAIL ME ABOUT THIS RANKING ***</marquee>
-      <section class="steph-photo-scrapbook">
+      <section class="steph-pager" data-audition><div>${keepsake("boyband")}<output aria-live="polite">5TH EXIT • punch in the dance move of the week! (steps below)</output></div>
+        <nav>${pad("point","Point")}${pad("turn","Turn")}${pad("step","Step")}${pad("jacket","Jacket")}${jump(".sound-scrapbook","Cheat sheet")}</nav>
+      </section>
+      <div class="hotline-pages"><section class="steph-photo-scrapbook">
         ${soundPhoto(soundwaveMemberAssets.stephPortrait, "Steph posing in her bedroom beneath a wall of pop posters", "me in front of THE WALL // mom took this")}
         ${soundPhoto(soundwaveMemberAssets.stephScrapbook, "Steph's handmade boy-band scrapbook collage", "scrapbook page 11 // do not bend")}
         ${soundPhoto(soundwaveMemberAssets.stephDanceNotes, "Hand-drawn dance steps and costume notes", "the food-court routine, revised")}
       </section>
-      <section class="boyband-countdown"><h2>STEPH'S CURRENT TOP 5</h2><ol><li>Call Me From the Food Court</li><li>One More Exit</li><li>Pager Heart</li><li>Every Friday Night</li><li>Girl, Rewind</li></ol></section>
-      <section class="sound-scrapbook"><article><b>HARMONY SCIENCE</b><p>The last chorus goes up one whole step. This is why it feels like the song has physically lifted the mall roof.</p></article><article><b>DANCE MOVE OF THE WEEK</b><p>Step, point, jacket grab, quarter turn. Mom says the lamp is not part of the choreography.</p></article><article><b>WANTED</b><p>Any magazine with the blue-jacket photo. Will trade two duplicate sticker sheets.</p></article></section>
+      <section class="boyband-countdown">${clip("pearls")}<h2>STEPH'S CURRENT TOP 5</h2><ol><li>Call Me From the Food Court</li><li>One More Exit</li><li>Pager Heart</li><li>Every Friday Night</li><li>Girl, Rewind</li></ol></section>
+      </div><section class="sound-scrapbook"><article><b>${clip("note")} HARMONY SCIENCE</b><p>The last chorus goes up one whole step. This is why it feels like the song has physically lifted the mall roof.</p></article><article><b>DANCE MOVE OF THE WEEK</b><p data-life>Step, point, jacket grab, quarter turn. I put little pieces of tape down on the carpet so Mom could learn Marcus’s part. She said absolutely not. Saturday I caught her doing it with the vacuum OFF.</p></article><article><b>WANTED</b><p>Any magazine with the blue-jacket photo. Will trade two duplicate sticker sheets.</p></article></section>
       ${returnToZone()}
     </main>`
   },
@@ -229,14 +237,15 @@ export const soundwavePages: Record<string, PageDefinition> = {
     ],
     render: () => `<main class="page sound-user-page sound-punk">
       ${pageHeader("COPIED AT INKMOTH // STAPLED WRONG ON PURPOSE", "SID'S STAPLED NOISE", memberByClass.punk.handle)}
-      <section class="sid-xerox-strip">
+      <nav class="sid-stubs" data-movie-after>${jump(".punk-manifesto","Show #14")}${keepsake("punk")}${jump(".punk-chords","Learn guitar")}${jump(".sound-scrapbook","Flyers")}</nav>
+      <div class="sid-columns"><section class="sid-xerox-strip">
         ${soundPhoto(soundwaveMemberAssets.sidPortrait, "Sid outside a small suburban show hall", "SID // waiting for somebody with the key")}
         ${soundPhoto(soundwaveMemberAssets.sidBasementShow, "A crowded basement punk show", "THE CART RETURNS // song maybe four")}
         ${soundPhoto(soundwaveMemberAssets.sidXeroxNotebook, "Sid's photocopied punk notebook and flyer pages", "INKMOTH COPY // toner setting: too much")}
       </section>
-      <section class="punk-manifesto"><h2>LOCAL SHOW REPORT #14</h2><p><b>The Cart Returns</b> played behind the bowling alley. Power went out during song three. Nobody noticed until song five.</p><p>Cover: $4. Floor: sticky. Drummer: excellent. Bathroom: absolutely not.</p></section>
-      <div class="punk-chords"><b>THREE CHORDS YOU NEED</b><code>E5 &nbsp; A5 &nbsp; B5</code><span>the fourth chord is leaving</span></div>
-      <section class="sound-scrapbook"><article><b>DEMO WANTED</b><p>If your band has a tape, put the band name on both the case AND the cassette.</p></article><article><b>NEXT SHOW</b><p>Saturday at the old VFW hall. Bring exact change and do not lean on the fuse box.</p></article></section>
+      <section class="punk-manifesto">${clip("spikes")}<h2>LOCAL SHOW REPORT #14</h2><p><b>The Cart Returns</b> played behind the bowling alley. Power went out during song three. Nobody noticed until song five.</p><p data-life>Four bucks to get in. Halfway through the set somebody came around with a coffee can for the drummer’s bus fare home. I put in my last dollar. Later I saw him walking up the hill with the can in one hand and his snare in the other. Turns out the last bus goes at ten.</p></section>
+      <div class="punk-chords" data-audition><b>THREE CHORDS YOU NEED</b><div>${pad("E5","E5")}${pad("A5","A5")}${pad("B5","B5")}</div><output aria-live="polite">Press to play. The fourth chord is leaving.</output></div>
+      </div><section class="sound-scrapbook"><article><b>DEMO WANTED</b><p data-life>Go down to <button type="button" class="pen-link" data-nav="web://inkmoth.copy/home">InkMoth</button> and ask Ian for the misprints. Read page 4 straight into page 13. By sheer dumb luck it makes the mayor sound like he’s looking for a bass player.</p></article><article><b>NEXT SHOW</b><p>Saturday at the old VFW hall. Bring exact change and do not lean on the fuse box.</p></article></section>
       ${returnToZone()}
     </main>`
   },
@@ -256,14 +265,16 @@ export const soundwavePages: Record<string, PageDefinition> = {
     ],
     render: () => `<main class="page sound-user-page sound-grunge">
       ${pageHeader("TUNED DOWN // RECORDED TOO HOT", "THE LOW-CEILING GUITAR ROOM", memberByClass.grunge.handle)}
+      <nav class="fuzz-pedals">${jump(".grunge-tape-log","Tapes")}${jump(".grunge-settings","Fuzz")}${jump(".mason-songbook","Tabs")}${jump(".mason-listening-log","After 1 AM")}</nav>
+      <section class="mason-board" data-audition>${keepsake("grunge")}<div><b>practice #6 • solo a channel</b><div>${pad("room","Room")}${pad("amp","Amp")}${pad("furnace","Heat")}</div><output aria-live="polite">Dad thinks I bought a bass. Try the last two.</output></div></section>
       <section class="mason-contact-sheet">
         ${soundPhoto(soundwaveMemberAssets.masonPortrait, "Mason playing guitar in his basement", "practice room // ceiling not pictured")}
         ${soundPhoto(soundwaveMemberAssets.masonFuzzFloor, "Fuzz pedals and cables on worn basement carpet", "current signal chain // gray one is broken correctly")}
         ${soundPhoto(soundwaveMemberAssets.masonTapeBox, "A shoebox of hand-labeled cassette bootlegs", "the tape box // ask before dubbing")}
       </section>
-      <section class="grunge-tape-log"><h2>TAPE BOX</h2><p><b>RESERVOIR SAINTS - 8/12/98</b><br>Third-generation dub. Crowd louder than guitar. Keep.</p><p><b>GARAGE PRACTICE #6</b><br>One complete song, five false starts, furnace at 60Hz.</p></section>
+      <section class="grunge-tape-log">${clip("tapeworm")}<h2>TAPE BOX</h2><p><b>RESERVOIR SAINTS - 8/12/98</b><br>Third-generation dub. Crowd louder than guitar. Keep.</p><p><b>GARAGE PRACTICE #6</b><br>One complete song, five false starts, furnace at 60Hz.</p></section>
       <section class="grunge-settings"><h2>FUZZ SETTINGS</h2><dl><div><dt>GAIN</dt><dd>all the way, then apologize</dd></div><div><dt>TONE</dt><dd>about 2 o'clock</dd></div><div><dt>LEVEL</dt><dd>depends whether Dad is home</dd></div></dl></section>
-      <section class="mason-songbook"><header><small>NOTEBOOK PAGE // DO NOT READ OVER MY SHOULDER</small><h2>WORKING SONGS</h2></header><article><b>WINDOW WELL</b><p>Drop D. Starts quiet. The second verse still has no words, which is better than having bad words.</p><code>D5 — F5 — C5 — let the open string ring too long</code></article><article><b>THE ROOM ABOVE THE FURNACE</b><p>Probably not about anybody. It is about a room. And a furnace. The tape version has a good mistake after the bridge.</p><code>fuzz on // tone low // do not fix the mistake</code></article></section>
+      <section class="mason-songbook"><header><small>NOTEBOOK PAGE // DO NOT READ OVER MY SHOULDER</small><h2>WORKING SONGS</h2></header><article><b>WINDOW WELL</b><p>Drop D. Starts quiet. The second verse still has no words, which is better than having bad words.</p><code>D5 — F5 — C5 — let the open string ring too long</code></article><article><b>THE ROOM ABOVE THE FURNACE</b><p data-life>you can hear my dad come downstairs in the middle eight. he stood there waiting for us to finish so he could get to the freezer. i was going to cut it but the stairs come in right on the beat.</p><code>fuzz on // tone low // do not fix the mistake</code></article></section>
       <section class="mason-listening-log"><h2>LATE-NIGHT LISTENING LOG</h2><p><b>1:12 AM:</b> Reservoir Saints bootleg. Crowd is louder than the solo. Still better than most clean recordings.</p><p><b>1:37 AM:</b> College radio played a song with no chorus. Wrote down the frequency, then lost the paper.</p><p><b>2:04 AM:</b> Furnace clicked on in B. It is in the song now.</p></section>
       <blockquote>"Perfectly clean audio is hiding something." - Mason, after losing the original tape</blockquote>
       ${returnToZone()}
@@ -285,14 +296,19 @@ export const soundwavePages: Record<string, PageDefinition> = {
     ],
     render: () => `<main class="page sound-user-page sound-breakbeat">
       ${pageHeader("BPM 148 // BUFFER 64K // MIND THE SPEAKERS", "SIMON // BREAK THE BEAT", memberByClass.breakbeat.handle)}
+      <nav class="mix-console" aria-label="Deck controls">${jump(".simon-sampler-rack","A • STUDIO")}${critter("bass")}${jump(".breakbeat-panel","B • TRACK")}</nav>
+      <section class="simon-bus" data-audition data-movie-after>${keepsake("breakbeat")}<div><b>CONCRETE ORBIT / BUS KIT</b>
+        <div>${pad("doors","PSSHT")}${pad("fare","CLINK")}${pad("scooter","KLANG!")}</div><output aria-live="polite">3 fares • 3 samples. Ollie, pad 3 is yours.</output></div></section>
       <div class="breakbeat-sequencer">${Array.from({ length: 32 }, (_, index) => `<i class="${index % 7 === 0 || index % 11 === 0 ? "hot" : ""}"></i>`).join("")}</div>
-      <section class="simon-sampler-rack">
+      <section class="simon-sampler-rack"><div class="mix-deck">
         ${soundPhoto(soundwaveMemberAssets.simonPortrait, "Simon at his bedroom sampler workstation", "STUDIO B // studio A is the kitchen")}
         ${soundPhoto(soundwaveMemberAssets.simonSampler, "Chunky sampler, drum machine, and floppy disks", "64K OF UNREASONABLE POWER")}
-        ${soundPhoto(soundwaveMemberAssets.simonRaveFlyers, "Neon rave flyers and speaker diagrams under blacklight", "flyers worth saving // addresses removed")}
+        <button class="flip-record" aria-label="Flip studio photos">FLIP ↻</button>
+        </div><div class="mix-deck">${soundPhoto(soundwaveMemberAssets.simonRaveFlyers, "Neon rave flyers and speaker diagrams under blacklight", "flyers worth saving // addresses removed")}
         ${soundPhoto(soundwaveMemberAssets.simonSpeakerBench, "Disassembled speakers and headphones on Simon's repair bench", "speaker surgery // patient survived")}
+        <button class="flip-record" aria-label="Flip flyer and repair photos">FLIP ↻</button></div>
       </section>
-      <section class="breakbeat-panel"><h2>CURRENT PROJECT: CONCRETE ORBIT</h2><p>Sources: one drum machine, bus-door hiss, a dropped toolbox, and the dial-up noise my brother says I am not allowed to sample again.</p><dl><div><dt>A SIDE</dt><dd>fast / rude / nearly finished</dd></div><div><dt>B SIDE</dt><dd>faster / ruder / corrupted</dd></div></dl></section>
+      <section class="breakbeat-panel"><h2>CURRENT PROJECT: CONCRETE ORBIT</h2><p data-life>Got the bus doors on tape. Cost me three fares. First driver kept asking what I was doing, second one had the radio on. Third guy shut the engine off and opened and closed them for me till the air ran out. That little whistle at the end is him. <button type="button" class="pen-link" data-nav="web://xtreme.zone/users/scootlordollie/home">Ollie</button>, the only thing I got of your big legal victory was the bit where you drop the scooter.</p><dl><div><dt>A SIDE</dt><dd>fast / rude / nearly finished</dd></div><div><dt>B SIDE</dt><dd>faster / ruder / corrupted</dd></div></dl></section>
       <aside class="breakbeat-warning">WARNING: LOW FREQUENCIES MAY REARRANGE FLOPPY DISKS</aside>
       ${returnToZone()}
     </main>`
@@ -313,15 +329,16 @@ export const soundwavePages: Record<string, PageDefinition> = {
     ],
     render: () => `<main class="page sound-user-page sound-country">
       ${pageHeader("SATURDAY RADIO // FAIRGROUND NOTES // OPEN-MIC CHORDS", "CASS'S COUNTRY NOTEBOOK", memberByClass.country.handle)}
-      <section class="cass-photo-album">
+      <nav class="cass-strings" aria-label="Pick a page">${critter("cactus")}${jump(".country-radio","Top 3")}${jump(".country-notebook","Lyrics")}${jump(".country-show","Gigs")}</nav>
+      <section class="cass-wire" data-audition data-movie-after>${keepsake("country")}<div><b>My little AM set • pick a preset</b><div>${pad("dial","610")}${pad("fair","830")}${pad("grill","905")}</div><output aria-live="polite">Recorded off the kitchen radio. Listen for the fair tune on the last two.</output></div></section>
+      <div class="cass-photo-album">
         ${soundPhoto(soundwaveMemberAssets.cassPortrait, "Cass holding her acoustic guitar on the porch", "one more before the light went away")}
         ${soundPhoto(soundwaveMemberAssets.cassCountyStage, "Cass playing with a country trio at the county fair", "county fair // second set")}
         ${soundPhoto(soundwaveMemberAssets.cassLyricNotebook, "Cass's lyric notebook, chord diagrams, and guitar picks", "Thursday notebook page")}
         ${soundPhoto(soundwaveMemberAssets.cassOpenMic, "Cass singing at a small community-room open mic", "Glasswater Grill // somebody actually listened")}
-      </section>
       <section class="country-radio"><h2>THIS WEEK'S COUNTY COUNTDOWN</h2><ol><li>Buck Hollister - Two Lanes Home</li><li>June Wilder - Porch Light</li><li>The Mile Markers - County Line Coffee</li></ol></section>
-      <section class="country-notebook"><h2>SONG IDEA</h2><p>Verse one: leaving the fair after they shut the lights off.<br>Verse two: finding one ride still running.<br>Chorus: needs a better rhyme for "parking lot."</p></section>
-      <aside class="country-show"><b>NEXT OPEN MIC:</b> Thursday, 7 PM, back room of the Glasswater Grill. Sign-up is on a clipboard, not online.</aside>
+      <section class="country-notebook"><h2>SONG IDEA</h2><p data-life>After they shut the fair down there was one little girl still going around on the swings. The man would stop the ride, go over and push the hair out of her eyes and start it again.<br><br>Found out Sunday it was his daughter. There’s my last verse.</p></section>
+      <aside class="country-show"><b>NEXT OPEN MIC:</b> Thursday, 7 PM, back room of the Glasswater Grill. Sign-up is on a clipboard, not online.</aside></div>
       ${returnToZone()}
     </main>`
   },
@@ -342,6 +359,8 @@ export const soundwavePages: Record<string, PageDefinition> = {
     ],
     render: (state) => `<main class="page sound-user-page sound-rap">
       ${pageHeader("LOCAL TAPES // BEAT NOTES // VERSES IN PROGRESS", "RICO'S RHYME & TAPE EXCHANGE", memberByClass.rap.handle)}
+      <nav class="rico-switches">${clip("dub","Tape tree")}${jump(".rap-tape-deck","▶ Play list")}${jump(".rap-rhyme-book","✎ Rhymes")}${jump(".rico-listening-guide","★ Guide")}</nav>
+      <aside class="rico-dub" data-audition data-movie-after>${keepsake("rap")}<div>${pad("bike","Bell check")}${pad("echo","Count me in")}<output aria-live="polite">DYNAMO CITY / two cuts from the same kid’s bike bell.</output></div></aside>
       <section class="rico-archive-lead">
         ${soundPhoto(soundwaveMemberAssets.ricoPortrait, "Rico at his kitchen-table recording station", "RICO // kitchen session 10/29")}
         <div>
@@ -349,7 +368,7 @@ export const soundwavePages: Record<string, PageDefinition> = {
           ${soundPhoto(soundwaveMemberAssets.ricoTapeWall, "Rico's organized wall and crates of traded mixtapes", "trade wall // duplicates live in the red crate")}
         </div>
       </section>
-      <section class="rap-tape-deck"><h2>NOW IN THE DECK</h2><p><b>SIDE A:</b> Dynamo City cipher, recorded behind the rec center.</p><p><b>SIDE B:</b> three instrumentals and somebody asking where the extension cord went.</p></section>
+      <section class="rap-tape-deck"><h2>NOW IN THE DECK</h2><p data-life><b>SIDE A:</b> Dynamo City cipher, behind the rec center. Listen close when it gets quiet. Kid on a bike finishes my line before I do. I’ve been doing that verse for two years and that’s the first time I ever heard it coming back at me.</p><p><b>SIDE B:</b> three instrumentals and somebody asking where the extension cord went.</p></section>
       <section class="rico-session-strip">
         ${soundPhoto(soundwaveMemberAssets.ricoCipher, "Rico hosting an outdoor cipher behind the recreation center", "REC CENTER CIPHER // extension cord recovered")}
         ${soundPhoto(soundwaveMemberAssets.ricoRhymeNotebook, "Rico's rhyme notebook covered in arrows and revisions", "page 47 // arrows mean try again")}
@@ -385,6 +404,8 @@ export const soundwavePages: Record<string, PageDefinition> = {
     searchTerms: ["weird page music", "deep cuts", "page songs", "commercial jingles", "rico recommendations"],
     render: (state) => `<main class="page rico-deep-cuts">
       <header><small>RHYMETAPE_RICO PRESENTS</small><h1>DEEP-CUT WEB GUIDE</h1><p>good sounds hiding behind bad layouts, strange hobbies, and terrible deals</p></header>
+      <section class="rico-compare" data-audition>${keepsake("guide")}<div><b>CHEAP SPEAKER TEST • my copy of the beat on page 03</b>
+        <div>${pad("square","A / straight")}${pad("late","B / behind")}${jump(".rico-byte-barn-pick","03 ↓")}</div><output aria-live="polite">Same four kicks. What moved?</output></div></section>
       <section class="rico-guide-rules"><b>THE RULES</b><span>1. Let the loop play twice.</span><span>2. Cheap speakers are the final judge.</span><span>3. A ridiculous source is still a source.</span></section>
       <section class="rico-guide-archive">
         ${soundPhoto(soundwaveMemberAssets.ricoWebGuide, "Rico's binder of printed strange web pages and listening notes", "THE BINDER // volume two")}
@@ -398,7 +419,7 @@ export const soundwavePages: Record<string, PageDefinition> = {
         <article><b>04</b><div><h2>COSMIC CRUST</h2><p>The pizza page sounds like a keyboard fell into a planetarium. The second track is smoother. Both make the coupon section feel much more important.</p><button data-nav="web://cosmiccrust.biz/home">ENTER ORBIT &rsaquo;</button></div></article>
       </section>
       ${state.storyPhase >= 4
-        ? `<aside class="rico-guide-update phase-three"><b>UPDATE // I GUESS THIS WAS IMPORTANT</b><p>Ten major artists made a Byte Barn record and now they are all playing one festival. The traffic is bigger than Orbit has seen in years. I still like the crooked original clap best.</p><button data-nav="${BYTE_BARN_COMPILATION_URL}">OPEN BYTE BARN FOREVER &rsaquo;</button></aside>`
+        ? `<aside class="rico-guide-update phase-three"><b>UPDATE // I GUESS THIS WAS IMPORTANT</b><p>I played the single off the radio. Right before the first clap the DJ says nine in ten of us are ready to move on. Flip over to Orbit. Same line, word for word. Who gave him that? Anyway I taped the whole thing. Left the talking on this time.</p><button data-nav="${BYTE_BARN_COMPILATION_URL}">OPEN BYTE BARN FOREVER &rsaquo;</button></aside>`
         : state.storyPhase >= 3
           ? `<aside class="rico-guide-update"><b>UPDATE // SOMEBODY BOUGHT THE WHOLE TOP BANNER</b><p>The countdown says ten signals and one source. Label people keep visiting the fan-cover pages, then refusing to answer questions. I have a guess. I am not posting it yet.</p><button data-nav="${BYTE_BARN_TEASER_URL}">WATCH THE SIGNAL &rsaquo;</button></aside>`
         : state.storyPhase >= 2
@@ -452,13 +473,23 @@ STATUS:       FINAL CLEARANCE</pre>
     minimumPhase: 4,
     hubId: "zone-soundwave",
     searchTerms: ["byte barn", "tribute album", "compilation cd", "covers", "remixes", "popular artists", "jingle"],
-    render: () => `<main class="page byte-barn-tribute-page">
+    render: (state) => `<main class="page byte-barn-tribute-page">
       <header class="tribute-masthead">
         <div class="tribute-label-line"><span>ORBITNET + SOUNDWAVE PRESENT</span><b>WORLDWIDE WEB PREMIERE // NOVEMBER 1999</b></div>
         <img src="${tributeAssets.campaignLogo}" alt="Byte Barn Forever chrome campaign logo">
         <p>10 ARTISTS // 1 FORGOTTEN JINGLE // 1 NIGHT AT GLASSWATER EXPO</p>
-        <nav><button data-song-nav="${BYTE_BARN_COMPILATION_URL}" data-song-file="${BYTE_BARN_COMPILATION_TRACKS[0].track.file}">▶ PLAY THE ALBUM</button><button data-nav="web://bytebarn.com/home">HEAR THE ORIGINAL</button></nav>
+        <nav><button data-play-album data-song-nav="${BYTE_BARN_COMPILATION_URL}" data-song-file="${BYTE_BARN_COMPILATION_TRACKS[0].track.file}">▶ PLAY THE ALBUM</button><button data-nav="web://bytebarn.com/home">HEAR THE ORIGINAL</button></nav>
       </header>
+      ${state.storyPhase === 4 && state.flags.randy_first_page_revealed ? `<aside class="tribute-cue">
+        <b>BarnBeat_Ben • Festival photo desk</b>
+        <button data-direct-mail="reunion-ring-invitation">${state.readDirectMessageIds?.includes("reunion-ring-invitation") ? "Read Ben’s mail again" : "New mail • One more weird find"}</button>
+      </aside>` : ""}
+      <aside class="tribute-cue">
+        <b>91.7 FM • ${state.flags.radio_correction ? "AMENDED COPY" : "BREAKFAST SPOT"}</b>
+        ${state.flags.radio_correction
+          ? '“You voted for a song. We never asked you about the investigation.” <button data-nav="web://nightsignal.net/home">Station correction</button>'
+          : '“Nine in ten say it’s time to move on.” [CUE TRACK 01 • NO PAUSE] <button data-casebook>Compare with Trial 12C</button>'}
+      </aside>
       <section class="tribute-lead">
         <div class="tribute-package-viewer">
           <div class="tribute-jewel-main"><img data-tribute-main src="${tributeAssets.albumFront}" alt="Byte Barn Forever front cover"><i></i></div>
@@ -477,7 +508,7 @@ STATUS:       FINAL CLEARANCE</pre>
           <p>Then the versions escaped Orbit. Now ten major artists have produced completely sincere songs from one extremely inexpensive commercial tune: love songs, mall elegies, punk complaints, heavy breakdowns, and a country song about loading a computer into a truck.</p>
           <aside class="tribute-festival-callout"><small>JUST ANNOUNCED</small><b>BYTE BARN FOREVER LIVE!</b><span>All ten artists // one night // Glasswater Expo Pavilion // Orbit simulcast</span></aside>
           <blockquote>“Some songs wait for radio. This one waited inside an obsolete computer-store homepage.”<br><b>— RhymeTape_Rico</b></blockquote>
-          <button data-song-nav="${BYTE_BARN_COMPILATION_URL}" data-song-file="${BYTE_BARN_COMPILATION_TRACKS[0].track.file}">START WITH TRACK 01 &rsaquo;</button>
+          <button data-play-album data-song-nav="${BYTE_BARN_COMPILATION_URL}" data-song-file="${BYTE_BARN_COMPILATION_TRACKS[0].track.file}">START WITH TRACK 01 &rsaquo;</button>
         </div>
       </section>
       <section class="tribute-signal">
@@ -503,7 +534,7 @@ STATUS:       FINAL CLEARANCE</pre>
         <figure><img src="${tributeAssets.stickerSheet}" alt="Byte Barn Forever promotional sticker designs"><figcaption>FIRST-PRESSING PROMOTIONAL STICKER SHEET</figcaption></figure>
         <figure><img src="${tributeAssets.campaignAd}" alt="Byte Barn Forever launch artwork with a concert crowd"><figcaption>THE CAMPAIGN IMAGE NOW APPEARING IN MUSIC MAGAZINES</figcaption></figure>
       </section>
-      <aside class="tribute-impact"><b>ORBIT TRAFFIC BULLETIN // RECORD HIGH</b><p>The surprise CD and festival announcement produced the busiest day in network history. New accounts are arriving faster than the old directory can alphabetize them. For the first time in years, actual listener traffic exceeds the carrier's continuation floor.</p><small>OTHER NETWORK TOPIC: Continuity audit and identity-reconstruction report // archived in Backchannel</small></aside>
+      <aside class="tribute-impact"><b>ORBIT TRAFFIC BULLETIN // RECORD HIGH</b><p>${state.flags.radio_correction ? "91.7 CORRECTION • Your calls are votes for songs. Nobody asked you to drop the audit. We’ve withdrawn the nine-in-ten claim." : "Nine in ten say it’s time to move on."} Which track should open the show? The switchboard is full. Keep those votes coming! For the first time in years there are enough listeners on the line to keep Orbit on the air.</p><button data-nav="web://orbitnet.local/community/continuity-report">OTHER NETWORK TOPIC • Continuity audit and identity-reconstruction report // 7 replies</button></aside>
       <footer><button data-nav="web://orbitnet.local/zones/soundwave">&larr; SOUNDWAVE</button><span>BYTE BARN FOREVER // AN ORBIT-BORN PHENOMENON</span><button data-nav="web://bytebarn.com/home">THE ORIGINAL BYTE BARN SITE &rsaquo;</button></footer>
     </main>`
   }

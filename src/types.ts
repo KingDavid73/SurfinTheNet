@@ -69,7 +69,22 @@ export interface PageComment {
   revealAfterVisit: number;
 }
 
+export interface CaseProgress {
+  solved: string[];
+  compared: boolean;
+  consoleOpen: boolean;
+  correctionAired: boolean;
+  notesOnly: boolean;
+  shared: boolean;
+  campaign: boolean;
+  calledNell: boolean;
+}
+
 export interface PageCommentRequest {
+  communityExcerpt?: string;
+  usedLines?: string[];
+  recoveredSlip?: boolean;
+  caseProgress?: CaseProgress;
   ownerId: string;
   pageUrl: string;
   pageTitle: string;
@@ -98,6 +113,7 @@ export interface AmbientPostJob {
 }
 
 export interface AmbientCommentRequest {
+  communityExcerpt?: string;
   personaId: string;
   pageOwnerId: string;
   pageUrl: string;
@@ -120,8 +136,10 @@ export interface AmbientCommentResult {
 }
 
 export interface DesktopSettings {
-  theme: "classic" | "plum" | `zone-${string}`;
-  wallpaper: "teal" | "clouds" | `zone-${string}`;
+  theme: "classic" | "plum" | `zone-${string}` | `club-${string}`;
+  wallpaper: "teal" | "clouds" | `zone-${string}` | `club-${string}`;
+  charm?: string;
+  compact?: boolean;
   cursor: "arrow" | "star" | `cursor-${number}`;
   musicVolume: number;
   browserTextSize: "small" | "medium" | "large" | "extra-large";
@@ -196,9 +214,25 @@ export interface HelperProgressContext {
   discoveredMysteries: string[];
   darkRavenVaultUnlocked: boolean;
   continuityConsoleUnlocked: boolean;
+  revival?: {
+    correctionAired: boolean;
+    spareDesk?: string;
+    newcomerVisible: boolean;
+    followingRandy: boolean;
+    evidence: string[];
+    parts: string[];
+    built: boolean;
+    published: boolean;
+    distributed: boolean;
+  };
 }
 
 export interface DirectReplyRequest {
+  communityExcerpt?: string;
+  usedLines?: string[];
+  recoveredSlip?: boolean;
+  caseProgress?: CaseProgress;
+  questReplyDue?: boolean;
   ownerId: string;
   channel: DirectChannel;
   playerMessage: string;
@@ -243,7 +277,14 @@ export interface PageMusicTrack {
   midiUrl?: string;
 }
 
+export interface JournalEntry {
+  id: string;
+  at: string;
+  text: string;
+}
+
 export interface GameState {
+  journal: JournalEntry[];
   version: number;
   playerName: string;
   storyPhase: StoryPhase;
@@ -258,6 +299,8 @@ export interface GameState {
   currentUrl: string;
   settings: DesktopSettings;
   gameTime: string;
+  homepage?: import("./homepage").Homepage;
+  lastSleep?: { from: string; to: string };
   pageComments: PageComment[];
   ambientPostQueue: AmbientPostJob[];
   pageVisitCounts: Record<string, number>;

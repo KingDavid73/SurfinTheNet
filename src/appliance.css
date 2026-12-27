@@ -1,0 +1,212 @@
+/* Orbit appliance shell. Webpage art and app behavior remain in styles.css/main.ts. */
+.desktop {
+  --appliance-face: #dddcc9;
+  --appliance-ink: #143f47;
+  --appliance-glass: #126576;
+  --appliance-accent: #edbd65;
+  font-family: Tahoma, Arial, sans-serif;
+}
+.desktop.wallpaper-teal {
+  background: radial-gradient(ellipse at 30% 10%, #2d7580, transparent 65%), #103d50;
+}
+.desktop.theme-plum { --appliance-face: #dbcdda; --appliance-glass: #625277; --appliance-accent: #dcadc1; }
+.desktop[class*="theme-zone-"] { --appliance-face: color-mix(in srgb, var(--zone-face) 30%, #e3e2d0); --appliance-glass: var(--zone-title-a); --appliance-accent: var(--zone-accent); }
+.appliance-brand { position: absolute; top: 17px; left: 27px; display: grid; gap: 3px; color: #f4e8cf; text-shadow: 0 2px 3px #06303e; }
+.appliance-brand b { font: 700 19px "Orbit Audiowide", sans-serif; letter-spacing: .22em; }
+.appliance-brand span { font-size: 9px; letter-spacing: .12em; }
+.appliance-home {
+  position: absolute;
+  left: 50%; top: calc(50% - 20px);
+  transform: translate(-50%, -50%);
+  width: min(96vw, calc((100vh - 90px) * 1.776833), 1200px);
+  aspect-ratio: 1672 / 941;
+  background: url("../assets/images/appliance/orbit-appliance-home.png") center / 100% 100% no-repeat;
+  border-radius: 49%;
+  filter: drop-shadow(0 12px 14px #001d2c80);
+}
+.appliance-hub {
+  position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 8px; width: 27%; color: #f8eed7; text-align: center;
+  text-shadow: 0 2px 4px #082833;
+}
+.appliance-hub > b { font: 700 clamp(25px, 3.7vw, 48px) "Orbit Audiowide", sans-serif; letter-spacing: -.08em; }
+.appliance-hub > b span { color: #efc572; font-weight: 400; }
+.appliance-hub > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.appliance-hub small { font-size: 9px; letter-spacing: .18em; color: #b9dad5; }
+.appliance-home .desktop-icons { inset: 0; width: auto; display: block; }
+.appliance-home .desktop-icons > button {
+  position: absolute; transform: translate(-50%, -50%); width: 112px; min-height: 92px;
+  gap: 4px; padding: 7px 8px; border: 1px solid #fff7d1b0; border-radius: 48% 46% 42% 42%;
+  color: #123e47; text-shadow: 0 1px #fff8e2;
+  background: linear-gradient(145deg, #fbf3da, #cccdbb);
+  box-shadow: inset 2px 2px 3px #fff9df, inset -3px -3px 5px #82928c, 3px 5px 7px #174f5770;
+  transition: filter .15s, box-shadow .15s;
+}
+.appliance-home .desktop-icons > button:hover { filter: brightness(1.08); box-shadow: inset 2px 2px 3px #fff, inset -3px -3px 5px #82928c, 0 0 0 3px #edbd65, 3px 6px 9px #174f5770; }
+.appliance-home .desktop-icons > button:focus-visible { outline: 3px solid #ffd264; outline-offset: 4px; }
+.appliance-home .desktop-icons > button:active { box-shadow: inset 3px 4px 7px #82928c, 1px 2px 3px #174f5770; }
+.appliance-home .desktop-icon { width: 48px; height: 48px; }
+.appliance-home .desktop-icon img { width: 48px; height: 48px; filter: drop-shadow(1px 2px 1px #15434d45); }
+.appliance-home .desktop-icons b { font-size: 11px; }
+.appliance-home .desktop-icon.terminal { background: none; border: 0; box-shadow: none; }
+.appliance-terminal-glyph { display: grid; place-items: center; width: 43px; height: 38px; color: #dcebad; text-shadow: 0 0 3px #8fe9a6; background: linear-gradient(#183d50, #082733); border: 3px ridge #b5cfbe; border-radius: 11px; font: 700 19px monospace; transform: rotate(-5deg); }
+.appliance-home [data-open="browser"] { left: 50%; top: 20%; }
+.appliance-home [data-open="music"] { left: 73%; top: 29%; }
+.appliance-home [data-open="mail"] { left: 78%; top: 48%; }
+.appliance-home [data-open="files"] { left: 73%; top: 68%; }
+.appliance-home [data-open="chat"] { left: 50%; top: 77%; }
+.appliance-home [data-open="bbs"] { left: 27%; top: 68%; }
+.appliance-home [data-open="settings"] { left: 22%; top: 48%; }
+.appliance-home [data-open="helper"] { left: 27%; top: 29%; }
+.appliance-home .app-unread-badge { top: -3px; right: 3px; }
+.desktop .sticky-note { top: 14px; right: 24px; bottom: auto; width: 205px; padding: 9px 13px; gap: 3px; transform: none; color: #e4ede2; background: #123c49e8; border: 1px solid #729c9b; border-radius: 15px 5px 15px 5px; box-shadow: inset 1px 1px 2px #90b1a640; }
+.desktop .sticky-note b { text-align: left; font-size: 9px; border: 0; padding: 0; letter-spacing: .12em; color: #eac985; }
+.desktop .sticky-note span { font: 10px/1.3 Tahoma, sans-serif; }
+
+/* App windows are floating instrument panels, with an amber channel tab. */
+.desktop .app-window { padding: 7px; border: 1px solid #eee9d0; border-radius: 23px 23px 15px 15px; color: var(--appliance-ink); background: linear-gradient(135deg, #faf0d8, var(--appliance-face) 38%, #bbc4bc); box-shadow: inset 2px 2px 3px #fff8e4, inset -3px -3px 4px #829b94, 5px 9px 20px #001d3070; }
+.desktop .app-window.maximized { border-radius: 0 0 15px 15px; height: calc(100% - 44px) !important; }
+.desktop .titlebar { min-height: 32px; flex-basis: 32px; height: 32px; margin: 0 0 5px; padding: 3px 7px 3px 11px; border-radius: 17px 17px 8px 8px; color: #143e44; background: linear-gradient(105deg, #eed093, #e8bb6c 52%, #bdcfc3 52.4%, #d4dfd3); box-shadow: inset 0 1px 1px #fff8e7, 0 1px 2px #697e7560; }
+.desktop .titlebar > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.desktop .titlebar .mini-icon { flex-shrink: 0; border-radius: 50%; color: #fff5d3; background: #255b67; box-shadow: inset 1px 1px 2px #092e3c; }
+.desktop .window-buttons { flex-shrink: 0; gap: 5px; margin-left: 10px; }
+.desktop .window-buttons button { width: 25px; height: 25px; border: 1px solid #75918c; border-radius: 50%; color: #164850; background: linear-gradient(#fbf1d9, #b5c5bc); box-shadow: inset 1px 1px 1px #fff; font-size: 14px; }
+.desktop .window-buttons [data-close] { color: #663e22; background: linear-gradient(#ffe2a7, #dab875); }
+.desktop .titlebar { background: linear-gradient(105deg, color-mix(in srgb, var(--appliance-accent) 65%, #fff3d2), var(--appliance-accent) 52%, #bdcfc3 52.4%, #d4dfd3); }
+.desktop .browser-toolbar { padding: 5px 3px 8px; gap: 6px; border-bottom: 1px solid #849f98; }
+.desktop .browser-toolbar > button, .desktop .address-form button,
+.desktop .mail-toolbar button, .desktop .files-toolbar button { color: #e7f4e9; background: linear-gradient(#397a85, #164d60); border: 1px solid #30616a; border-radius: 12px; box-shadow: inset 0 1px 2px #c6e5d780, 1px 2px 2px #758b8260; }
+.desktop .browser-toolbar > button { width: 32px; height: 32px; flex-shrink: 0; }
+.desktop .browser-toolbar > button:disabled { opacity: .48; text-shadow: none; }
+.desktop .address-form { gap: 7px; min-width: 0; }
+.desktop .address-form label { color: #27515a; font-size: 10px; }
+.desktop .address-form input { color: #193e43; height: 31px; border: 1px solid #748e84; border-radius: 16px; padding: 4px 12px; background: #fbf6e4; box-shadow: inset 2px 3px 4px #3a6b6540, 0 1px #fff; font-size: 12px; }
+.desktop .address-form button { height: 30px; padding: 0 12px; }
+.desktop .browser-text-size { background: transparent; border: 0; color: #28545c; }
+.desktop .browser-text-size select { border: 1px solid #809a90; border-radius: 8px; height: 27px; background: #eef0da; }
+.desktop .bookmark-row { color: #315660; border: 0; padding: 4px 9px 7px; }
+.desktop .bookmark-row button { color: #245765; text-decoration: none; padding: 3px 8px; border-radius: 9px; background: #faf5df9c; box-shadow: inset 0 1px #fff8; }
+.desktop .bookmark-overflow select { color: #245765; background: #f4efd9; border: 1px solid #8ba296; border-radius: 8px; }
+.desktop .browser-viewport { border: 1px solid #748b80; border-radius: 10px 10px 6px 6px; }
+.desktop .browser-status { color: #26515a; border: 0; padding-top: 6px; }
+.desktop .browser-footer { border-top: 0; padding-top: 4px; }
+.desktop .browser-footer .page-midi-player { border: 1px solid #829e91; border-radius: 12px; background: linear-gradient(#e6ead4, #adcbc0); box-shadow: inset 0 1px #ffffe8; }
+.desktop .browser-footer .midi-display { border-radius: 8px; border: 1px solid #347079; }
+.desktop .browser-footer .midi-controls button { background: linear-gradient(#497e84, #1a5262); color: #f9eccb; border: 1px solid #255965; border-radius: 8px; box-shadow: inset 0 1px #d3e2c880; }
+.desktop .mail-toolbar, .desktop .files-toolbar { background: #dce0ce; border-color: #9bab9b; }
+.desktop .mail-sidebar, .desktop .settings-sidebar { background: #d3dfd1; color: #214951; }
+.desktop .mail-sidebar button, .desktop .settings-sidebar button { border-radius: 10px; }
+.desktop .mail-sidebar button.active, .desktop .settings-sidebar button.active { background: #215e6b; color: #f3f5df; }
+.desktop .settings-tabs button, .desktop .chat-contact, .desktop .mail-list button { border-radius: 8px; }
+.desktop .mail-layout, .desktop .files-layout { border: 1px solid #8da393; border-radius: 12px; overflow: hidden; }
+.desktop .mail-layout > aside, .desktop .settings-layout > aside, .desktop .files-layout > aside { color: #234f57; background: linear-gradient(var(--appliance-face), #cad9c8); }
+.desktop .mail-layout aside .selected, .desktop .mail-row.selected { color: #fff4d5; background: var(--appliance-glass); border-radius: 8px; }
+.desktop .mail-columns { color: #285260; background: #e2e7d5; border-color: #a6b5a0; }
+.desktop .mail-preview { border-top: 1px solid #9eb3a5; background: #fffdf5; }
+.desktop .mail-preview h3 { color: #205767; }
+.desktop .mail-reply-button, .desktop .email-compose-form footer button { color: #fff0d2; background: var(--appliance-glass); border: 1px solid #44717b; border-radius: 12px; }
+.desktop .mail-compose { background: #e2e8d5; }
+.desktop .email-compose-form input, .desktop .email-compose-form textarea { background: #fffdf2; border: 1px solid #8ca99a; border-radius: 10px; }
+.desktop .files-toolbar span { padding: 5px 12px; background: #fff8e5; border: 1px solid #8ba292; border-radius: 15px; }
+.desktop .file-grid { background: #fffdf5; }
+.desktop .file-icon { border-radius: 14px; }
+.desktop .settings-layout fieldset { border: 1px solid #a0b5a3; border-radius: 15px; }
+.desktop .setting-option { border-radius: 12px; }
+.desktop .setting-option.selected { color: #fff4d8; background: var(--appliance-glass); border-color: #578287; }
+.desktop .settings-layout main { background: #edf0de; }
+.desktop .settings-layout legend { color: #2a5964; }
+.desktop .settings-footer { border-color: #98b2a0; }
+.desktop .settings-footer button { border: 1px solid #4e7c83; border-radius: 10px; background: var(--appliance-glass); color: #fff2d0; }
+.desktop .preview-theme-classic { background: #e3e0c9; border-radius: 9px; border: 1px solid #92a89b; }
+.desktop .preview-theme-classic::before { background: #e5bd71; }
+.desktop .preview-theme-plum { background: #dccedb; border-radius: 9px; border: 1px solid #a58ba2; }
+.desktop .preview-theme-plum::before { background: #caa8bb; }
+.desktop .aim-menu, .desktop .aim-buddy-tabs { background: #d9e1ce; border-color: #9aac9c; }
+.desktop .aim-menu button, .desktop .aim-buddy-tabs button { border-radius: 10px; color: #28505b; }
+.desktop .aim-buddy-tabs button.selected { background: var(--appliance-glass); color: #fff1cf; }
+.desktop .aim-contact { border: 1px solid #92aca0; border-radius: 13px; background: linear-gradient(#e5edda, #c8dccd); color: #244e57; }
+.desktop .aim-avatar { border-radius: 50%; border: 2px solid #e9d8aa; background: var(--appliance-glass); color: #fff1d0; }
+.desktop .chat-transcript { border: 1px solid #8aa69a; border-radius: 12px; background: #fffdf5; }
+.desktop .chat-form textarea { border: 1px solid #90a89b; border-radius: 13px; background: #fffdf2; }
+.desktop .chat-form button { border: 1px solid #44737a; border-radius: 13px; background: var(--appliance-glass); color: #fff2d0; }
+.desktop .chat-form button:disabled { color: #cee0d4; opacity: .65; text-shadow: none; }
+.desktop .ai-statusbar { color: #365e61; background: #d1dfd0; border-color: #9db4a5; border-radius: 9px; }
+
+/* Channel shelf reuses the task controls and their existing state. */
+.desktop .taskbar { inset: auto 12px 3px; height: 39px; padding: 4px 7px; align-items: center; border: 1px solid #e4e5ce; border-radius: 20px 20px 10px 10px; background: linear-gradient(#e9ead4, #b4c5bb); box-shadow: inset 0 1px #ffffeb, 0 -2px 8px #092f3c45; }
+.desktop .taskbar .start-button, .desktop .task-buttons button, .desktop .appliance-home-button { height: 29px; flex-shrink: 0; padding: 3px 10px; border: 1px solid #73938e; border-radius: 15px; color: #1b4d55; background: linear-gradient(#f2f0d7, #bacfc1); box-shadow: inset 0 1px #fff; }
+.desktop .appliance-home-button { font-size: 12px; }
+.desktop .taskbar .start-button { width: 76px; }
+.desktop .start-button span { color: #295a69; font-size: 13px; }
+.desktop .task-buttons { min-width: 0; overflow-x: auto; scrollbar-width: thin; align-items: center; }
+.desktop .task-buttons::-webkit-scrollbar { height: 3px; }
+.desktop .task-buttons::-webkit-scrollbar-thumb { background: #4c817f; border-radius: 4px; }
+.desktop .task-buttons button { max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desktop .task-buttons button.active, .desktop .start-button.pressed { color: #fff2d0; border-color: #185463; background: linear-gradient(#397984, #185166); box-shadow: inset 1px 2px 3px #133e52; }
+.desktop .taskbar time { min-width: 90px; flex-shrink: 0; border: 0; color: #224e56; }
+.desktop .taskbar time span { color: #486c6b; }
+.desktop .start-menu { left: 18px; bottom: 47px; padding: 7px; color: #214b54; background: linear-gradient(125deg, #fbf1dc, #d2ddc9); border: 1px solid #f4f0d3; border-radius: 22px 22px 14px 14px; box-shadow: inset 1px 1px #fff, 4px 7px 18px #052b3980; }
+.desktop .start-menu header { border-radius: 16px 16px 7px 7px; background: #235e6b; color: #f5e9cb; font-size: 21px; }
+.desktop .start-menu header span { font-size: 10px; }
+.desktop .start-menu button { border-radius: 10px; }
+.desktop .start-menu button:hover { background: #286674; color: #fff8df; }
+.desktop .taskbar { background: linear-gradient(#e9ead4, var(--appliance-face)); }
+.desktop .task-buttons button.active, .desktop .start-button.pressed, .desktop .start-menu header { background: var(--appliance-glass); }
+.desktop .toast { border-radius: 16px; border-color: #e7d6a5; background: #faf0d6; color: #214f59; }
+.desktop .sleep-dialog { border-radius: 20px; overflow: hidden; border-color: #dde7d4; background: #e5e9d7; }
+.desktop .sleep-dialog > header { background: #285f6b; color: #fff0cf; }
+
+/* The new artwork's power switch and display are measured in artboard coordinates. */
+.desk-stage .startup-desk-art { filter: saturate(.96) brightness(.92); }
+.desk-stage .computer-power { left: 60.65%; top: 67.2%; width: 7%; height: 12.4%; }
+.desk-stage .computer-power i { width: 65%; height: 65%; border-color: #c6efe99c; }
+.desk-stage .computer-power span { font-size: 10px; border-radius: 10px; color: #f7e6b7; background: #153b42e8; border-color: #b7d9b566; }
+.desk-stage .screen-flicker { left: 43%; top: 25.5%; width: 36%; height: 35%; border-radius: 12% / 16%; }
+.desk-stage .game-title { max-width: 37vw; left: 5vw; top: 8vh; }
+.desk-stage .game-title h1 { font-family: "Orbit Audiowide", sans-serif; font-size: clamp(30px, 4.5vw, 68px); line-height: 1.05; letter-spacing: -.055em; transform: none; color: #f4e4c1; }
+.desk-stage .game-title small { color: #acd5ca; letter-spacing: .17em; }
+.desk-stage .game-title p { max-width: 26em; font-size: clamp(11px, 1.3vw, 16px); color: #d4dccc; }
+.bios-stage { background: radial-gradient(ellipse at 50% 30%, #195366, #082936); color: #d9eee0; }
+.bios-copy { inset: 8vh 9vw; font-size: clamp(12px, 1.4vw, 18px); }
+.bios-copy header { color: #ecca87; letter-spacing: .12em; }
+.bios-copy footer { color: #88b9b9; font-size: 11px; top: 70vh; }
+.splash-stage, .login-stage, .dialup-wallpaper { background: radial-gradient(ellipse at 30% 20%, #477e84, #143c50 80%); }
+.orbitos-splash { color: #f4e8c9; filter: none; }
+.orbitos-splash h1 { color: #f4e8c9; }
+.orbitos-splash h1 b { color: #f4e8c9; }
+.orbitos-splash p { color: #b9ded8; }
+.orbitos-splash small { color: #b4d7d1; }
+.orbitos-splash .orbit-mark { border-color: #c1dcd2; background: #1f5267; box-shadow: inset 5px 5px 8px #071e3960, 3px 4px 12px #07273780; }
+.orbitos-splash .orbit-mark::after { border-color: #e8bc64; }
+.splash-stage .os-load-track { background: #123644; border: 1px solid #79a89e; border-radius: 20px; }
+.splash-stage .os-load-track i { background: #e7c572; border-radius: 5px; }
+.login-stage .login-clouds { opacity: .1; }
+.login-stage .login-logo { color: #ecddb6; text-shadow: 0 2px 5px #082d40; font-family: "Orbit Audiowide", sans-serif; }
+.login-stage .login-panel, .dialup-dialog { background: linear-gradient(140deg, #f3e9d1, #c7d9c9); color: #204d55; border: 1px solid #faf6dc; border-radius: 26px 26px 15px 15px; box-shadow: inset 1px 1px #fff, 6px 10px 24px #06243290; overflow: hidden; }
+.login-panel h1 { color: #245867; }
+.login-panel .user-profile { border-radius: 15px; background: #235c6b; color: #fff1cf; border: 1px solid #59858a; }
+.login-panel .user-avatar { border-radius: 50%; border: 2px solid #f6deb3; background: linear-gradient(#daae5d, #996b36); }
+.login-panel .new-user-form { background: #e7e9d3; border: 1px solid #a4b6a4; border-radius: 14px; }
+.login-panel .new-user-form > label { color: #245867; }
+.login-panel .new-user-form input { border: 1px solid #8b9f8d; border-radius: 10px; background: #fff9e4; }
+.login-panel .new-user-form button { border: 1px solid #235260; border-radius: 12px; color: #fff2d2; background: #286474; }
+.login-panel footer { background: #d0ddcc; color: #345c61; border-color: #9db2a1; }
+.dialup-dialog > header { background: #285e6c; color: #f7e9c6; }
+
+@media (max-width: 950px), (max-height: 650px) {
+  .appliance-home .desktop-icons > button { width: 92px; min-height: 77px; padding: 5px; }
+  .appliance-home .desktop-icon, .appliance-home .desktop-icon img { width: 39px; height: 39px; }
+  .appliance-home .desktop-icons b { font-size: 10px; }
+  .appliance-hub { gap: 5px; }
+  .appliance-hub small { font-size: 8px; letter-spacing: .1em; }
+  .appliance-brand span { font-size: 8px; }
+  .desktop .sticky-note { width: 190px; }
+  .desktop .browser-toolbar { gap: 3px; }
+  .desktop .address-form label, .desktop .browser-text-size > span { display: none; }
+  .desktop .browser-text-size select { min-width: 74px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .computer-power i, .desktop-helper .orbit-pal-body { animation: none; }
+  .desk-stage.powering .desk-camera { animation: none; }
+  .appliance-home .desktop-icons > button { transition: none; }
+}

@@ -79,7 +79,7 @@ export const dealerPages: Record<string, PageDefinition> = {
         <div class="kingcal-marquee">KING CAL WILL NOT BE UNDERSOLD! &nbsp; ESPECIALLY BY HONEST EARL, WHO IS NEITHER!</div>
         <section class="kingcal-hero">
           <div class="cal-portrait">${dealerAsset("cal-owner", "King Cal, a Black local TV salesman in a velvet-trimmed gold suit and plastic crown, leaning on his customized burgundy sedan")}<span>THE KING<br>HIMSELF!</span></div>
-          <div><p class="cal-proclamation">A ROYAL PROCLAMATION</p><h2>BAD CREDIT?<br>NO CREDIT?<br><em>NO SHAME!</em></h2><p>King Cal puts working people into dignified, previously enjoyed chariots. Our finance office says <b>YES</b> before your bank finishes saying absolutely not.</p><button data-nav="web://kingcalscars.biz/inventory">BROWSE THE KINGDOM &gt;&gt;</button><small>Approval subject to down payment, employment, residence, references, 27.9% APR, and Cal liking the cut of your jib.</small></div>
+          <div><p class="cal-proclamation">A ROYAL PROCLAMATION</p><h2>BAD CREDIT?<br>NO CREDIT?<br><em>NO SHAME!</em></h2><p data-life>YES, the crown came off on the bypass. YES, <button type="button" class="pen-link" data-nav="web://honestearl.com/home">Earl</button> found it. NO, that does not entitle him to a finder’s fee of one hundred dollars. Free oil change to the first loyal subject who brings His Majesty a photograph of Earl wearing it.</p><button data-nav="web://kingcalscars.biz/inventory">BROWSE THE KINGDOM &gt;&gt;</button><small>Approval subject to down payment, employment, residence, references, 27.9% APR, and Cal liking the cut of your jib.</small></div>
         </section>
         <section class="cal-deal">
           ${dealerAsset("cal-sedan", "King Cal's tired customized burgundy luxury sedan with whitewalls, landau roof, velour, and gold-look trim")}
@@ -152,7 +152,7 @@ export const dealerPages: Record<string, PageDefinition> = {
         <div class="earl-alert">WHY PAY FOR CAL'S CROWN? &nbsp; HONEST EARL BEATS ANY LEGIBLE OFFER BY ONE WHOLE DOLLAR!</div>
         <section class="earl-hero">
           <div>${dealerAsset("earl-owner", "Honest Earl in a white sport coat giving two thumbs up beside a yellow hatchback")}<span>THAT'S<br>HONEST EARL!</span></div>
-          <div><p>EARL'S PERSONAL PROMISE #1</p><h2>I LOOK YOU<br>IN THE EYE<br><em>BEFORE I CHECK<br>YOUR CREDIT.</em></h2><p>No banks. No judgment. Just a neighbor, a calculator, and up to 180 manageable weekly opportunities to prove yourself.</p><button data-nav="web://honestearl.com/inventory">SHAKE HANDS WITH A DEAL &gt;</button><small>Handshake is ceremonial and does not modify the retail installment contract.</small></div>
+          <div><p>EARL'S PERSONAL PROMISE #1</p><h2>I LOOK YOU<br>IN THE EYE<br><em>BEFORE I CHECK<br>YOUR CREDIT.</em></h2><p data-life><button type="button" class="pen-link" data-nav="web://kingcalscars.biz/home">King Cal</button> can pick up his crown any time he likes. The hundred dollars is for the windshield. I’ve got a receipt from the glass man and a nice clear picture of where the point went in.</p><button data-nav="web://honestearl.com/inventory">SHAKE HANDS WITH A DEAL &gt;</button><small>Handshake is ceremonial and does not modify the retail installment contract.</small></div>
         </section>
         <section class="earl-special">
           ${dealerAsset("earl-hatchback", "A tired yellow 1989 compact hatchback with balloons")}

@@ -116,7 +116,7 @@ export const ORPHAN_RUMORS = [
   "The lake's fiberglass swan boats spell names when viewed from the water tower. No photographs survived the upload.",
   "Phone books from next year are already in a locked motel room off Route 6. The room number changes in every message.",
   "A local weather presenter has not blinked since 1994. All supposed video captures point to missing files.",
-  "The old mall directory lists a basement store called TOMORROW'S RETURNS. No matching page exists.",
+  "The old mall directory lists a basement store called TOMORROW'S RETURNS. Try searching for Northbridge.",
   "Someone found a modem handshake hidden inside the high-school marching-band tape, but the audio URL has never resolved."
 ];
 
@@ -188,7 +188,7 @@ export const rumorPages: Record<string, PageDefinition> = {
     listed: false,
     render: () => rumorShell("rumor-crystal", "PRIZE FREQUENCY LAB", "THE SECRET CRYSTAL IS LISTENING",
       `<p>Three cereal boxes contained a translucent purple prize. When held near an AM radio, static changed. The effect was strongest when a hand also touched the radio antenna.</p><p>The package says “collect all four,” which may describe a toy promotion—or the four-node listening array required for complete neighborhood coverage.</p>`,
-      photo(evidence.cerealCrystal, "Crystal in original fictional package") + photo(evidence.crystalRadio, "Unauthorized breakfast-band test"),
+      photo(evidence.cerealCrystal, "Crystal still in the cereal wrapper") + photo(evidence.crystalRadio, "Unauthorized breakfast-band test"),
       "Plastic and a nearby hand can affect weak radio reception.")
   },
   "web://weather-cellar.net/project": {
@@ -257,7 +257,7 @@ export const rumorPages: Record<string, PageDefinition> = {
     searchable: false,
     listed: false,
     render: () => rumorShell("rumor-fountain", "NORTHBRIDGE MALL LISTENING POST", "THE FOUNTAIN COUNTS AFTER CLOSING",
-      `<p>The pump clicks in groups of five after 10 PM. Coins on the basin floor form three circles and a bent arrow pointing toward the food court.</p><p>A cassette recorder captured mostly rushing water, one janitor, and a noise that could be “seven” if played repeatedly.</p>`,
+      `<p>The pump clicks in groups of five after 10 PM. Coins on the basin floor form three circles and a bent arrow pointing toward the food court.</p><p>A cassette recorder captured mostly rushing water, one janitor, and a noise that could be “seven” if played repeatedly.</p><p>Someone mailed me <button data-nav="web://junior.freeport.net/~directory/night.htm">a walk through the mall after hours</button>. The fountain’s there. So is a floor we couldn’t find.</p>`,
       photo(evidence.fountainNight, "Transmission site after closing") + photo(evidence.coinPattern, "Listener positions marked in coins") + photo(evidence.fountainRecorder, "Original surveillance cassette"),
       "A mechanical pump repeats and people throw coins into fountains.")
   },

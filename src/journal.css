@@ -1,0 +1,14 @@
+.desktop .files-toolbar button { padding: 4px 12px; }
+.files-window .log-tools { gap: 9px; }
+.log-tools label { display: flex; flex: 1; min-width: 0; align-items: center; gap: 6px; font: bold 12px Tahoma, sans-serif; color: #244853; }
+.log-tools input { flex: 1; min-width: 0; padding: 4px; background: #fffdf2; border: 2px inset #fff; }
+.orbit-log { display: flex; flex-direction: column; flex: 1; min-height: 0; border: 2px inset #f8f4de; }
+.orbit-log header { display: flex; justify-content: space-between; align-items: center; color: #fff9df; background: #254755; padding: 5px 8px; font: bold 13px Tahoma, sans-serif; }
+.orbit-log button { padding: 3px 8px; font: 12px Tahoma, sans-serif; background: #f2e9ce; border: 2px outset #fff9e8; color: #233d48; }
+.orbit-log button:disabled { opacity: .58; }
+.log-paper { flex: 1; overflow-y: auto; background: linear-gradient(to right, transparent 69px,#c7938277 69px 70px, transparent 70px), repeating-linear-gradient(#fff8dc 0 23px, #a4bdba 23px 24px); color: #222e46; font: 16px/24px Georgia, serif; overflow-wrap: anywhere; }
+.log-paper article { display: grid; grid-template-columns: 70px 1fr; padding-bottom: 24px; }
+.log-paper time { font: bold 12px/24px "Courier New",monospace; text-align: center; color: #78533c; padding: 0 5px; }
+.log-paper p { margin: 0; padding: 0 15px; }
+.log-paper > p { padding-left: 85px; }
+.log-status { color: #304f56; padding: 5px 8px 2px; font: bold 11px "Courier New", monospace; }

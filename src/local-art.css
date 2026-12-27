@@ -1,0 +1,295 @@
+/* Kit's strip illustrations are kept separate from the interactive photographs. */
+.six:is(.rex, .wash, .grill, .clock)::before,
+.rc.field header::after,
+.rc.regular h1::before,
+.es-sale header::before,
+.shift-page.reel-copy header::after {
+  content: "";
+  display: block;
+  float: right;
+  width: min(33%, 190px);
+  aspect-ratio: 2;
+  background-image: url("../assets/images/pagespool/night.png");
+  background-size: 204% 408%;
+  background-position: var(--across, 1%) var(--down, 0.33%);
+  border: 3px ridge #f4cca4;
+  margin: 0 0 7px 14px;
+}
+.six.rex::before {
+  margin: 10px 12px 5px 5px;
+  width: min(30%, 156px);
+  border: 4px double #632133;
+}
+.six.rex header {
+  display: block;
+  min-height: 88px;
+}
+.six.rex h1 {
+  text-shadow:
+    1px 1px white,
+    2px 2px #f9ad33;
+}
+.six.wash::before {
+  --across: 99%;
+  border: 4px ridge #fff;
+  margin-top: 4px;
+}
+.six.wash {
+  background: linear-gradient(180deg, #9bedea, #e2fbff 48%, #b1eff0);
+}
+.six.wash h2 {
+  clear: both;
+  border-top: 3px double #2989a4;
+  padding-top: 9px;
+}
+.six.wash .six-pockets {
+  background: repeating-linear-gradient(90deg, #eefbfe, #acbdce 32%, #537b9c 33.33%);
+  border: 4px ridge white;
+  padding: 10px 0;
+  gap: 0;
+}
+.six.wash .six-pockets summary {
+  background: radial-gradient(circle at 28% 22%, #a6eeff, #124478 43%, #092248 80%);
+  box-shadow: 1px 2px 2px #203049;
+}
+.six.wash summary:hover,
+.six.wash summary:focus-visible {
+  color: #fff365;
+  outline: 2px dotted #185b85;
+}
+.six.grill::before {
+  --down: 33.44%;
+  transform: rotate(2deg);
+  border: 5px solid #fff1d8;
+  box-shadow: 2px 3px #987a59;
+}
+.six.grill {
+  border: 0;
+  background:
+    repeating-conic-gradient(#ac2728 0 25%, #fff5dc 0 50%) top left/20px 20px repeat-x,
+    repeating-conic-gradient(#ac2728 0 25%, #fff5dc 0 50%) bottom left/20px 20px repeat-x,
+    #ffe5b5;
+  padding-block: 32px;
+}
+.six.grill .six-check {
+  clear: both;
+  border-block: 2px dashed #796954;
+}
+.six.clock::before {
+  --across: 99%;
+  --down: 33.44%;
+  border-color: #718b7e;
+}
+.six.clock table {
+  clear: both;
+  background: repeating-linear-gradient(0deg, #030d04 0 2px, #121f15 2px 4px);
+  margin-top: 16px;
+}
+.six.clock td {
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 4px #aaff6d77;
+}
+.rc.field header::after {
+  --down: 66.56%;
+  float: none;
+  flex: none;
+  margin: 0 0 0 auto;
+  width: min(26%, 131px);
+  border: 2px solid white;
+}
+.rc.field header {
+  background: linear-gradient(90deg, #113d67, #24619b);
+  border-bottom: 4px double white;
+}
+.rc.field tr:nth-child(even) {
+  background: #e2ebee;
+}
+.rc.regular h1::before {
+  --down: 66.56%;
+  --across: 99%;
+  border: 1px solid #786963;
+  width: min(28%, 141px);
+  margin: -6px 0 6px 6px;
+}
+.rc.regular h1 {
+  padding-bottom: 12px;
+  border-bottom: 1px dotted #8f5959;
+  text-shadow: 2px 2px #63212b;
+}
+.rc.regular {
+  background: repeating-linear-gradient(0deg, #0c090b 0 2px, #110e0f 2px 3px);
+}
+.es-sale header::before {
+  --down: 99.67%;
+  float: left;
+  width: min(26%, 152px);
+  margin: 0 10px 0 0;
+  border: 3px double #efdda4;
+}
+.es-sale header {
+  display: flow-root;
+  background: linear-gradient(100deg, #193e39, #265a57);
+  box-shadow: 2px 2px #61453466;
+}
+.es-sale section strong {
+  display: inline-block;
+  padding: 2px 5px;
+  border: 2px solid;
+  transform: rotate(-4deg);
+}
+.shift-page.reel-copy header::after {
+  --down: 99.67%;
+  --across: 99%;
+  float: none;
+  flex: none;
+  margin: 0;
+  width: min(28%, 124px);
+  border: 2px inset #ad9569;
+}
+.shift-page.reel-copy header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.shift-page.carbon-copy header {
+  border-inline: 7px dotted #b99b74;
+  padding-inline: 10px;
+}
+.shift-page.desk-copy header {
+  background: repeating-linear-gradient(135deg, #ffffff09 0 3px, transparent 3px 8px);
+  padding-inline: 7px;
+}
+.tm-zine header {
+  background:
+    repeating-linear-gradient(90deg, #ffffff08 0 2px, transparent 2px 5px),
+    linear-gradient(90deg, #171436, #543866, #171436);
+  border-block: 4px double #f1c793;
+}
+.tm-zine h1 {
+  text-shadow: 2px 2px #0a0921;
+}
+.tm-zine article {
+  clear: both;
+  background: repeating-linear-gradient(#f8f2df 0 19px, #ece4d4 19px 20px);
+  box-shadow: 2px 3px #51435544;
+  border: 1px solid #b6ac92;
+  border-left: 6px double #a16a70;
+}
+.tm-zine article::before {
+  content: "FICTION";
+  float: right;
+  margin: 4px 4px 5px 10px;
+  padding: 2px 6px;
+  font: bold 15px "Courier New";
+  letter-spacing: 2px;
+  color: #93405c;
+  border: 2px solid;
+  transform: rotate(-8deg);
+}
+.tm-paper header {
+  padding-inline: 10px;
+  border-inline: 6px dotted #9f9279;
+}
+.tm-void blockquote {
+  transform: rotate(-1deg);
+  box-shadow: 3px 4px #542548;
+}
+.tm-void {
+  background:
+    radial-gradient(1px 1px at 80% 70%, #8f619e, transparent) 0 0/39px 45px,
+    linear-gradient(#120821, #080210);
+}
+@media (max-width: 580px) {
+  .six:is(.rex, .grill, .clock, .wash)::before {
+    float: none;
+    width: 180px;
+    margin: 0 auto 10px;
+  }
+  .es-sale header::before {
+    float: none;
+    margin: 0 auto;
+  }
+}
+
+.my-site.hp-stars > header {
+  background:
+    radial-gradient(ellipse at 50% 140%, #59216f, transparent 72%),
+    radial-gradient(#fffc 1px, transparent 1px) 0 0/43px 38px,
+    #101036;
+}
+.my-site.hp-garden > header {
+  border-block: 5px dotted #ffaabe;
+  background: linear-gradient(90deg, #163719, #316038, #163719);
+}
+.my-site.hp-garden h1 {
+  font-family: "Comic Sans MS", cursive;
+}
+.my-site.hp-arcade > header {
+  border: 3px double #fb76cf;
+  background: repeating-linear-gradient(0deg, #170f36 0 2px, #0a051b 2px 4px);
+}
+.my-site.hp-arcade h1 {
+  text-shadow:
+    3px 3px #6a0a5b,
+    -2px -1px #095dae;
+}
+.my-site > nav b {
+  letter-spacing: 2px;
+  border: 3px inset #bdb5ba;
+}
+.town-dates > header {
+  border-top: 8px solid #142444;
+  background:
+    radial-gradient(1px 1px at 75% 35%, white, transparent) 0 0/23px 17px,
+    radial-gradient(2px 2px, #91affe, transparent) 0 0/47px 39px,
+    linear-gradient(#101841, #2c497b);
+}
+.town-dates > header:before {
+  content: "";
+  display: block;
+  height: 13px;
+  margin: -15px 0 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 17px,
+    #252642 17px 18px,
+    #aebad5 18px 20px,
+    #f2f5ff 20px 22px,
+    #898dbe 22px 24px,
+    #13142a 24px 26px,
+    transparent 26px 36px
+  );
+}
+.town-dates > nav button[aria-pressed="true"] {
+  box-shadow: inset 0 -4px #9f2834;
+}
+
+.six.missing:has(ul) {
+  background: linear-gradient(90deg, #141837 0 20px, #d79d51 20px 24px, #ffefcc 24px);
+  padding-left: 42px;
+  color: #251c40;
+  font: 16px/1.45 Georgia;
+}
+.six.missing:has(ul) h1 {
+  color: #792455;
+  border-bottom: 4px double #c9784e;
+  font: italic bold 32px Georgia;
+}
+.six.missing li::marker {
+  content: "★  ";
+  color: #b7412c;
+}
+.six.night details {
+  border: 6px ridge #8b674e;
+  background: #100e23;
+}
+.six.night details p {
+  margin: 10px;
+}
+.ps-rail .ps-print:not(.ps-large) + svg {
+  display: block;
+  width: 50%;
+  margin-bottom: 6px;
+}

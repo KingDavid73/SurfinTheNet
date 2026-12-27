@@ -28,13 +28,13 @@ const EMPTY_TURN: ConversationQuestTurn = {
 
 function asksForFavoriteGame(message: string) {
   const normalized = message.toLowerCase();
-  const asksPreference = /\b(favou?rite|best|like most|love most|top)\b/.test(normalized);
-  const asksGame = /\b(game|axiom|rpg|role.?playing|play)\b/.test(normalized);
+  const asksPreference = /\b(favou?rites?|favs?|faves?|best|like (?:the )?(?:most|best)|love (?:the )?most|top|number one)\b/.test(normalized);
+  const asksGame = /\b(games?|axiom|rpgs?|role.?playing|play|titles?)\b/.test(normalized);
   return asksPreference && asksGame;
 }
 
 function mentionsVelvetFavorite(message: string) {
-  return /\brain\s+city(?:\s+2091)?\b/i.test(message);
+  return /\brain[\s-]*city(?:[\s-]*2091)?\b/i.test(message);
 }
 
 function velvetAnswerHasArrived(messages: DirectMessage[], gameTime: string) {
@@ -125,10 +125,10 @@ export function phaseOneConversationQuest(input: ConversationQuestInput): Conver
 export function finalizeConversationQuestReply(turn: ConversationQuestTurn, generatedReply: string) {
   const reply = generatedReply.trim();
   if (turn.markVelvetAsked && !mentionsVelvetFavorite(reply)) {
-    return `${VELVET_FAVORITE_GAME}. Every witness remembers a different version of the city, so it feels alive in a way most game worlds do not.`;
+    return `${VELVET_FAVORITE_GAME}. Two witnesses can stand on the same corner and remember entirely different streets. I keep a map for each of them.`;
   }
   if (turn.lagHintDue && !/\bMMDD\b|month[- ]day/i.test(reply)) {
-    return "Trade paid: Raven writes four-digit personal dates in month-day order—MMDD. Whose date is your problem.";
+    return "okay. market research complete. raven puts the month first on his four-digit date locks. MMDD. and you never heard me ask about velvet.";
   }
   return reply;
 }

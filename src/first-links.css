@@ -1,0 +1,969 @@
+/* Juniper cuts her menu out of the back of the seed catalog. */
+.site-rainbow .rainbow-garden-page .rainbow-masthead {
+  text-align: center;
+  padding: 8px 100px 0;
+  min-height: 0;
+  border-bottom: 0;
+  margin-bottom: 9px;
+  background: radial-gradient(ellipse at top, #fffcc2 18%, #fddeef 57%, #bde4dc 58%, #daecfe 67%, #f6d0e3 68%);
+}
+.site-rainbow .rainbow-masthead::before,
+.site-rainbow .rainbow-masthead::after {
+  transform: none;
+}
+.site-rainbow .rainbow-masthead h1 {
+  font-size: clamp(28px, 6.8cqi, 51px);
+  letter-spacing: -2px;
+  line-height: 1.06;
+}
+.site-rainbow .rainbow-garden-page .rainbow-masthead marquee {
+  display: block;
+  margin: 7px -85px 0;
+  width: auto;
+  box-sizing: border-box;
+  border-bottom: 2px dotted #cb599a;
+}
+.site-rainbow .rainbow-masthead > small {
+  letter-spacing: 0.06em;
+}
+.site-rainbow .rainbow-home-grid .rainbow-sidebar {
+  border: none;
+  box-shadow: none;
+  background: linear-gradient(90deg, transparent 48%, #768840 48% 52%, transparent 52%);
+  padding-inline: 0;
+  transform: none;
+  align-self: start;
+}
+.site-rainbow .rainbow-garden-page .rainbow-sidebar > h2 {
+  margin: 0 auto 3px;
+  background: #fff2b4;
+  color: #863858;
+  border: 3px double #994671;
+  font-size: 19px;
+  transform: rotate(-4deg);
+  padding: 5px;
+}
+.rainbow-sidebar nav.page-links {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+}
+.rainbow-home-grid .rainbow-sidebar nav.page-links button {
+  width: 94%;
+  margin: 2px 0;
+  min-width: 0;
+  text-align: center;
+  color: #354a1a;
+  background: linear-gradient(160deg, #faffc6, #a0d486);
+  border: 2px outset #90b962;
+  border-radius: 2px 69% 2px 65% / 2px 50% 2px 49%;
+  padding: 7px 12px;
+  box-shadow: 2px 2px #74496755;
+  transform: rotate(3deg);
+}
+.rainbow-home-grid .rainbow-sidebar nav.page-links button:nth-child(even) {
+  justify-self: end;
+  border-radius: 65% 2px 60% 2px / 50% 2px 50% 2px;
+  transform: rotate(-3deg);
+  color: #712751;
+  background: linear-gradient(40deg, #fff3c8, #ffbbdb);
+  border-color: #f299bf;
+}
+.rainbow-home-grid .rainbow-sidebar nav.page-links button::before {
+  content: none;
+}
+.rainbow-sidebar nav.page-links button b {
+  font: bold 12px "Comic Sans MS";
+  text-decoration: underline;
+}
+.rainbow-sidebar nav.page-links button small {
+  display: block;
+  font: 11px/1.1 Georgia;
+}
+.rainbow-home-grid .rainbow-sidebar nav.page-links button:is(:hover, :focus-visible) {
+  background: #ffef76;
+  color: #882454;
+  outline: 2px dotted #76214c;
+}
+.site-rainbow .rainbow-garden-page .garden-feature {
+  align-items: start;
+  grid-template-columns: 46% minmax(0, 1fr);
+}
+.site-rainbow .garden-feature .garden-photo {
+  margin: 6px 0 0;
+  transform: rotate(-3deg);
+}
+.site-rainbow .garden-update blockquote {
+  margin: 10px 1px;
+}
+
+/* The profile is a card tucked into a gingham photo album. */
+.site-rainbow :is(.about-page, .guestbook-page) {
+  background-color: #fff9df;
+  background-image:
+    linear-gradient(90deg, #de70a634 50%, transparent 50%), linear-gradient(#de70a634 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+.site-rainbow .about-page .rainbow-subhead {
+  width: 88%;
+  margin: 0 auto -10px;
+  padding: 9px;
+  position: relative;
+  z-index: 1;
+  transform: rotate(-1deg);
+  border: 2px dashed #b85886;
+  border-radius: 48% 44% 48% 42%;
+  background: #fffdea;
+}
+.site-rainbow .rainbow-subhead h1 {
+  font-size: 26px;
+}
+.site-rainbow .about-page .profile-layout {
+  grid-template-columns: 40% minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+}
+.site-rainbow .juniper-profile {
+  background: #fffef3;
+  border: double #b16287;
+  box-shadow: 4px 5px #a25e7866;
+  transform: rotate(1deg);
+}
+.site-rainbow .juniper-profile dl div {
+  grid-template-columns: 26% 1fr;
+  font-size: 13px;
+}
+.site-rainbow .guestbook-page h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto 7px;
+  text-align: center;
+  transform: rotate(-2deg);
+}
+.site-rainbow .guestbook-signatures {
+  background:
+    radial-gradient(circle at 16px 12px, #6f3851 4px, #d4ac9b 5px, transparent 6px) 0 0/100% 25px,
+    linear-gradient(90deg, transparent 33px, #f79097 33px 35px, transparent 35px),
+    #fffef1;
+  padding: 10px 10px 14px 43px;
+  border: 1px solid #aa8a6e;
+  box-shadow:
+    2px 3px #fff,
+    3px 4px #ab8262,
+    5px 7px #fff,
+    6px 8px #ab8262;
+}
+.site-rainbow .guestbook-signatures p:not(.player-signature) {
+  font: 14px "Comic Sans MS";
+  color: #34418b;
+  border: none;
+  border-bottom: 1px solid #b9cbed;
+  background: none;
+}
+.site-rainbow .guestbook-signatures p:nth-child(2) {
+  font: 14px "Raven Typewriter";
+  color: #772379;
+}
+.site-rainbow .guestbook-signatures p:nth-child(3) {
+  font: 16px Georgia;
+  color: #35302b;
+}
+
+/* Modem has his own letterhead. */
+.site-rainbow .cat-page {
+  background: repeating-linear-gradient(114deg, #ffefb9 0 14px, #ffe5a2 14px 19px);
+}
+.site-rainbow .cat-corner-header {
+  margin: 15px 0 12px;
+  padding: 6px 9%;
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  background: #963f64;
+  border-radius: 50% 48% 15px 15px / 38px 40px 12px 14px;
+  border: 3px double #fff9cf;
+  box-shadow: 0 2px #843654;
+}
+.cat-corner-header::before,
+.cat-corner-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -27px;
+  width: 15%;
+  height: 57px;
+  background: linear-gradient(135deg, #963f64 39%, #fc97a9 40% 55%, #963f64 56%);
+  clip-path: polygon(0 100%, 10% 0, 100% 100%);
+  left: 2%;
+}
+.cat-corner-header::after {
+  left: auto;
+  right: 2%;
+  transform: scaleX(-1);
+}
+.site-rainbow .cat-corner-header h1 {
+  font-size: clamp(22px, 5cqi, 36px);
+  line-height: 1.05;
+}
+.site-rainbow .cat-corner-grid {
+  grid-template-columns: 41% minmax(0, 1fr);
+  gap: 10px;
+}
+.site-rainbow .modem-photo {
+  grid-row: span 2;
+  transform: rotate(-2deg);
+  box-shadow: 3px 4px #ab6852;
+}
+.site-rainbow .cat-news {
+  background: #fffdf1;
+  border: 2px dashed #b2575e;
+  border-radius: 23px 2px 23px 3px;
+}
+.site-rainbow .cat-news p {
+  font: 14px/1.26 Georgia;
+  margin: 6px 0;
+}
+.site-rainbow .cat-news .tiny-old-link {
+  color: #753254;
+  background: #ffe1eb;
+  padding: 4px;
+}
+.site-rainbow .cat-poll {
+  grid-column: 1/-1;
+}
+.site-rainbow .modem-dossier ol {
+  columns: auto;
+  list-style: none;
+  font: 12px/1.4 "Courier New";
+  padding: 0;
+}
+.site-rainbow .modem-dossier li b {
+  display: inline-block;
+  width: 46px;
+  text-align: right;
+}
+.site-rainbow .modem-dossier h2 {
+  font-size: 16px;
+}
+.site-rainbow .old-page {
+  background: #e1ded3;
+  color: #302d26;
+  text-align: left;
+  font: 16px/1.3 "Times New Roman";
+}
+.site-rainbow .old-page h2 {
+  font: bold 18px "Courier New";
+  border-bottom: 2px groove white;
+  padding: 4px;
+}
+.site-rainbow .dad-cam {
+  width: 45%;
+  float: left;
+  background: #252327;
+  color: #ffc762;
+  margin: 0 16px 8px 0;
+  padding: 6px;
+  border: 4px ridge #9d9a92;
+  font: 12px "Courier New";
+}
+.site-rainbow .dad-cam img {
+  width: 100%;
+  margin: 0;
+  border: none;
+}
+.site-rainbow .old-page p small {
+  font: 14px/1.34 "Courier New";
+}
+.site-rainbow .old-page::after {
+  content: "";
+  clear: both;
+  display: block;
+}
+
+/* Mira wired her station index to the preset keys. */
+.site-signal .signal-station-page .signal-masthead {
+  display: block;
+  text-align: left;
+  padding: 14px 104px 12px 78px;
+  min-height: 0;
+}
+.site-signal .signal-station-page .signal-masthead > div {
+  font-size: clamp(29px, 7.7cqi, 60px);
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+}
+.site-signal .signal-station-page .signal-masthead small {
+  font: 10px "Courier New";
+  margin: 4px 0;
+}
+.site-signal .signal-masthead em {
+  display: none;
+}
+.site-signal .signal-station-page .frequency-scale {
+  margin-bottom: 0;
+}
+.site-signal .band-keys {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin: 0 -10px 10px;
+  padding: 5px 4% 10px;
+  border: 3px groove #6b746f;
+  background: linear-gradient(#393e3e, #0c1010 66%, #404a44);
+  box-shadow: inset 0 -4px #060707;
+}
+.site-signal .band-keys button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  padding: 4px 2px;
+  background: linear-gradient(#fcfae5, #c3c4b5 72%, #e1e0cd 73%);
+  color: #232820;
+  border: 2px outset #e8ebde;
+  box-shadow:
+    0 4px #817d76,
+    1px 6px #000;
+  font:
+    bold 11px "Arial Narrow",
+    Arial;
+}
+.site-signal .band-keys i {
+  padding: 3px 4px;
+  background: #282e2b;
+  color: #cef6cb;
+  font: bold 11px "Courier New";
+  border: 1px inset #868781;
+}
+.site-signal .band-keys button:is(:focus-visible, :hover) {
+  background: #ffcd76;
+  outline: 1px solid #111;
+}
+.site-signal .band-keys button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px #696461;
+}
+.site-signal .signal-station-page .signal-console {
+  grid-template-columns: minmax(0, 1fr) 28%;
+  gap: 8px;
+}
+.site-signal .signal-transmission {
+  grid-area: 1/1/3/2;
+}
+.site-signal .signal-station-page .signal-rack {
+  grid-column: 2;
+  grid-row: 2;
+  text-align: center;
+  padding-bottom: 36px;
+}
+.site-signal .signal-station-page .signal-status {
+  grid-column: 2;
+  grid-row: 1;
+}
+.site-signal .signal-rack .disk-art {
+  display: block;
+  width: fit-content;
+  margin: 8px auto;
+}
+.site-signal .signal-station-page .signal-scope {
+  min-height: 74px;
+  height: 90px;
+  border-radius: 48% / 15%;
+  border: 4px inset #6f7767;
+}
+.site-signal .signal-transmission-note {
+  grid-template-columns: 49px minmax(0, 1fr);
+  margin-inline: 0;
+  padding: 8px;
+}
+.site-signal .signal-transmission-note .signal-handmade-notebook {
+  width: 48px;
+}
+.site-signal .signal-transmission-note .signal-handmade-microphone {
+  display: none;
+}
+.site-signal .signal-transmission-note p {
+  font: 14px/1.28 Georgia;
+}
+
+/* Archive tape and tractor-feed printout. */
+.site-signal .archive-page .signal-subhead {
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+  background: linear-gradient(#181d1e 45%, #ff8836 45% 53%, #e64027 53% 61%, #181d1e 61%);
+}
+.site-signal .cassette-label {
+  background:
+    radial-gradient(circle at 9% 50%, #0e1312 5%, #eee5d0 5.5% 7%, #4c493c 7.5% 9%, transparent 9.5%),
+    radial-gradient(circle at 91% 50%, #0e1312 5%, #eee5d0 5.5% 7%, #4c493c 7.5% 9%, transparent 9.5%), #e7dfc9;
+  width: 80%;
+  text-align: center;
+  border: 4px ridge #a79e8d;
+  padding: 7px 14%;
+  transform: rotate(-1deg);
+}
+.site-signal .cassette-label span {
+  color: #252728 !important;
+  font:
+    bold clamp(16px, 4cqi, 32px)/1 "Arial Narrow",
+    Arial;
+  letter-spacing: -0.04em;
+}
+.site-signal .cassette-label small {
+  display: block;
+  color: #883530 !important;
+  font: bold 12px "Courier New";
+  border-top: 1px solid;
+}
+.site-signal .archive-page td:first-child {
+  overflow-wrap: break-word;
+}
+.site-signal .fieldlog-page .signal-subhead {
+  align-items: center;
+}
+.site-signal .fieldlog-page .signal-subhead span {
+  font: bold 4.6cqi/1 "Courier New";
+  max-width: 56%;
+}
+.site-signal .fieldlog-page .signal-subhead small {
+  color: #ff9d83 !important;
+  font: 12px "Courier New";
+  text-align: right;
+  max-width: 41%;
+}
+.site-signal .fieldlog-page .disk-art {
+  display: block;
+  margin-bottom: 5px;
+}
+.site-signal .fieldlog-page .log-timeline {
+  padding: 6px 21px;
+  gap: 0;
+  background:
+    radial-gradient(circle at 9px 10px, #101812 3px, transparent 4px) left top/18px 21px repeat-y,
+    radial-gradient(circle at 9px 10px, #101812 3px, transparent 4px) right top/18px 21px repeat-y,
+    repeating-linear-gradient(#f2f2d9 0 19px, #d5e5cf 19px 38px);
+  border-block: 2px dashed #94997e;
+}
+.site-signal .log-timeline article {
+  grid-template-columns: 76px 1fr;
+  align-items: start;
+  gap: 5px 11px;
+  padding: 12px 8px;
+  background: none;
+  color: #253737;
+  font: 13px "Courier New";
+  border: 0;
+  border-bottom: 1px dashed #657766;
+}
+.site-signal .log-timeline article:last-child {
+  border: none;
+}
+.site-signal .log-timeline article div {
+  grid-column: 2;
+  grid-row: span 2;
+}
+.site-signal .log-timeline article time {
+  color: #374336;
+  font-weight: bold;
+}
+.site-signal .log-timeline article time b {
+  display: block;
+  color: #f4ffd0;
+  background: #244335;
+  padding: 3px 0;
+  border: 2px inset #9ba488;
+  font-size: 18px;
+}
+.site-signal .log-timeline article :is(small, h2) {
+  color: #254637;
+}
+.site-signal .log-timeline article p {
+  font: 13px/1.35 "Courier New";
+}
+.site-signal .log-timeline article em {
+  color: #723726;
+  font: bold 10px "Courier New";
+  transform: rotate(-5deg);
+  border: 2px solid;
+  background: none;
+  padding: 2px 0;
+}
+.site-signal .log-timeline article button {
+  background: #fffacf;
+  color: #092e82;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  font: inherit;
+  font-weight: bold;
+}
+
+/* The Void. Six individual image-map coffins, with real buttons. */
+.site-raven .raven-void-desk .raven-masthead {
+  padding: 12px 12%;
+  min-height: 0;
+  margin-bottom: 0;
+  border: none;
+  background: radial-gradient(ellipse at bottom, #501166, transparent 72%);
+}
+.site-raven .raven-void-desk .raven-masthead h1 {
+  font-size: clamp(24px, 5.5cqi, 46px);
+  line-height: 1.1;
+}
+.site-raven .raven-void-desk .raven-masthead-gif {
+  left: 0;
+  max-width: 12%;
+}
+.site-raven .raven-void-desk .raven-masthead .raven-handmade-star {
+  right: 1%;
+  max-width: 10%;
+}
+.site-raven .grave-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0 0 13px;
+  padding: 0 1.5% 7px;
+  background: linear-gradient(
+    transparent 42%,
+    #a348be 43%,
+    #250b36 45%,
+    #250b36 50%,
+    transparent 52% 91%,
+    #6c2a7a 92%,
+    #0b0312
+  );
+}
+.site-raven .grave-row button {
+  position: relative;
+  isolation: isolate;
+  min-height: 88px;
+  padding: 6px 9%;
+  border: none;
+  background: #b067cf;
+  color: #ffd6fa;
+  font: bold 11px/1.1 "Courier New";
+  text-shadow: 1px 1px #000;
+  clip-path: polygon(20% 0, 80% 0, 100% 24%, 90% 100%, 10% 100%, 0 24%);
+  transform: rotate(-3deg);
+}
+.site-raven .grave-row button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  clip-path: inherit;
+  background: repeating-linear-gradient(86deg, #33143a, #1a0c21 8px, #2f0d32 10px);
+}
+.site-raven .grave-row button:nth-child(2n) {
+  transform: rotate(4deg) translateY(5px);
+}
+.site-raven .grave-row button:nth-child(5) {
+  background: #ff5e82;
+  color: #ffb7b7;
+}
+.site-raven .grave-row i {
+  display: block;
+  text-decoration: none;
+  color: #f590ff;
+  font: 20px "Raven Creepster";
+  margin-bottom: 3px;
+}
+.site-raven .grave-row button:is(:hover, :focus-visible) {
+  background: #fff16a;
+  color: #fff16a;
+  transform: translateY(-4px);
+}
+.site-raven .grave-row button:is(:hover, :focus-visible)::before {
+  background: #5a0e54;
+}
+.site-raven .raven-page:is(.orbit-hole-page, .raven-files-page, .raven-links-page) .raven-case-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: left;
+  align-items: center;
+  background: linear-gradient(115deg, #340639 45%, #100519 46% 48%, #471147 49% 51%, #09020b 52%);
+  padding: 11px 6%;
+  border-bottom: 4px ridge #913189;
+}
+.site-raven .raven-page .raven-case-header:has(.disk-art) h1 {
+  text-align: left;
+  font: normal clamp(24px, 5.5cqi, 44px)/1 "Raven Creepster";
+  text-shadow: 3px 3px #6f126e;
+  text-decoration: none;
+  color: #ffdcfa;
+}
+.site-raven .raven-case-header:has(.disk-art) small {
+  color: #deb6ec;
+  letter-spacing: 0.05em;
+  font-size: 10px;
+}
+.site-raven .raven-case-header:has(.disk-art) b {
+  color: #ff899f;
+  font-size: 10px;
+}
+.site-raven .raven-case-header .disk-art {
+  grid-area: 1/2/4/3;
+  max-width: 30cqi;
+}
+.site-raven .orbit-evidence-grid {
+  grid-template-columns: 54% minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+}
+.site-raven .orbit-evidence-grid > section {
+  background: linear-gradient(95deg, #e7d2b0, #fff4dd 45%, #d9c6ae);
+  color: #2b1824;
+  padding: 15px 14px 26px;
+  border: none;
+  transform: rotate(-1deg);
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 86% 97%, 80% 95%, 71% 98%, 63% 96%, 37% 100%, 25% 97%, 16% 98%, 0 96%);
+}
+.site-raven .orbit-evidence-grid h2 {
+  margin: 4px 0;
+  font: normal 23px "Raven Creepster";
+  color: #ffb2fb;
+}
+.site-raven .orbit-evidence-grid section h2 {
+  color: #622047;
+}
+.site-raven .orbit-evidence-grid p {
+  font:
+    14px/1.34 "Raven Typewriter",
+    "Courier New";
+}
+.site-raven .orbit-evidence-grid section :is(table, th, td, code) {
+  color: #451c2d;
+  font: bold 11px "Courier New";
+  background: none;
+}
+.site-raven .orbit-evidence-grid .raven-evidence {
+  min-height: 97px;
+  background: repeating-linear-gradient(0deg, #180c21, #180c21 2px, #25112f 3px);
+  color: #cd99dc;
+  border: 4px ridge #906396;
+  transform: rotate(2deg);
+  font-size: 12px;
+}
+.site-raven .raven-evidence b {
+  color: #ff9aae;
+}
+.site-raven .orbit-evidence-grid aside {
+  border: 2px dashed #d667ca;
+}
+.site-raven .orbit-evidence-grid aside code {
+  overflow-wrap: anywhere;
+  color: #ffb1c0;
+  font: bold 13px "Courier New";
+}
+.site-raven .orbit-evidence-grid aside button {
+  font: bold 11px "Courier New";
+  padding: 6px;
+  text-decoration: underline;
+}
+.site-raven .forbidden-file-list article {
+  margin-right: 5%;
+  background: linear-gradient(90deg, #4a1851, #100518 80%);
+  border: 0;
+  border-bottom: 2px dotted #7b2886;
+}
+.site-raven .forbidden-file-list article:nth-child(even) {
+  margin: 0 0 0 5%;
+}
+.site-raven .forbidden-file-list i {
+  width: 48px;
+  height: 48px;
+  padding-top: 15px;
+  transform: rotate(-4deg);
+  color: #401953;
+  font: bold 13px "Courier New";
+  clip-path: polygon(0 0, 84% 0, 100% 16%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(90deg, #868289 60%, #221b2a 60% 80%, #bab6c1 80%) top center / 65% 32% no-repeat,
+    linear-gradient(#ffcc9c, #fff4b2) center 80% / 84% 48% no-repeat,
+    #311a45;
+}
+.site-raven .forbidden-file-list p {
+  font: 12px/1.3 "Courier New";
+}
+.site-raven .forbidden-file-list strong {
+  font: bold 11px "Courier New";
+  color: #ff97a6;
+  transform: rotate(6deg);
+  border: 3px double;
+}
+.site-raven .forbidden-file-list h2 {
+  overflow-wrap: anywhere;
+}
+
+/* The newspaper insert and the shop window. */
+.page.computer-page .bytebarn-header {
+  display: grid;
+  grid-template-columns: 46% 13% 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4% 6px 0;
+  background:
+    repeating-linear-gradient(100deg, #ffffff0c 0 2px, transparent 2px 6px),
+    linear-gradient(110deg, #fff 46%, #fdcc19 46% 49%, #ca2621 49% 51%, #123778 51%);
+  border: 0;
+  border-bottom: 5px solid #fbc725;
+  transform: none;
+}
+.page.computer-page .bytebarn-brand-lockup {
+  min-width: 0;
+  border: 0;
+  transform: none;
+  justify-content: center;
+  background: none;
+}
+.page.computer-page .bytebarn-brand-lockup img {
+  width: 100%;
+  height: 61px;
+  max-width: 248px;
+}
+.page.computer-page .bytebarn-header .disk-art {
+  justify-self: end;
+  transform: rotate(-12deg);
+  filter: drop-shadow(2px 3px #061948);
+}
+.page.computer-page .bytebarn-header em {
+  font: bold italic clamp(12px, 2.5cqi, 23px)/1 Arial;
+  text-align: right;
+  text-shadow: 2px 2px #020735;
+  letter-spacing: -0.04em;
+}
+.page.computer-page .bytebarn-nav {
+  background: #0d2145;
+  gap: 0;
+  padding: 0 3% 4px;
+  border: 0;
+}
+.browser-viewport .page.computer-page .bytebarn-nav button {
+  flex: auto;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  background: linear-gradient(#fff, #c4d5e5 47%, #94acc8 48%, #eceef0);
+  color: #112854;
+  padding: 7px 13px;
+  border: none;
+  font: italic 900 12px Arial;
+}
+.browser-viewport .page.computer-page .bytebarn-nav button:is(:hover, :focus-visible) {
+  background: #ffe567;
+  color: #890f19;
+  text-decoration: underline;
+}
+.page.computer-page .computer-hero {
+  background: linear-gradient(116deg, #1c4587 32%, #f8bd06 32% 33%, #c8281e 33% 34%, transparent 34%), #fff;
+  gap: 12px;
+  grid-template-columns: 45% 1fr;
+}
+.page.computer-page .bytebarn-product {
+  border: 0;
+  background: none;
+  min-height: 0;
+}
+.page.computer-page .bytebarn-product .sale-burst-art {
+  right: -4%;
+  top: -10px;
+  width: 37%;
+}
+.page.computer-page .computer-hero h1 {
+  font: italic 900 4cqi/1 Arial;
+}
+.page.computer-page .computer-hero p {
+  font: 12px/1.3 Arial;
+}
+.page.computer-page .computer-hero ul {
+  columns: auto;
+}
+
+.page.pets-page .paws-header {
+  position: relative;
+  background: repeating-linear-gradient(90deg, #1c6956 0 23px, #227a60 23px 46px);
+  padding: 12px 11% 17px;
+  border: 3px double #f2c972;
+  border-radius: 45% 44% 0 0 / 20px 20px 0 0;
+  box-shadow: 0 4px #764624;
+}
+.page.pets-page .paws-header :is(span, b) {
+  font-size: clamp(24px, 6.9cqi, 54px);
+}
+.page.pets-page .paws-header::before,
+.page.pets-page .paws-header::after {
+  content: "";
+  position: absolute;
+  top: 24%;
+  left: 3%;
+  width: 9%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(ellipse 30% 25% at 50% 66%, #ffda86 96%, transparent),
+    radial-gradient(ellipse 11% 15% at 11% 42%, #ffda86 94%, transparent),
+    radial-gradient(ellipse 11% 16% at 37% 22%, #ffda86 94%, transparent),
+    radial-gradient(ellipse 11% 16% at 64% 22%, #ffda86 94%, transparent),
+    radial-gradient(ellipse 11% 15% at 89% 42%, #ffda86 94%, transparent);
+  transform: rotate(-23deg);
+}
+.page.pets-page .paws-header::after {
+  left: auto;
+  right: 3%;
+  transform: rotate(23deg);
+}
+.page.pets-page .paws-nav {
+  padding: 0 4%;
+  margin: -3px 0 14px;
+  gap: 9px;
+}
+.browser-viewport .page.pets-page .paws-nav button {
+  position: relative;
+  flex: 1;
+  padding: 15px 4px 9px;
+  transform: rotate(-3deg);
+  font: bold 12px "Comic Sans MS";
+  border: 2px solid #854427;
+  border-radius: 10px 10px 45% 45% / 10px 10px 18px 18px;
+  color: #522b19;
+  background: linear-gradient(#ffe8ac, #ffb958);
+  box-shadow: 1px 3px #8b4726;
+}
+.browser-viewport .page.pets-page .paws-nav button:nth-child(even) {
+  transform: rotate(3deg);
+  color: #fef8dd;
+  background: linear-gradient(#d97647, #af4222);
+}
+.page.pets-page .paws-nav button::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 13px;
+  left: 48%;
+  top: -7px;
+  border: 3px groove #d2d5c7;
+  border-radius: 50%;
+  background: #432915;
+}
+.browser-viewport .page.pets-page .paws-nav button:is(:hover, :focus-visible) {
+  transform: rotate(0);
+  text-decoration: underline;
+  background: #fff5c1;
+  color: #5a2010;
+  outline: 2px dotted #245736;
+}
+.page.pets-page .paw-trail {
+  font: italic 13px Georgia;
+  letter-spacing: normal;
+  transform: none;
+  color: #76371c;
+  margin: 4px 0;
+}
+.page.pets-page .pet-welcome {
+  min-height: 0;
+  border-radius: 4px 70px 5px 43px;
+  align-items: start;
+}
+.page.pets-page .pickles-card {
+  transform: rotate(-5deg);
+  margin-top: 6px;
+  box-shadow: 2px 4px #91593961;
+}
+.page.pets-page .pet-welcome h1 {
+  font-size: 21px;
+  margin-block: 7px;
+}
+.page.pets-page .pet-welcome p {
+  font-size: 13px;
+}
+@container document (max-width:560px) {
+  .page.computer-page .bytebarn-video-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-signal .archive-page :is(td, th) {
+    padding: 5px;
+  }
+  .site-signal .archive-page table {
+    font-size: 11px;
+  }
+  .site-signal .signal-station-page .signal-masthead > div {
+    font-size: 7.1cqi;
+  }
+  .site-rainbow .rainbow-masthead h1 {
+    letter-spacing: -1px;
+  }
+  .site-rainbow .rainbow-garden-page .rainbow-masthead {
+    padding-inline: 60px;
+  }
+  .site-rainbow .rainbow-garden-page .rainbow-masthead marquee {
+    margin-inline: -45px;
+  }
+  .site-rainbow .rainbow-garden-page .rainbow-masthead .rainbow-handmade-rainbow {
+    width: 13%;
+    left: 3%;
+  }
+  .site-rainbow .rainbow-garden-page .rainbow-masthead .rainbow-handmade-sun {
+    width: 11%;
+    right: 3%;
+  }
+  .site-rainbow .rainbow-masthead .rainbow-handmade-sparkles {
+    display: none;
+  }
+  .site-rainbow .rainbow-garden-page .garden-feature {
+    grid-template-columns: 1fr;
+  }
+  .site-rainbow .rainbow-garden-page .rainbow-home-grid {
+    grid-template-columns: minmax(0, 1fr) 40%;
+  }
+  .site-rainbow .garden-photo .rainbow-handmade-butterfly {
+    right: -4px;
+  }
+  .site-rainbow .rainbow-garden-page .garden-photo {
+    margin-inline: 5px;
+  }
+  .site-rainbow .rainbow-sidebar nav.page-links button {
+    width: 99%;
+    padding-inline: 7px;
+  }
+  .site-rainbow .juniper-profile dl div {
+    display: block;
+  }
+  .site-signal .band-keys button {
+    flex-direction: column;
+  }
+  .site-signal .signal-station-page .signal-console {
+    grid-template-columns: 1fr 1fr;
+  }
+  .site-signal .signal-transmission {
+    grid-area: 1/1/2/-1;
+  }
+  .site-signal .signal-station-page .signal-status {
+    grid-area: 2/1;
+  }
+  .site-signal .signal-station-page .signal-rack {
+    grid-area: 2/2;
+  }
+  .site-raven .grave-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .site-raven .grave-row button {
+    min-height: 63px;
+  }
+  .site-raven .orbit-evidence-grid {
+    grid-template-columns: 1fr;
+  }
+  .site-raven .forbidden-file-list article {
+    grid-template-columns: 48px minmax(0, 1fr) 85px;
+    gap: 5px;
+    margin: 0;
+  }
+  .page.pets-page .paws-nav,
+  .page.computer-page .bytebarn-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 12px;
+  }
+  .page.computer-page .bytebarn-nav {
+    row-gap: 1px;
+  }
+}

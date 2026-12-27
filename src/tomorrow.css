@@ -1,0 +1,299 @@
+.tm {
+  max-width: 730px;
+  margin: 8px auto;
+  padding: 12px 17px;
+  font:
+    14px/1.45 Verdana,
+    sans-serif;
+  text-align: left;
+  color: #291942;
+}
+.tm h1,
+.tm h2,
+.tm h3 {
+  color: inherit;
+  line-height: 1.1;
+  margin: 10px 0;
+}
+.tm p {
+  margin: 9px 0;
+}
+.tm button,
+.tm select {
+  background: #ddd9cf;
+  border: 2px outset #f9f0e1;
+  padding: 4px 7px;
+  font:
+    bold 12px Tahoma,
+    sans-serif;
+  color: #291642;
+  cursor: pointer;
+}
+.tm button:hover {
+  background: #fff1ae;
+  color: #71124f;
+}
+.tm button:active {
+  border-style: inset;
+}
+.tm [hidden] {
+  display: none;
+}
+.tm footer {
+  clear: both;
+  border-top: 1px dotted;
+  margin-top: 12px;
+  padding-top: 8px;
+  text-align: center;
+}
+.tm summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.tm details {
+  margin-top: 10px;
+}
+.tm-zine {
+  background: #fff7db;
+  border: 5px double #19264e;
+  font: 16px Georgia;
+  line-height: 1.4;
+}
+.tm-zine header {
+  padding: 9px 13px;
+  background: #1c254a;
+  color: #fff3c3;
+  text-align: center;
+}
+.tm-zine h1 {
+  font: italic bold 29px Georgia;
+  margin-bottom: 0;
+}
+.tm-zine small {
+  font:
+    bold 12px "Courier New",
+    monospace;
+  letter-spacing: 0.1em;
+}
+.tm-cover {
+  width: 45%;
+  aspect-ratio: 1.5;
+  float: right;
+  background-size: 200% 200%;
+  margin: 12px 0 7px 12px;
+  border: 4px double #322751;
+}
+.tm-zine article {
+  background: #dfd8ee;
+  border-left: 5px solid #884e85;
+  padding: 10px;
+  font:
+    14px/1.4 "Courier New",
+    monospace;
+}
+.tm-tour {
+  padding: 5px 9px 9px;
+  border: 5px ridge #bfafcc;
+  background: repeating-linear-gradient(90deg, #100d27, #100d27 3px, #171332 3px, #171332 5px);
+  color: #f7e8ff;
+  text-align: center;
+  font:
+    13px/1.4 Tahoma,
+    sans-serif;
+}
+.tm-tour header {
+  letter-spacing: 0.17em;
+  color: #fff3be;
+  font:
+    bold 14px/1.7 "Courier New",
+    monospace;
+}
+.tm-tour header span {
+  color: #74e5ef;
+}
+.tm-scene {
+  width: min(100%, 430px);
+  aspect-ratio: 1.5;
+  position: relative;
+  margin: 1px auto 6px;
+  background-size: 200.4% 200.4%;
+  border: 3px inset #a19ab2;
+  box-sizing: border-box;
+}
+.tm-frame-0 {
+  background-position: 0 0;
+}
+.tm-frame-1 {
+  background-position: 100% 0;
+}
+.tm-frame-2 {
+  background-position: 0 100%;
+}
+.tm-frame-3 {
+  background-position: 100% 100%;
+}
+.tm-alt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tm-tour .tm-scene button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  background: #100d32c7;
+  color: #fffac0;
+  border: 2px solid #fffac0;
+  border-radius: 50%;
+  box-shadow: 0 0 3px #151328;
+  font:
+    bold 18px/1 "Courier New",
+    monospace;
+}
+.tm-tour .tm-scene button:hover,
+.tm-tour .tm-scene button:focus-visible {
+  color: #100d32;
+  background: #fffac0;
+}
+.tm-tour button {
+  background: #483674;
+  border-color: #9389ba;
+  color: #fff0c1;
+}
+.tm-tour section p {
+  margin: 6px 0;
+}
+.tm-tour small {
+  font-size: 12px;
+  color: #afd0ff;
+}
+.tm-tour section > details {
+  color: #a4e4de;
+}
+.tm form,
+.tm-ticket {
+  padding: 7px;
+  background: #ddd4ba;
+  border: 3px ridge #eee5cd;
+  color: #33243f;
+  font:
+    bold 13px Tahoma,
+    sans-serif;
+}
+.tm output {
+  display: block;
+  color: #8e2333;
+  padding: 4px;
+}
+.tm output:empty {
+  display: none;
+}
+.tm-goods {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.tm-goods button {
+  width: 32%;
+}
+.tm-goods svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+  margin: auto;
+}
+.tm-meter {
+  background: #070d27;
+  border: 5px ridge #8893a1;
+  color: #bbffd5;
+  font:
+    14px/1.42 "Courier New",
+    monospace;
+}
+.tm-meter header {
+  background: #16617a;
+  color: #fff6b2;
+  padding: 6px 10px;
+  font-weight: bold;
+}
+.tm-meter article {
+  color: #ffe67f;
+}
+.tm-events {
+  display: grid;
+  gap: 3px;
+  margin: 9px 0;
+}
+.tm-events button {
+  font:
+    14px "Courier New",
+    monospace;
+  background: #182856;
+  color: #b2e5ff;
+  text-align: left;
+  border: 1px solid #55789d;
+}
+.tm-events small {
+  padding: 4px;
+  color: #fbc889;
+}
+.tm-meter output {
+  color: #ffb982;
+}
+.tm-meter [data-block] {
+  padding: 9px;
+  border: 1px dashed #60deb5;
+}
+.tm-paper {
+  background: repeating-linear-gradient(#fffce7 0 24px, #eef0d9 24px 48px);
+  color: #303345;
+  border-inline: 9px dotted #acaf99;
+  font:
+    14px/1.5 "Courier New",
+    monospace;
+}
+.tm-paper header {
+  border-block: 2px solid;
+  font-weight: bold;
+  padding: 5px 0;
+  text-align: center;
+}
+.tm-paper dt {
+  font-weight: bold;
+}
+.tm-paper dd {
+  margin: 0 8px 9px 12px;
+}
+.tm-void {
+  color: #ded2f4;
+  background: #090712;
+  border: 4px double #956ab1;
+  font:
+    15px/1.45 "Courier New",
+    monospace;
+}
+.tm-void header {
+  color: #cf91f3;
+  letter-spacing: 1px;
+}
+.tm-void h2 {
+  font: italic bold 27px Georgia;
+  color: #fdbaee;
+}
+.tm-void blockquote {
+  color: #171419;
+  background: #f9f1dc;
+  padding: 9px 16px;
+  margin: 12px auto;
+  font: 16px/1.4 Georgia;
+  max-width: 470px;
+  transform: rotate(-1deg);
+}
+.tm-void summary {
+  color: #e69bff;
+}

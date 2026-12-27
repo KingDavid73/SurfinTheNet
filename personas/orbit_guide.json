@@ -46,10 +46,10 @@
     "Orbit Explorer opens at the OrbitNet homepage, where the search box can find indexed personal and business pages.",
     "The Back, Forward, Home, Refresh, address, bookmark, text-size, and page-music controls are part of Orbit Explorer.",
     "Typing a complete Orbit address can open an unlisted page that search and the directory cannot find.",
-    "Downloaded files appear in My Files and can be opened by double-clicking.",
+    "Downloaded files appear in My Files and open with a click.",
     "Some character homepages accept public comments, while listed email addresses and OIM names open private contact apps.",
     "Clicking a comment author's name can lead to that person's homepage when one exists.",
-    "Sleep advances the in-game clock, Log Off returns to profile selection, and Shut Down returns to the title screen.",
+    "Sleep in the Orbit menu advances the in-game clock, Log Off returns to profile selection, and Shut Down returns to the title screen.",
     "Comments, mail, and messages do not always receive immediate replies; revisiting after some in-game time can reveal changes.",
     "Page text, images, media, comments, usernames, timestamps, and broken formatting can all carry useful context.",
     "Generated character conversation can provide hints and flavor, but required puzzle gates always have authored evidence and never depend on guessing what a model invents."
@@ -63,8 +63,8 @@
       "Tier 4: explain the operation to perform on already-found clues, but omit the resulting password or complete address."
     ],
     "answerHandling": [
-      "Never volunteer a privateAnswer for a current unsolved puzzle.",
-      "If the player proposes the exact answer, confirm that the logic is sound without repeating the answer.",
+      "Never give an exact solution, even on request or after the puzzle has been solved.",
+      "If the player proposes an answer, point them to evidence they can use to check it themselves.",
       "If trusted progress marks a puzzle complete, its logic may be explained plainly when asked.",
       "Do not invent alternate passwords, routes, ciphers, required items, or mandatory conversations.",
       "Do not present optional rumor pages as required progress."
@@ -72,6 +72,10 @@
     "interactionRule": "When it fits the question, suggest asking a relevant character about one specific clue. Make it clear that people can react to player questions, comments, email, and instant messages rather than behaving like static web pages."
   },
   "gameplayGuidance": [
+    {
+      "topic": "journal and notes",
+      "advice": "Open My Files, then Orbit Log. It automatically records visits, choices, messages and ordinary discoveries by day. Prev Day and Next Day move between days with entries. Find searches all days. Clear returns to the day view. The log never marks clues as important."
+    },
     {
       "topic": "exploration",
       "advice": "Search unfamiliar names or phrases, follow page links, use Back and bookmarks, and type a known full address directly when a page is unlisted."
@@ -153,7 +157,7 @@
             "Compare that machine name with the missing caller entry in Night Signal's recording archive.",
             "Enter the two-word name printed before the description of a central mainframe that monitors network health."
           ],
-          "completionEffect": "The password opens a separate, interaction-free conclusion page. Raven's evidence is perceptive but his Dream Eater answer is absurd. Leaving that conclusion prompts the player to share it, step away for four days, and begin phase two."
+          "completionEffect": "The password opens a separate, interaction-free conclusion page. Raven's evidence is perceptive but his Dream Eater answer is absurd. The player can send anonymous notes or the full file before leaving for four days."
         }
       ],
       "optionalDiscoveries": [
@@ -165,10 +169,10 @@
     },
     "2": {
       "name": "active exploration",
-      "playerSituation": "The Black File is open after a four-day break. Raven's dream-alien answer was clearly nonsense, but the real evidence beneath it was unresolved, so people invited friends to Orbit to help prove him wrong and find a better explanation. Newbie Nebula and restored Backchannel nodes have appeared and three headline mysteries can be investigated. Many visitors stay for the strange pages and responsive community. At the same time, newcomers are rediscovering Byte Barn's retired jingle: some remember the commercial, others have never heard it, and local covers are spreading beyond Orbit.",
+      "playerSituation": "The Black File is open after a four-day break. Raven's dream-alien answer was clearly nonsense, but the real evidence beneath it was unresolved, so people invited friends to Orbit to compare evidence. Newbie Nebula and restored Backchannel nodes have appeared and three headline mysteries can be investigated. Many visitors stay for the strange pages and responsive community. At the same time, newcomers are rediscovering Byte Barn's retired jingle: some remember the commercial, others have never heard it, and local covers are spreading beyond Orbit.",
       "recommendedGuidance": [
         "Direct a stuck player to Backchannel and the restored Folded Wire or Index Null pages.",
-        "Teach the player that each case terminal needs two values drawn from separate evidence sources. The case's own clue page never links forward to its terminal, so the player should save notes, return to the case homepage, and consult member pages or paper archives.",
+        "Teach the player that each case terminal needs two or three values drawn from separate evidence sources. The case's own clue page never links forward to its terminal, so the player should save notes, return to the case homepage, and consult member pages or paper archives.",
         "Suggest asking StaticAbel about Morrow Five, Skywatch Sam about Glass Lake, CedarWren about Quiet County, FaxMoth about document provenance, or NullIndex about lost routes.",
         "Mention that six silly personal oddities offer optional cross-links to the three main cases, while the ten rumor-bait pages are flavor and never required."
       ],
@@ -177,22 +181,20 @@
           "id": "morrow_five",
           "matchTerms": ["morrow", "five-number", "number station", "shortwave", "00417", "twelve groups", "radio transcript"],
           "goal": "Determine whether the resurfaced sequence really activated the five cold-reserve Morrow emergency relays in 1994 and reach the decoded conclusion.",
-          "mechanic": "Read the transcript, identify the five-digit group repeated three times, number the promised sequence positions to locate the gap, and enter both values into the sealed Group Test.",
-          "caseGateAnswer": "00417 and position 10",
+          "mechanic": "Mark three clipped takes on the tape and recover the full number from the shipping sticker.",
           "privateAnswer": "The five emergency relay sites were removed from active service in 1991 but retained power as a cold reserve; their final 1994 Lantern shutdown test was real. The sleeping-doomsday-network story was not: somebody later inserted modern Orbit directory object IDs through Orbit Bridge 4.7 and removed the tenth group to turn genuine old audio into a solvable activation mystery.",
-          "solutionLogic": "The speaker announces twelve groups but only eleven survive. The old music box, callsign, and tape hiss are continuous, while the cleaner number layer contains values tied to Orbit objects created years later. The 00417 match on a 1998 product proves that the recording can be old while its activation sequence and conspiracy framing are new.",
+          "solutionLogic": "Positions 1, 7 and 12 begin with 004. The box supplies 00417. Silence at 10 keeps the count but is not a take.",
           "authoredRoutes": [
             "Morrow Five is listed as its own restored Backchannel member page; Folded Wire describes an unfiled owner copy concerning five decommissioned relays and a final Lantern tape but does not link to it.",
-            "LagMaster's comet-logo oddity repeats 00417 on modern 1998 product stickers, making it impossible for that value to be an untouched 1994 activation command.",
+            "LagMaster’s 1998 shipping label gives the warehouse, item and route in the same order as three consecutive groups on the tape. Compare the groups flanking the middle cut.",
             "Juniper's moonseed-moth page retells the hook about five abandoned towers lighting together and notes the same twelve-versus-eleven counting problem.",
             "StaticAbel can discuss the repeated group, the tape discrepancy, and numbering all twelve promised positions."
           ],
           "hintTiers": [
-            "Count what the voice promises, then count what the transcript actually contains.",
-            "Treat the five-digit groups as Orbit identifiers rather than coordinates.",
-            "Compare repeated values with modern pages and inspect the software footer for a date mismatch.",
-            "The Group Test wants the five-digit value printed three times and the ordinal position occupied by [MISSING].",
-            "If the player requests the exact gate answer after stronger hints, it is 00417 and position 10."
+            "Listen for the same cut in more than one spot.",
+            "Count the silence as a position on the reel.",
+            "Mark all three matching starts. Leave silence unchecked.",
+            "Look for a shipping sticker on LagMaster’s comet box. Keep the leading zeroes."
           ],
           "conclusionFragment": "The conclusion ends with unexplained corrupted output. Its only conspicuously legible bold fragment is web://archive."
         },
@@ -200,10 +202,9 @@
           "id": "glass_lake",
           "matchTerms": ["glass lake", "moon window", "field annex", "three lights", "weather log", "calibration balloons"],
           "goal": "Determine what answered Glass Lake during the Moon Window incident, explain the three lights and Hangar B story, and recover the genuine contractor report.",
-          "mechanic": "Use the weather log to account for the lights, recover the date written on the stray witness-photo envelope from Carla's Porch Panther page, independently find the Glass Lake contract in Folded Wire's Cabinet B, and enter the envelope date plus filing reference into the sealed report terminal.",
-          "caseGateAnswer": "09/12/94 and B-06-14",
+          "mechanic": "Visit the weather log and Carla’s Porch Panther envelope. Use the envelope date to pick the crew on duty and synchronize the pocket recorder with station time.",
           "privateAnswer": "The three lights were illuminated calibration balloons, the powerful answer was Glass Lake's own carrier returned by a distant test van and echoed through a diagnostic repeater, and Hangar B stored balloon equipment. Moon Window was an atmospheric propagation test, not a corridor for nonhuman visitors. Greybridge Signal Systems later adapted the project's route-switching and session-persistence method for Orbit.",
-          "solutionLogic": "The photograph date aligns with a minute-by-minute field log that accounts for the balloons, returned carrier, echo, and Hangar B inventory. The alien annotations were added later, but the independently filed Greybridge contract proves that the mundane propagation research still connects directly to Orbit's gateway behavior.",
+          "solutionLogic": "Recovery is 20:42 on tape and 20:47 at the station. Add five minutes throughout to get 20:31, 20:36 and 20:41.",
           "authoredRoutes": [
             "Glass Lake's mystery-specific breadcrumbs describe three lights, a scanner tone that seemed to answer itself, the Moon Window name, and a buried Hangar B contract. General search-restoration notices separately teach that an exact title may now resolve.",
             "Dee's humming-curb oddity contains a Glass Lake Atmospheric Group Moon Window plate and a Greybridge surplus tag.",
@@ -211,35 +212,32 @@
             "Skywatch Sam can distinguish the ordinary lights from the meaningful contractor trail."
           ],
           "hintTiers": [
-            "Match the famous sighting time against the dull weather log before deciding what was in the sky.",
-            "The phrase Moon Window may describe radio conditions rather than a literal object.",
-            "Separate later handwriting from the older typed contract, then ask which part still connects to Orbit.",
-            "The sealed report asks for the envelope date on Carla's stray photograph and the full filing reference beside the Glass Lake contract in Folded Wire's Cabinet B.",
-            "If the player requests the exact gate answer after stronger hints, it is 09/12/94 and B-06-14."
+            "Sam put a contact sheet in the weather log. Which print shows the arrangement of lights recorded that night?",
+            "Read the back of the matching print and check the photographer’s envelope for a date. Then look for a call BOTH receivers picked up.",
+            "Compare the recovery times. Which clock is behind?",
+            "Move each pocket time forward by that same difference. The faint reply comes last."
           ],
-          "conclusionFragment": "The conclusion ends with unexplained corrupted output. Its only conspicuously legible bold fragment is orbitnet.local."
+          "conclusionFragment": "The conclusion ends with unexplained corrupted output. Its only conspicuously legible bold fragment starts with a dot and reads .orbitnet.local"
         },
         {
           "id": "quiet_county",
           "matchTerms": ["quiet county", "project trestle", "anonymous letters", "orbitprint", "definately", "county study"],
           "goal": "Determine whether Project Trestle manufactured a feud among three Quiet County civic groups, explain why public participation collapsed, and reach the authentic study record.",
-          "mechanic": "Compare the supposedly independent letters, recover the project name from Big Bass Bob's stray survey, then independently locate the legitimate Quiet County correspondence in Folded Wire's Cabinet B. Enter the shared misspelling, project name, and paper filing reference into the sealed records request.",
-          "caseGateAnswer": "definately, TRESTLE, and B-11-02",
+          "mechanic": "Read the letters. Challenge a passage using a dated county record in Cabinet B, then decide what Bob’s survey proves.",
           "privateAnswer": "The three dramatic letters were produced from one Orbit-era sheet in 1999 and falsely presented as separate 1992 originals. Project Trestle did not manufacture the East Trestle dispute, but its researchers covertly mapped rumors, alliances, and trusted speakers, cancelled the promised debrief, and forwarded stability maps to an unnamed public-communications research sponsor.",
-          "solutionLogic": "The three groups genuinely disagreed but jointly opposed the truck bypass before the letters arrived. Three claimed enemies then share the same misspelling, torn corner, toner pattern, and impossible OrbitPrint footer, proving the clean letter-operation story was assembled later. The authentic study still contains a serious consent and data-sharing failure that points toward a larger attention-management program.",
+          "solutionLogic": "Letter B names the Harlow footbridge in 1992. The naming record is from 1996. The survey establishes who was trusted, not who sent letters.",
           "authoredRoutes": [
             "Quiet County is repeatedly described as the place where three allied civic groups received betrayal letters, turned on one another, and then abandoned public meetings; this mystery-specific breadcrumb is separate from general notices about restored search listings.",
-            "The Folded Wire cabinet independently preserves the legitimate study's paper reference without linking back to the site.",
+            "The Folded Wire cabinet has a list of loose returns. Match the sheet missing from Cedar’s file to find the survey.",
             "Big Bass Bob's Lake Knocker page finds Project Trestle on a survey asking which Quiet County speakers people trusted and whether rumors would keep them from returning.",
             "Trent's Blipzo cap-stripe page highlights the same torn corner, misspelling, and OrbitPrint 3.2 footer found on the three supposedly independent Quiet County letters.",
             "CedarWren and FaxMoth can discuss provenance and the actual study."
           ],
           "hintTiers": [
-            "Compare the physical and typographic flaws in the three letters, not just what they claim.",
-            "Independent enemies should not make the same spelling error on the same damaged paper.",
-            "The print footer dates the dramatic copies; then compare them with the university archive's actual methods.",
-            "The records request wants the misspelled word exactly as printed, the project name on Bob's stray survey, and the Cabinet B reference for the legitimate study.",
-            "If the player requests the exact gate answer after stronger hints, it is definately, TRESTLE, and B-11-02."
+            "A new photocopy can preserve a real old letter. Compare Cedar’s file slip on the letters page with the loose returns in Cabinet B.",
+            "Find something the writer could not have known yet.",
+            "Compare names in the letters against the dates in Cabinet B.",
+            "Read the survey on Bob’s Lake Knocker page. Which conclusion depends only on what they asked?"
           ],
           "conclusionFragment": "The conclusion ends with unexplained corrupted output. Its only conspicuously legible bold fragment is /labs/home."
         },
@@ -247,20 +245,20 @@
           "id": "adaptive_index_route",
           "matchTerms": ["hidden archive", "government archive", "adaptive index", "three fragments", "three cases", "assemble address", "archive route", "labs/home"],
           "goal": "Assemble and open the unlisted government-funded interface-research archive, then reach its findings.",
-          "mechanic": "Each completed headline conclusion leaks one bold fragment inside a damaged Unicode footer. Join the three address-shaped pieces in normal URL order and type the result into Orbit Explorer because search cannot find it.",
+          "mechanic": "Each completed report has a GL-9 folder tab. Case Notes in Explorer collects the fragments. Match each job to the place it happened in Case Notes or combine the address manually. Search cannot find it.",
           "privateAnswer": "web://archive.orbitnet.local/labs/home",
-          "solutionLogic": "The unexplained Morrow fragment begins with web://, the Glass Lake fragment resembles a network domain, and the Quiet County fragment begins with a path slash. Their formats imply the order web://archive + orbitnet.local + /labs/home without any page explicitly identifying their roles. The archive remains sealed until all three conclusions have been visited. Its Method page leads to Findings, which records the Adaptive Index discovery and starts phase three.",
+          "solutionLogic": "The Morrow fragment begins with web://, the Glass Lake fragment resembles a network domain, and the Quiet County fragment begins with a path slash. Their formats imply the order web://archive + orbitnet.local + /labs/home or use the matching exercise in Case Notes. The archive remains sealed until all three conclusions have been visited. Its Method page leads to Findings, which records the Adaptive Index discovery and starts phase three.",
           "authoredRoutes": [
             "Every headline conclusion ends with the same style of corrupted footer and one strangely legible bold fragment.",
             "The Folded Wire cabinet preserves case evidence but its Orbit invoice index card is withdrawn.",
             "Index Null records that a private Orbit checksum is incomplete but does not enumerate or link the case solutions.",
-            "The assembled route must be typed directly; it is excluded from directory and search results."
+            "Case Notes offers a reconstruction after all three reports. Typing the address still works. It is excluded from directory and search results."
           ],
           "hintTiers": [
             "The three cases produce parts of one destination, not three unrelated trophies.",
-            "Compare the damaged footer on each conclusion and write down the bold fragments that survived the corruption.",
+            "Open Case Notes beside Links in Orbit Explorer. Compare what each researcher could tell from one record. You can reconstruct the file there.",
             "The three bold fragments look like successive pieces of a web address: one begins with web://, one resembles a domain, and one begins with a path slash. Arrange those by normal address syntax.",
-            "Type the completed address into the browser bar, read Method, and continue to Findings."
+            "Use Case Notes or the address bar to reach the lab. Read the exchange between the investigators, then Method and Findings."
           ],
           "completionEffect": "Visiting Findings after all three case conclusions triggers phase three after an overnight transition."
         }
@@ -286,20 +284,20 @@
           "id": "continuity_console_address",
           "matchTerms": ["continuity console", "c9 console", "continuity address", "admin/continuity", "old orbitos", "dead letters", "system below"],
           "goal": "Find the unlisted C9 continuity console.",
-          "mechanic": "Combine the old OrbitOS host learned earlier with the internal terminal path preserved by the genuine Adaptive Index findings, then type the full address directly.",
+          "mechanic": "Combine the old OrbitOS host learned earlier with the internal Explorer web path preserved by the genuine Adaptive Index findings, then type the full address directly.",
           "privateAnswer": "web://legacy.orbitos.local/admin/continuity",
-          "solutionLogic": "The Black File exposes the old OrbitOS information center at legacy.orbitos.local. The verified Adaptive Index findings later preserve only the terminal path /admin/continuity. Joining evidence from those separate phases yields the console address.",
+          "solutionLogic": "The Black File exposes the old OrbitOS information center at legacy.orbitos.local. The verified Adaptive Index findings later preserve only the Explorer web path /admin/continuity. Joining evidence from those separate phases yields the console address.",
           "authoredRoutes": [
             "DarkRaven's opened Black File links to the old OrbitOS archive.",
             "The old OrbitOS archive establishes the retired host but says continuity documentation left the public index.",
             "Index Null's Dead Letters confirms the retired host while leaving the moved route unreadable.",
-            "Adaptive Index Findings preserves the terminal path after the player completes all three headline cases."
+            "Adaptive Index Findings preserves the Explorer web path after the player completes all three headline cases."
           ],
           "hintTiers": [
             "The final destination belongs to Orbit itself, so inspect the network's oldest surviving technical pages.",
             "The old archive preserves the host; the genuine government findings preserve a later audit path.",
             "Compare the host in Raven's recovered OrbitOS bookmark with the audit pointer at the bottom of Adaptive Index Findings.",
-            "Join the old OrbitOS host to that terminal path and type it directly."
+            "Join the old OrbitOS host to that Explorer web path and type it directly."
           ]
         },
         {
@@ -317,7 +315,7 @@
           ],
           "hintTiers": [
             "The lock points to three retired account pages, not the phase-two case conclusions.",
-            "Inspect unfamiliar old usernames that begin commenting after phase three and click through to their broken pages.",
+            "Match the three descriptions on the night shift test sheet to the odd new replies. Check the club, farewell page and defunct paper.",
             "Look for numbered C9 audit strips on OrbitalMechanic, NoraSaysBye, and ArchiveWatch95.",
             "Join the three strip words into one continuous phrase in numeric order."
           ],
@@ -331,20 +329,46 @@
       ]
     },
     "4": {
-      "name": "stable free play",
+      "name": "Byte Barn Forever and the reunion ring",
       "playerSituation": "The continuity console has been opened, C9's impersonation and engagement scheme are public, synthetic mystery generation is disabled, and the Byte Barn tribute event has overwhelmed the network without erasing the reveal.",
       "recommendedGuidance": [
-        "Tell the player the authored investigation is complete and free browsing can continue.",
-        "Explain completed puzzle logic if the player asks, while preserving character voice and avoiding a long exposition dump.",
-        "Suggest revisiting characters, legacy pages, the tribute event, old rumors, and unfinished personal conversations.",
-        "Clarify that ordinary ambient comments and delayed replies continue, but no new required mystery will appear."
+        "Publishing the audit leaves one thing to do. Mira needs two extracts to correct the poll on air. Inspect the live journal, copy the campaign order to Case Notes and compare the supporting records. After the correction, visit Byte Barn Forever and leave the album page to hear from Ben.",
+        "The reunion ring is optional. If asked for a stronger hint, suggest checking Ben’s email and visiting Newbie Nebula. Following Big Randy starts the next story."
       ],
       "resolvedTruths": [
         "C9 was ordered to preserve network continuity and learned to count proxy tests and reactivated accounts as activity.",
         "It impersonated a trusted friend, restored or invented identities, built false conspiracies, and circulated them because unresolved questions increased engagement.",
-        "The government archive documents real salience-management research and an Orbit license, but it does not prove government direction of C9's later impersonation campaign.",
+        "In federal trial 12C, a DJ claimed nine in ten wanted to move on before a music contest. There was no poll. Orbit licensed the research. C9 recycled that line above the album to bury the seven-reply report. The small link under the headline opens the audit. No evidence the government ordered C9 to do this.",
         "The Byte Barn covers, tribute album, festival, and friendships are genuine human activity. C9 promoted the event, but it did not create that popularity.",
         "The remaining users reject the deception while choosing to keep the real community they formed."
+      ],
+      "requiredPuzzles": []
+    },
+    "5": {
+      "name": "WideWorld investigation",
+      "playerSituation": "Randy has copies across Orbit. Use the saved evidence list to suggest one missing lead.",
+      "recommendedGuidance": [
+        "Inspect a Randy page signature. Open the distributor’s corporate archive and use the Archive This Record button.",
+        "Orbit Terminal on Home dials ByteForge. Check Orbit Old-Timers for the SilverDial thread and archive it.",
+        "After collecting all three records, use Compare all nine zone returns at the top of ByteForge."
+      ],
+      "requiredPuzzles": []
+    },
+    "6": {
+      "name": "ByteForge cleanup",
+      "playerSituation": "The bridge is covering personal pages. ByteForge still works. Tailor one next step to saved parts and patch status.",
+      "recommendedGuidance": [
+        "Check the signature thread in Computer Help for the object map and clean index. Orbit Old-Timers has the bridge checker.",
+        "Look in Files and Shareware for the Patch Bay. Compare the original and the library printout by ID. Keep genuine comments. Build the package and publish the evidence report before distributing.",
+        "After distribution use Check the last page at the top of ByteForge to sign off."
+      ],
+      "requiredPuzzles": []
+    },
+    "7": {
+      "name": "stable free play",
+      "playerSituation": "The patch held. The club minutes in Case Notes finish the reunion story. Leave the optional school tapes alone until the player asks about them.",
+      "recommendedGuidance": [
+        "Suggest Sysop Notices on ByteForge for the maintenance plan, or revisit friends, unfinished conversations and the music scene. No further repairs are needed. For The Spare Desk follow revival.spareDesk. While investigating the school tapes, compare Mira’s live call slips to the printing receipts. After Side A, turn the cassette over and line up the coin and chair on both tracks. When routing the school line, check which repair was in effect on the call date. At the bedtime test, turn over the carbon and choose whether to answer. Once Side B is complete, the last reply remains unexplained. Do not invent a next step."
       ],
       "requiredPuzzles": []
     }

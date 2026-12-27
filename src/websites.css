@@ -1,0 +1,399 @@
+/* Orbit Explorer documents only. Use the width of the page at the reader's
+   current magnification, not the width of the entire appliance. */
+.browser-page-scale { container: document / inline-size; }
+.browser-viewport .user-page-frame { box-shadow: none; border-inline: 1px solid #2227; }
+.browser-viewport .page { overflow-wrap: break-word; }
+.browser-viewport .page :is(section,header,article,nav,div,figure) { min-width:0; }
+.browser-viewport .page :is(button,input,select,textarea) { border-radius:0; max-width:100%; }
+.browser-viewport .page button { white-space:normal; }
+.browser-viewport .page pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+.browser-viewport .page :is(h1,h2) { text-wrap:balance; }
+.browser-viewport .page :is(a,button,input,textarea,select):focus-visible { outline:2px dotted currentColor; outline-offset:2px; }
+.browser-viewport :is(.page-comments,.page-update-feed,.page-update-post,.page-comment,.page-update-avatar,.page-update-post .page-update-avatar) { border-radius:0; box-shadow:none; }
+.browser-viewport :is(.page-comments,.page-update-feed) { margin:12px auto; padding:7px; border-style:ridge; border-width:3px; }
+.browser-viewport .comments-heading { padding:4px 2px; flex-wrap:wrap; }
+.browser-viewport .comment-list { gap:2px; }
+.browser-viewport .page-update-thread { gap:2px; }
+.browser-viewport .page-update-post { padding:7px; }
+.browser-viewport .page-update-avatar { font: bold 14px Georgia; border:2px outset; }
+.browser-viewport .page-comment-form textarea { border:2px inset; border-radius:0; }
+.webmaster-credit { display:flex; align-items:center; justify-content:center; gap:10px; padding:7px; background:var(--button-paper); color:var(--button-ink); border-block:3px double; font:12px/1.3 "Times New Roman",serif; }
+.webmaster-credit i { max-width:40ch; }
+.web-button { box-sizing:border-box; flex:none; width:88px; height:31px; padding:1px; display:grid; align-content:center; gap:1px; background:var(--button-ink); color:var(--button-paper); border:2px outset var(--button-paper); text-align:center; }
+.web-button b { font:900 italic 11px/12px Arial; }
+.web-button small { font:bold 9px/10px "Courier New"; background:var(--button-paper); color:var(--button-ink); }
+:is(.site-raven,.site-signal,.site-hamcam,.site-soundbreakbeat,.site-soundpunk,.site-pethamster) .webmaster-credit { background:var(--button-ink); color:var(--button-paper); font:11px "Courier New"; }
+
+/* Main cast. Garden stationery, radio rack labels, and Raven's home-made graphics. */
+.site-rainbow .rainbow-page { border-inline:4px double #b45787; font-family:"Times New Roman",serif; }
+.site-rainbow .rainbow-page :is(h1,h2) { font-family:"Comic Sans MS",cursive; }
+.site-rainbow .rainbow-masthead { padding-block:9px; border-bottom:3px dotted #9e497a; }
+.site-rainbow .rainbow-masthead h1 { font-size:34px; line-height:1.1; }
+.site-rainbow .rainbow-sidebar { border:3px ridge #b3d595; }
+.site-rainbow .garden-photo { border:4px double #b34e83; }
+.site-signal .signal-page { border-top:4px ridge #516c56; padding:12px; }
+.site-signal .signal-page :is(h1,h2,.signal-subhead) { font-family:"Courier New",monospace; letter-spacing:-.04em; }
+.site-signal .signal-masthead { border-bottom:3px double #a7dd9a; }
+.site-signal .signal-page :is(article,nav) { border-radius:0; }
+.site-signal .signal-page table { border-collapse:collapse; font:12px "Courier New"; }
+.site-raven .raven-page { padding:12px; border-inline:3px double #67338e; }
+.site-raven .raven-masthead { border:4px ridge #9130a2; }
+.site-raven .raven-masthead h1 { font-size:clamp(26px,7cqi,44px); line-height:1.1; }
+.site-raven .raven-page:not(.raven-void-desk) h1 { font: bold 27px "Times New Roman"; text-align:center; text-decoration:underline; }
+.site-raven .raven-page :is(article,aside) { border-radius:0; box-shadow:none; }
+.site-raven .raven-nav button { font:bold 12px "Courier New"; text-decoration:underline; }
+
+/* Small businesses. Some bought a page, some used the wizard, some faxed in a flyer. */
+.filler-business-page.page { padding:10px; font:13px/1.35 "Times New Roman",serif; }
+.filler-business-page.page > header { margin:-10px -10px 10px; padding:6px; border:4px ridge var(--biz-color); }
+.filler-business-page .filler-business-hero { gap:9px; padding:9px; }
+.filler-business-page .filler-business-hero h2 { font-size:18px; }
+.filler-business-page .filler-business-hero ul { margin:6px 0; }
+.filler-business-page .filler-business-gallery figure { padding:4px; }
+.filler-business-page .filler-business-info { border:3px ridge var(--biz-color); }
+.filler-business-page .business-owner { text-align:center; }
+.filler-rewind .filler-business-hero { background:#09182a; color:#f7f6dc; border:6px double #8fb7ec; font:12px Verdana; }
+.filler-rewind .filler-business-hero h2 { color:#ffdb57; font: bold italic 18px Arial; }
+.filler-rewind .filler-business-gallery { border-block:7px dashed #181818; padding-block:5px; background:black; }
+.filler-bubble.page { font-family:"Comic Sans MS",cursive; }
+.filler-bubble .filler-business-hero { grid-template-columns:36% 1fr; border:3px dotted #008199; }
+.filler-bubble .filler-business-hero figure,.filler-gurgle .filler-business-hero figure,.filler-halo .filler-business-hero figure { grid-area:1/1; }
+.filler-bubble .filler-business-hero li { list-style:circle; border-bottom:1px dotted teal; }
+.filler-snapdragon.page > header { text-align:center; font-style:italic; background:#6d244e; }
+.filler-snapdragon.page > header h1 { font:italic bold 24px Georgia; }
+.filler-snapdragon .filler-business-hero { display:block; text-align:center; }
+.filler-snapdragon .filler-business-hero ul { list-style:none; padding:0; }
+.filler-snapdragon .filler-business-hero figure { max-width:320px; margin:auto; border:4px double #904469; }
+.filler-faraway .filler-business-hero { border:6px dashed #317386; gap:18px; }
+.filler-faraway .filler-business-hero figure { transform:rotate(2deg); border:5px double #317386; }
+.filler-inkmoth.page { background:#ccc; font:12px "Courier New"; }
+.filler-inkmoth.page > header { background:#222; border-color:black; }
+.filler-inkmoth .filler-business-hero { background:white; color:black; border:2px dashed black; }
+.filler-inkmoth .filler-business-hero li { list-style:square; font-weight:bold; }
+.filler-sofa.page > header h1,.filler-sofa .filler-business-hero h2 { font:italic 26px Impact; text-transform:uppercase; }
+.filler-sofa .filler-business-hero ul { background:#ffec59; color:#9c1806; border:3px dashed; padding-block:3px; font:bold 15px Arial; }
+.filler-molar.page { font:12px/1.45 Verdana; }
+.filler-molar .filler-business-hero { border:1px solid teal; background:#fff; }
+.filler-molar .filler-business-hero ul { background:#e3f6ed; padding-block:4px; }
+.filler-gurgle .filler-business-hero { grid-template-columns:34% 1fr; font:bold 13px Arial; }
+.filler-gurgle .filler-business-info { color:white; background:#12346c; font:bold 14px Arial; }
+.filler-neighbornest.page { border-left:20px solid #345b39; background:#f2f0d9; }
+.filler-neighbornest .filler-business-hero { border:1px solid #738873; }
+.filler-neighbornest .filler-business-hero li { list-style:square; border-bottom:1px solid #938765; }
+.filler-halo.page > header h1 { font:italic bold 25px Georgia; }
+.filler-halo .filler-business-hero { grid-template-columns:40% 1fr; background:#ffedf7; border:5px double #8a356e; }
+.filler-halo .filler-business-hero h2 { font:16px "Comic Sans MS"; }
+
+/* Compact company index tables and captioned photographs. */
+.page.expansion-business-page { --panel:#12366c; --copy:white; border:2px outset #ddd; }
+.page.expansion-business-page > header { padding-block:8px; }
+.page.expansion-business-page > nav { flex-wrap:wrap; gap:2px; }
+.page.expansion-business-page .business-scene-hero { display:grid; grid-template-columns:32% 1fr; align-items:stretch; height:auto; background:var(--panel); border-block:3px double var(--copy); }
+.page.expansion-business-page .business-scene-hero::after { display:none; }
+.page.expansion-business-page .business-scene-hero img { max-height:170px; width:100%; object-fit:cover; border:2px inset silver; }
+.page.expansion-business-page .business-scene-hero figcaption { align-self:center; padding:10px; font:12px/1.4 Verdana; color:var(--copy); }
+.page.expansion-business-page .business-scene-hero b { display:block; margin-bottom:7px; font:bold 18px/1.1 Georgia; }
+.page.expansion-business-page :is(section,article,aside) { border-radius:0; box-shadow:none; }
+.page.expansion-business-page :is(article,section) h1 { font-size:clamp(19px,5cqi,32px); }
+.page:is(.auto-aureline,.fashion-nullstate,.photo-marcy,.thrift-secondsunrise,.lawn-greenstripe,.tech-kestrel) .business-scene-hero { grid-template-columns:65% 1fr; }
+.page:is(.auto-aureline,.fashion-nullstate,.photo-marcy,.thrift-secondsunrise,.lawn-greenstripe,.tech-kestrel) .business-scene-hero img { grid-area:1/1; }
+.page.rx-veluna { --panel:#f2ffff; --copy:#164563; }
+.page.auto-aureline { --panel:#111b25; --copy:#dfecff; }
+.page.tech-kestrel { --panel:#00297a; }
+.page.rec-westbell { --panel:#e7f1ea; --copy:#004569; }
+.page.food-bigbang { --panel:#ffda34; --copy:#891205; }
+.page.fashion-nullstate { --panel:#15101a; --copy:#c7ff40; }
+.page.books-dogeared { --panel:#54202e; --copy:#ffeec3; }
+.page.thrift-secondsunrise { --panel:#f3dc9e; --copy:#522811; }
+.page.games-criticalhit { --panel:#191326; --copy:#fbdb7c; }
+.page.photo-marcy { --panel:#fffaf2; --copy:#593638; }
+.page.park-wondervale { --panel:#611794; --copy:#ffff8b; }
+.page.lawn-greenstripe { --panel:#fff8a2; --copy:#18461a; }
+.page.septic-hank { --panel:#51351c; --copy:#fff3bd; }
+.page.design-pixelpetal { --panel:#51036b; --copy:#61ffff; }
+.page.store-maximart { --panel:#00328b; --copy:#ffdf28; }
+.page:is(.auto-aureline,.fashion-nullstate,.park-wondervale,.photo-marcy) .business-scene-hero { display:flex; flex-direction:column-reverse; }
+.page:is(.auto-aureline,.fashion-nullstate,.park-wondervale,.photo-marcy) .business-scene-hero figcaption { padding:4px; font-size:11px; text-align:center; }
+.page:is(.auto-aureline,.fashion-nullstate,.park-wondervale,.photo-marcy) .business-scene-hero b { display:inline; font: bold 11px Verdana; margin-right:12px; }
+.page.photo-marcy .business-scene-hero { margin:10px auto; width:75%; border:5px double #602048; }
+.page.photo-marcy .business-scene-hero img { border:6px solid white; }
+.page.games-criticalhit .business-scene-hero { border:5px ridge #baa16a; }
+.page.lawn-greenstripe .business-scene-hero { border-block:5px solid #165223; }
+.page.design-pixelpetal .business-scene-hero { border:6px ridge #f0f; }
+.page.store-maximart .business-scene-hero { border:4px dashed #ffeb2c; }
+.page:is(.photo-marcy,.books-dogeared,.thrift-secondsunrise) .business-scene-hero b { font-style:italic; }
+.page:is(.septic-hank,.food-bigbang,.park-wondervale,.store-maximart) .business-scene-hero b { font:21px Impact; text-transform:uppercase; }
+.page:is(.tech-kestrel,.fashion-nullstate,.design-pixelpetal) .business-scene-hero b { font:bold 16px "Courier New"; }
+
+/* Club pages. Keep the shared links, vary the skills and tools used to make the banners. */
+.browser-viewport :is(.gamegrid-user-page,.xtreme-user-page,.pet-member-page,.newcomer-page,.sound-user-page,.cozy-page) > header { padding:9px; border-radius:0; }
+.browser-viewport :is(.gamegrid-user-page,.xtreme-user-page,.pet-member-page,.newcomer-page,.sound-user-page,.cozy-page) > header h1 { font-size:clamp(20px,5cqi,32px); line-height:1.06; letter-spacing:normal; }
+.browser-viewport :is(.gamegrid-user-page,.xtreme-user-page,.pet-member-page,.newcomer-page) > nav { padding:4px; border-block:2px groove silver; }
+.browser-viewport :is(.gamegrid-user-page,.xtreme-user-page,.pet-member-page,.newcomer-page) > nav button { font:bold 11px Tahoma; text-decoration:underline; }
+.browser-viewport .lagmaster-page > header { border:5px ridge #b21c0a; text-shadow:2px 2px black; }
+.browser-viewport .velvetmage-page > header { border:4px double #d9aee9; font-style:italic; }
+.browser-viewport .playerfour-page > header { border:4px outset #e4c335; }
+.browser-viewport .playerfour-page > header h1 { font-family:"Comic Sans MS"; }
+.browser-viewport .maddy-page > header h1 { font:bold 25px "Courier New"; }
+.maddy-page .maddy-intro { border:1px solid #615391; }
+.browser-viewport .queenie-page > header { border:5px ridge #ffd335; text-shadow:2px 2px #840960; }
+.browser-viewport .dex-page > header h1 { font: bold 19px Verdana; }
+.dex-page .dex-files article { border-radius:0; box-shadow:none; }
+.browser-viewport .cardforge-page > header { border:6px double #e4c27c; }
+.browser-viewport .minimarshal-page > header { border-left:9px double #ffdc71; }
+.browser-viewport .minimarshal-page > header h1 { font: bold 23px Georgia; }
+.browser-viewport .bitbunker-page > header h1 { font: 28px Impact; }
+.browser-viewport .dee-page > header { border-block:5px solid white; }
+.browser-viewport .dee-page > header h1 { font:italic 38px/.9 Impact; }
+.browser-viewport .cole-page > header { border:5px ridge #c57525; }
+.browser-viewport .nico-page > header h1 { font:bold italic 30px Arial; text-shadow:3px 3px #ff0072; }
+.browser-viewport .ty-page > header { background:#016565; border-bottom:5px double #fcb989; }
+.browser-viewport .troy-page > header h1 { font:italic 32px Impact; }
+.browser-viewport .ollie-page > header { text-align:center; border:6px dashed #f3fa00; }
+.browser-viewport .viktor-page > header h1 { font:24px Georgia; letter-spacing:.08em; }
+.browser-viewport .carla-page > header { border:6px double #ffdaee; }
+.browser-viewport .carla-page > header h1 { font:bold 29px "Comic Sans MS"; }
+.browser-viewport .ray-page > header { border:4px outset #1888ce; clip-path:none; }
+.browser-viewport .ray-page > header h1 { font:italic 30px Impact; }
+.browser-viewport .bea-page > header { border:3px dotted #6e3b25; font-style:italic; }
+.browser-viewport .hal-page > header h1 { font:bold 24px "Courier New"; }
+.browser-viewport .iris-page > header { border-left:8px double #99bb50; }
+.browser-viewport .sam-page > header h1 { font:bold 21px "Times New Roman"; }
+.page.pet-member-page :is(.pet-member-intro,.pet-member-feature,.pet-member-facts article,.pet-page-flourish) { border-radius:0; box-shadow:none; }
+.page.pet-member-page { font-size:12px; }
+.page.pet-member-page .pet-member-intro p { line-height:1.4; }
+
+/* SoundWave, including sleeve art for the rival fan rings. */
+.browser-viewport .sound-boyband > header { background:#ce247f; text-align:center; border:5px double #fff5fa; }
+.browser-viewport .sound-boyband > header h1 { font:bold 26px "Comic Sans MS"; text-shadow:2px 2px #721361; }
+.browser-viewport .sound-punk > header { border:4px dashed black; transform:rotate(-1deg); }
+.browser-viewport .sound-punk > header h1 { font:33px Impact; color:black; background:white; width:fit-content; padding-inline:6px; }
+.browser-viewport .sound-grunge > header { background:#211f19; border:1px solid #cfbc99; }
+.browser-viewport .sound-grunge > header h1 { font: bold 24px "Courier New"; text-transform:lowercase; }
+.browser-viewport .sound-breakbeat > header { border:5px outset #7223c9; }
+.browser-viewport .sound-breakbeat > header h1 { font:bold italic 27px Arial; letter-spacing:-1px; }
+.browser-viewport .sound-country > header { border:5px double #ffdc98; }
+.browser-viewport .sound-country > header h1 { font:italic bold 26px Georgia; }
+.browser-viewport .sound-rap > header { border:3px solid #f9ca31; text-align:left; }
+.browser-viewport .sound-rap > header h1 { font:31px Impact; }
+.site-soundrap .page:not(.sound-user-page) h1 { font:30px Impact; }
+.browser-viewport :is(.feud-zone,.feud-member) > header { padding:10px; }
+.browser-viewport :is(.feud-zone,.feud-member) > header h1 { margin:7px 0; font-size:clamp(22px,5cqi,35px); line-height:1.04; }
+[data-author="rhymetape_rico"] .feud-member > header { border:5px double; }
+[data-author="subbass_simon"] .feud-member > header { border:5px ridge; background:#151133; }
+[data-author="safetypin_sid"] .feud-member > header { border:3px dashed; }
+[data-author="tapeattic_tess"] .feud-member > header { font-family:Georgia; background:#2a1019; }
+[data-author="lagmaster_99"] .feud-member > header { font-style:italic; background:#210000; }
+[data-author="barnbeat_ben"] .feud-member > header { text-align:center; border:5px outset; }
+
+/* Fans' hand-drawn index, look-up sheets and game screens. */
+.page.atlas-page > header { padding:10px; border-block:4px double #7a6748; }
+.page.atlas-page > header h1 { font-size:clamp(25px,6cqi,43px); line-height:1.12; margin:6px; }
+.page.atlas-page > header h2 { letter-spacing:5px; }
+.page.atlas-fragment-page { padding:12px; }
+.page.atlas-fragment-page article { margin:14px auto; padding:12px; grid-template-columns:40% 1fr; gap:16px; border:3px double #705137; box-shadow:none; }
+.page.atlas-fragment-page article h1 { font: bold 27px Georgia; }
+.page.atlas-fragment-page article small { letter-spacing:1px; }
+.page.atlas-fragment-page blockquote { margin:12px 0; font:italic 15px/1.4 Georgia; }
+.page.gemwell-page .gemwell-stratum { padding-inline:7%; }
+.page.gemwell-page .gemwell-specimen-row { grid-template-columns: repeat(auto-fit,minmax(min(85px,100%),1fr)); gap:5px; }
+.page.gemwell-page .gemwell-mouth div { margin-top:55px; }
+.page.gemwell-page .gemwell-mouth h1 { font-size:clamp(30px,7cqi,51px); }
+.page.moss-page .moss-canopy { border-radius:0; border:5px double #efe59e; }
+.page.moss-page > header h1 { font:bold 6cqi Georgia; }
+.page.moss-page > header { border-radius:0; min-height:0; }
+.page.prism5-page > header { grid-template-columns:1fr 46%; padding:12px; min-height:0; clip-path:none; }
+.page.prism5-page > header img { height:auto; }
+.page.prism5-page > header h1 { font-size:6cqi; }
+.page.starthimble-page > header { grid-template-columns:41% 1fr; padding:10px; border-radius:0; }
+.page.starthimble-page > header img { height:auto; }
+.page.starthimble-page > header h2 { font-size:5cqi; }
+.page.fanverse-zone-home .fanverse-zone-hero h1 { font-size:6.2cqi; }
+.page.fanverse-zone-home .fanverse-zone-hero { padding-inline:24%; }
+.page.rainbow-garden-page .rainbow-home-grid { grid-template-columns:minmax(0,1fr) 32%; gap:10px; }
+.page.rainbow-garden-page .garden-feature { grid-template-columns:43% 1fr; gap:8px; }
+.page.rainbow-garden-page .garden-update { padding:8px; }
+.page.rainbow-garden-page .garden-update h2 { font-size:17px; }
+.page.gemwell-page :is(.gemwell-true-bottom,.gemwell-stratum)::before { transform:none; width:6%; }
+.page.gemwell-page :is(.gemwell-true-bottom,.gemwell-stratum)::after { transform:scaleX(-1); width:6%; }
+.page.gemwell-page .gemwell-mouth h1 { margin-bottom:6px; }
+@container document (max-width:580px) {
+  .page.rainbow-garden-page .garden-feature { grid-template-columns:1fr; }
+  .page.rainbow-garden-page .rainbow-masthead h1 { font-size:25px; }
+  .page.starthimble-page > header h1 { font-size:21px; }
+}
+.page.starthimble-page > header { border:5px ridge #b89d61; }
+.page.starthimble-page > header h1 { font:26px Georgia; }
+.page.blipzo-page .blipzo-stage { border:5px outset #693ea3; }
+.page.blipzo-page h1 { font-size:clamp(30px,8cqi,52px); }
+.page.prism5-page header { border-block:4px double #12c2f4; }
+.page.prism5-page h1 { font-size:clamp(31px,8cqi,58px); }
+.browser-viewport .newcomer-keesha > header { border:6px ridge #ebbb40; text-align:center; }
+.browser-viewport .newcomer-ben > header { border:5px double #27e1ff; }
+.page.newcomer-lily .lily-review-board article { grid-template-columns:37% 1fr; overflow-wrap:anywhere; }
+.page.newcomer-lily .lily-review-board img { height:auto; }
+.browser-viewport .newcomer-lily > header h1 { font:italic bold 24px Georgia; }
+.browser-viewport .newcomer-rayna > header { text-align:center; border:4px dotted #b51b71; }
+.browser-viewport .newcomer-rayna > header h1 { font:bold 26px "Comic Sans MS"; text-decoration:underline; }
+.browser-viewport .newcomer-zack > header { background:#000; border:3px outset silver; }
+.browser-viewport .newcomer-zack > header h1 { font: bold 22px "Courier New"; }
+.site-newbytefan .byte-barn-fan-hub h1 { font:italic 29px Impact; }
+.browser-viewport .oddity-page header h1 { font-size:26px; line-height:1.1; }
+.page.oddity-curb header { border:3px dashed yellow; }
+.page.oddity-pulse header { border:5px ridge #8e66af; }
+.page.oddity-panther header { font-family:"Comic Sans MS"; border:3px dotted #ffd2b3; }
+.page.oddity-moth header { border:5px double #c5c181; }
+.page.oddity-knocker header { border-bottom:4px ridge #82c3bc; }
+.page.oddity-blipzo header { border:5px outset #df45ea; }
+
+/* Yesterday Online & Cozy Commons. Dot learned to use a wizard between versions. */
+.page.dot-old-page { font:16px "Times New Roman"; }
+.page.dot-old-page h1 { font-size:29px; text-decoration:underline; }
+.page.dot-new-page h1 { font-size:32px; }
+.page.dot-new-page > header { border:5px double #ba4281; }
+.page.roadhog-page h1 { font:36px Impact; }
+.page.colonel-hal-page > header { border:5px double #f2cd95; }
+.page.colonel-hal-page h1 { font: bold 25px "Times New Roman"; }
+.page.lenny-page .lenny-shell { table-layout:fixed; }
+.page.lenny-page .lenny-station-column { width:27%; }
+.page.lenny-page h1 { font: bold 28px Georgia; }
+.page.bob-page h1 { font: bold 31px "Comic Sans MS"; }
+.browser-viewport .cozy-ruth-page > header h1 { font: bold 22px Georgia; }
+.browser-viewport .cozy-ellen-page > header h1 { font: italic 25px "Times New Roman"; }
+.browser-viewport .cozy-sue-page > header h1 { font: bold 22px "Comic Sans MS"; }
+.browser-viewport .cozy-tom-page > header h1 { font: bold 19px Verdana; }
+.browser-viewport .cozy-pam-page > header h1 { font: bold 23px Georgia; }
+.cozy-page :is(article,aside) { border-radius:0; }
+
+/* Case files and the old network. Preserve the missing picture placeholders,
+   recovery strips and deliberately inconsistent archival HTML. */
+.page.morrow-page > header:has(> b:first-child) { display:block; border:3px double #649d62; }
+.page.morrow-page > header > b:first-child + span { display:block; font:12px/1.5 "Courier New"; }
+.page.morrow-page pre { border-left:3px double #749676; padding:9px; }
+.page.glasslake-page > header { padding:10px; border:3px outset #92a8bc; }
+.page.glasslake-page h1 { font: bold 22px Arial; letter-spacing:1px; }
+.page.quietcounty-page header { padding-block:10px; border-block:4px double #6f5234; }
+.page.quietcounty-page h1 { font: bold 25px "Times New Roman"; }
+ .page.algorithm-archive-page { padding:17px; border-left:6px double #273851; }
+.page.algorithm-archive-page blockquote { margin:10px; padding:7px; border:1px dashed #1d3551; background:#fffed3; color:#192e4c; font:bold 14px "Courier New"; }
+.page.algorithm-archive-page .archive-finding-grid article { padding:9px; border:3px outset #617499; }
+.page.folded-wire-page { padding:13px; border-inline:5px dotted #917f66; }
+.page.folded-wire-page header { box-shadow:none; border-radius:0; }
+.page.index-null-page { padding:10px; overflow-wrap:anywhere; }
+.page.index-null-page > header { display:flex; flex-wrap:wrap; justify-content:space-between; }
+.page.index-null-page nav { flex-wrap:wrap; }
+.page.index-null-page .null-route-map { font:11px/1.4 "Courier New"; max-width:100%; }
+.page.index-null-page table { table-layout:fixed; width:100%; }
+.page.continuity-console { border:5px ridge #4d7254; padding:17px; }
+.page.continuity-console :is(article,section) { border-radius:0; box-shadow:none; }
+.page.legacy-orbit-page .legacy-orbit-header { padding:6px; border:4px outset silver; }
+.page.legacy-community-page fieldset { border:2px groove #a9a9a9; min-width:0; }
+.page.legacy-fragment-page .legacy-fragment-gateway { margin:0 0 10px; }
+.page.legacy-fragment-newsletter > header { border-block:4px double; }
+.page.legacy-fragment-company > header { border:3px outset; }
+.page.legacy-fragment-personal > header { border-bottom:2px dotted; }
+.page.legacy-fragment-plain > header { font-family:"Courier New"; }
+.page.legacy-fragment-farewell > header { font-style:italic; }
+[data-author="garden_gale"] .legacy-fragment-page h1,[data-author="teacher_peach"] .legacy-fragment-page h1 { font: bold 24px "Comic Sans MS"; }
+[data-author="mail_marla"] .legacy-fragment-page h1,[data-author="edna_recipes"] .legacy-fragment-page h1 { font: italic 25px Georgia; }
+[data-author="silverdial_support"] .legacy-fragment-page h1,[data-author="signal_spring"] .legacy-fragment-page h1 { font: bold 19px Arial; }
+.page.rumor-page header { padding:9px; }
+.page.rumor-page header h1 { margin:7px auto; font-size:clamp(19px,4.5cqi,28px); line-height:1.08; }
+.page:is(.rumor-birds,.rumor-weather,.rumor-reservoir) header { border:4px outset #92acc0; font-family:Arial; }
+.page:is(.rumor-phone,.rumor-arcade) header { border:3px double; }
+.page.rumor-library header h1 { font-family:Georgia; }
+.page.rumor-road header h1,.page.rumor-rail header h1 { font-family:Impact; letter-spacing:1px; }
+.page.rumor-crystal header { border:5px dotted #a34b91; }
+.page.rumor-fountain header { border:4px ridge teal; }
+
+/* Commercial sites and sponsor pages. Keep the product logos. */
+.browser-viewport .page:is(.rocketbox-page,.moonmunch-page,.toonburst-page,.kingcal-page,.earl-page,.computer-page,.pizza-page,.pets-page,.pulse-page,.vanta-page,.cubit-page) :is(nav,article,aside) { border-radius:0; }
+.browser-viewport .page:is(.rocketbox-page,.moonmunch-page,.toonburst-page,.kingcal-page,.earl-page,.computer-page,.pizza-page,.pets-page,.pulse-page,.vanta-page,.cubit-page) nav button { padding:5px 8px; font:bold 10px Tahoma; border-style:outset; }
+.page :is(.rocketbox-hero,.toonburst-hero,.moonmunch-hero,.kingcal-hero,.earl-hero,.computer-hero,.pizza-splash,.pet-welcome,.pulse-hero,.vanta-hero,.cubit-hero) { padding:12px; min-height:0; gap:10px; }
+.page :is(.rocketbox-hero,.toonburst-hero,.moonmunch-hero,.kingcal-hero,.earl-hero,.computer-hero,.pizza-splash,.pet-welcome,.pulse-hero,.vanta-hero,.cubit-hero) h1 { font-size:clamp(21px,5cqi,36px); line-height:1.02; }
+.page.computer-page .computer-hero h1 { font:bold 24px Arial; }
+.page.computer-page .bytebarn-nav { border-bottom:3px ridge silver; }
+.page.pets-page .pet-welcome h1 { font:bold 23px "Comic Sans MS"; }
+.page.cubit-page .cubit-hero h1 { font-size:clamp(20px,4.4cqi,32px); }
+.page.pizza-page .cosmic-header { border-bottom:4px ridge #ffbc23; }
+.page.vanta-page .vanta-hero { border-block:1px solid #426191; }
+.page.pulse-page .pulse-hero { border-bottom:5px solid #ef4600; }
+.page.kingcal-page .kingcal-nav { border-block:3px ridge #f9d169; }
+.page.earl-page .earl-nav { border-bottom:3px double #ae1912; }
+.page:is(.wideworld-page,.wideworld-archive) { border-left:14px solid #174889; padding:9px; font:12px Verdana; }
+.page:is(.wideworld-page,.wideworld-archive) h1 { font:bold 23px Arial; }
+.page.wideworld-page > header { padding:9px; flex-wrap:wrap; }
+.page.wideworld-page > header b { font-size:30px; }
+.page.wideworld-page .wideworld-hero { padding:10px; border:2px inset #8eb2ca; }
+.page.randy-page > header { padding:9px; border-radius:0; }
+.page.randy-page > header h1 { font:italic bold 29px Arial; }
+.page.incoming-signal-page h1,.page.byte-barn-tribute-page h1 { font-size:clamp(24px,6cqi,42px); }
+.page.byte-barn-tribute-page .tribute-package-tabs button { border:3px outset #d1b075; }
+.page.system-hidden-page { font:12px "Courier New"; border:3px inset silver; }
+.page.orbit-zone-page :is(.zone-network-nav,.member-page-directory,.zone-welcome,.zone-bulletin) { border-radius:0; box-shadow:none; }
+.page.orbit-zone-page .zone-network-nav button { font:bold 11px Tahoma; text-decoration:underline; }
+.page.orbit-zone-page :is(.zone-masthead,.gamegrid-zone-hero,.soundwave-zone-hero,.xtreme-zone-hero) h1 { font-size:clamp(24px,7cqi,48px); }
+.page.orbit-corporate-home .orbit-corporate-masthead { min-height:100px; padding-block:10px; }
+.page.orbit-corporate-home .orbit-corporate-masthead h1 { font-size:clamp(36px,9cqi,65px); }
+.page.orbit-corporate-home .directory-byte-barn-event { margin:6px auto; padding:8px; }
+@container document (max-width:560px) {
+  .page.lenny-page .lenny-menu { padding:5px; }
+  .page.lenny-page .lenny-timetable { table-layout:fixed; font:11px Arial; overflow-wrap:anywhere; }
+  .page.lenny-page .lenny-timetable :is(td,th) { padding:3px; }
+  .page.newcomer-lily .lily-review-board { grid-template-columns:1fr; }
+  .page.atlas-fragment-page article { grid-template-columns:1fr; }
+  .page.atlas-fragment-page article img { max-width:220px; margin:auto; }
+  .page.gemwell-page .gemwell-stratum { padding-inline:5%; }
+  .browser-viewport .page.filler-business-page .filler-business-hero { grid-template-columns:1fr; }
+  .page.expansion-business-page .business-scene-hero figcaption { padding:5px; font-size:11px; }
+  .page.expansion-business-page .business-scene-hero b { font-size:15px; }
+  .browser-viewport .page :is(.rocketbox-hero,.toonburst-hero,.kingcal-hero,.earl-hero,.computer-hero,.pet-welcome,.pulse-hero,.vanta-hero,.cubit-hero) { grid-template-columns:42% 1fr; }
+}
+
+
+/* Hand-linked names inside stories should read like ordinary inline links. */
+.browser-viewport .page button.pen-link {
+  display:inline; position:static; margin:0; padding:0; border:0; background:transparent;
+  width:auto; height:auto; min-height:0; min-width:0;
+  font:inherit; text-transform:none; letter-spacing:inherit; color:inherit;
+  text-decoration:underline; text-underline-offset:2px; box-shadow:none; text-shadow:inherit;
+}
+.browser-viewport .page button.pen-link:hover { color:white; background:#000080; }
+.browser-viewport .page .counter-slip {
+  margin:12px auto; padding:9px 12px; width:94%; border:1px dashed #705e43;
+  background:#fff9dc; color:#2c2118; font:13px/1.4 "Times New Roman",serif; text-align:left;
+}
+.browser-viewport .page .counter-slip p { margin:4px 0 0; color:inherit; font:inherit; }
+.page.gemwell-page .gemwell-mouth p[data-life] { background:#081124; color:#fff; font:12px/1.4 "Courier New"; padding:6px; }
+
+/* A small hand-maintained link list, shared by the directory and post footers. */
+.orbit-bulletin {
+  margin: 6px auto;
+  padding: 4px 8px;
+  border: 1px solid #687797;
+  background: #ffffde;
+  color: #172757;
+  text-align: left;
+  font: 12px/1.4 Arial, sans-serif;
+}
+.orbit-bulletin summary { cursor: pointer; font-weight: bold; }
+.orbit-bulletin button:is([data-read-post],[data-nav]) {
+  display: block;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #000099;
+  font: 12px/1.35 Arial, sans-serif;
+  text-decoration: underline;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+.orbit-bulletin button:is([data-read-post],[data-nav]):hover { color: #a00000; }
+.page-update-thread .page-update-post .page-update-body p {
+  max-width: 72ch;
+  margin: 7px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}

@@ -1,0 +1,162 @@
+// Runs the built renderer in an isolated Electron session without loading the LLM.
+const { app, BrowserWindow } = require('electron');
+const fs = require('node:fs/promises');
+const syncFs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+app.setPath('userData', syncFs.mkdtempSync(path.join(os.tmpdir(), 'orbit-appliance-check-')));
+const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+app.whenReady().then(async () => {
+  const win = new BrowserWindow({ width: 1180, height: 760, show: false, webPreferences: { contextIsolation: true, sandbox: true, offscreen: true, backgroundThrottling: false } });
+  win.removeMenu();
+  const js = code => win.webContents.executeJavaScript(code);
+  const exists = selector => js(`Boolean(document.querySelector(${JSON.stringify(selector)}))`);
+  const reading = id => js(`(() => {
+    const post = document.querySelector('[data-post-id="' + ${JSON.stringify(id)} + '"]');
+    const view = document.querySelector('.browser-viewport').getBoundingClientRect();
+    const top = post?.getBoundingClientRect().top;
+    return top >= view.top - 2 && top < view.bottom - 30;
+  })()`);
+  const click = async selector => {
+    assert(await js(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.click(); return true; })()`), `Missing ${selector}`);
+    await wait(120);
+  };
+  const until = async selector => {
+    for (let attempt = 0; attempt < 160; attempt++) { if (await exists(selector)) return; await wait(100); }
+    throw new Error(`Timed out waiting for ${selector}`);
+  };
+  const capture = async name => {
+    await js('document.fonts.ready');
+    await wait(200);
+    await fs.writeFile(path.join(root, 'artifacts', `appliance-${name}.png`), (await win.webContents.capturePage()).toPNG());
+  };
+  try {
+    await fs.mkdir(path.join(root, 'artifacts'), { recursive: true });
+    await win.loadFile(path.join(root, 'dist', 'index.html'));
+    await until('[data-power]');
+    assert(await js(`(() => { const image = document.querySelector('.startup-desk-art'); return image.complete && image.naturalWidth > 1000; })()`), 'Title artwork failed to load');
+    await capture('title');
+    await click('[data-power]');
+    await until('.bios-stage');
+    await until('.splash-stage');
+    await capture('splash');
+    await until('[data-new-user]');
+    await capture('login');
+    await js(`(() => { document.querySelector('#new-user-name').value = 'OrbitTester'; document.querySelector('[data-new-user]').requestSubmit(); })()`);
+    await until('.appliance-home');
+    await click('[data-appliance-home]');
+    await capture('home');
+    for (const size of [[860, 600], [1600, 1000]]) {
+      win.setContentSize(...size); await wait(200);
+      const bad = await js(`Array.from(document.querySelectorAll('.desktop-icons > button')).filter(el => { const r = el.getBoundingClientRect(); return r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight - 39; }).map(el => el.dataset.open)`);
+      assert.deepEqual(bad, [], `App nodes outside viewport at ${size}`);
+      await capture(`home-${size[0]}`);
+    }
+    win.setContentSize(1180, 720);
+    for (const channel of ['browser', 'music', 'mail', 'files', 'chat', 'bbs', 'settings']) {
+      await click(`.desktop-icons [data-open="${channel}"]`);
+      assert(await exists(`[data-window="${channel}"]`), `Channel ${channel} did not launch`);
+      if (['settings', 'chat', 'files'].includes(channel)) await capture(channel);
+      await click('[data-appliance-home]');
+      assert(!await exists(`[data-window="${channel}"]`), `Home did not minimize ${channel}`);
+      await click(`[data-task="${channel}"]`);
+      assert(await exists(`[data-window="${channel}"]`), `Shelf did not restore ${channel}`);
+      await click('[data-appliance-home]');
+    }
+    assert(!await exists('.desktop-icons [data-open="helper"]'), 'Helper install gate lost');
+    await click('.desktop-icons [data-open="browser"]');
+    await click('[data-maximize="browser"]');
+    assert(await exists('.browser-window.maximized'), 'Browser maximize failed');
+    await js(`(() => { const f = document.querySelector('.address-form'); f.querySelector('input').value = 'web://rainbow.gdn/home'; f.requestSubmit(); })()`);
+    await wait(250);
+    assert.equal(await js(`document.querySelector('.address-form input').value`), 'web://rainbow.gdn/home');
+    await click('[data-browser="back"]');
+    assert.equal(await js(`document.querySelector('.address-form input').value`), 'web://home');
+    await capture('browser');
+    assert(!await exists('[data-read-post="quarters-0-2143"]'));
+    await click('[data-read-post="quarters-0-1722"]');
+    assert(await reading('quarters-0-1722'));
+    await capture('neighborhood');
+    await click('[data-browser="back"]');
+    await js(`(() => { const f = document.querySelector('.address-form'); f.querySelector('input').value = 'web://bubbleborough.com/home'; f.requestSubmit(); })()`);
+    await wait(300);
+    await capture('community-babs');
+    await click('.filler-bubble .pen-link');
+    assert.equal(await js(`document.querySelector('.address-form input').value`), 'web://gamegrid.zone/users/quarterqueen/home');
+    await capture('community-queenie');
+    await click('.queenie-page .pen-link');
+    assert.equal(await js(`document.querySelector('.address-form input').value`), 'web://bubbleborough.com/home');
+    await click('.desktop-icons [data-open="files"]');
+    await click('[data-log-open]');
+    assert(await js("document.querySelector('.log-paper').textContent.includes('Juniper')"));
+    await capture('journal');
+    await js(`(() => {const field = document.querySelector('.log-tools input'); field.value = "screen name"; field.dispatchEvent(new Event("input"));})()`);
+    assert.equal(await js("document.querySelectorAll('.log-paper article').length"), 1);
+    await click('[data-log-clear]');
+    await click('[data-log-close]');
+    assert(await exists('.file-grid'));
+    await click('[data-close="files"]');
+    await click('[data-start]');
+    await click('[data-session="sleep"]');
+    await click('[data-sleep-hours="morning"]');
+    await wait(1700);
+    await click('[data-post-id="quarters-0-1722"] [data-read-post="quarters-0-2143"]');
+    assert(await reading('quarters-0-2143'));
+    await click('[data-post-id="quarters-0-2143"] [data-read-post="quarters-0-1722"]');
+    assert(await reading('quarters-0-1722'));
+    await js(`(() => { const f = document.querySelector('.address-form'); f.querySelector('input').value = 'web://rainbow.gdn/modem'; f.requestSubmit(); })()`);
+    await click('.desktop-icons [data-open="files"]');
+    await click('[data-log-open]');
+    assert(await js("document.querySelector('.log-paper').textContent.includes('Modem is a cat')"));
+    await click('[data-log-day="1999-11-03"]');
+    assert(await js("document.querySelector('.log-paper').textContent.includes('screen name')"));
+    await click('[data-log-day="1999-11-04"]');
+    assert(await js("document.querySelector('.log-paper').textContent.includes('Modem is a cat')"));
+    await click('[data-close="files"]');
+    await click('[data-appliance-home]');
+    await click('.desktop-icons [data-open="mail"]');
+    await click('[data-maximize="mail"]');
+    assert(await exists('.mail-window.maximized'), 'Mail maximize failed');
+    await capture('mail');
+    await click('[data-appliance-home]');
+    await click('.desktop-icons [data-open="settings"]');
+    await click('[data-setting="theme"][value="plum"]');
+    await click('[data-setting="wallpaper"][value="clouds"]');
+    assert(await exists('.desktop.theme-plum.wallpaper-clouds'), 'Wallpaper/theme selection failed');
+    assert.equal(await js(`getComputedStyle(document.querySelector('.desktop')).getPropertyValue('--appliance-glass').trim()`), '#625277', 'Collected theme did not tint the shell');
+    await capture('settings-plum');
+    await click('[data-appliance-home]');
+    await capture('custom-wallpaper');
+    await click('[data-start]');
+    assert(await exists('[data-session="sleep"]'), 'System menu missing sleep');
+    await capture('system-menu');
+    await click('[data-session="logoff"]');
+    await until('[data-login-user]');
+    await click('[data-login-user]');
+    await until('.appliance-home');
+    await js(`(() => { const s = JSON.parse(localStorage.getItem('surfin-save')); s.flags.orbit_pal_installed = true; s.flags.opening_message_presented = true; localStorage.setItem('surfin-save', JSON.stringify(s)); })()`);
+    await win.reload();
+    await until('[data-power]');
+    await click('[data-power]');
+    await until('[data-login-user]');
+    await click('[data-login-user]');
+    await until('.desktop-icons [data-open="helper"]');
+    await click('.desktop-icons [data-open="files"]');
+    await click('[data-log-open]');
+    assert(await js("document.querySelector('.log-paper').textContent.includes('Modem is a cat')"), 'Journal lost on reload');
+    await click('[data-close="files"]');
+    await click('.desktop-icons [data-open="helper"]');
+    assert(await exists('[data-helper-talk]'), 'Installed helper mascot did not launch');
+    await click('[data-helper-talk]');
+    assert(await exists('[data-window="helper"]'), 'Installed helper node did not launch');
+    await click('[data-appliance-home]');
+    await capture('home-all-channels');
+    console.log('APPLIANCE_UI_PASS: boot/login, viewport fit, all channels, Home/restore, helper gate, browser history/maximize, reciprocal community links, journal search/day navigation/reload, Mail maximize, settings and logoff');
+  } catch (error) {
+    console.error('APPLIANCE_UI_FAILED:', error);
+    process.exitCode = 1;
+  } finally { app.exit(process.exitCode || 0); }
+});

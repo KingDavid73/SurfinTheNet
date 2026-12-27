@@ -1,0 +1,366 @@
+.rc-promo {
+  margin: 10px auto;
+  text-align: center;
+  background: #ffeab7;
+  color: #592111;
+  padding: 8px;
+  border: 2px dashed #803823;
+  font: bold 13px Georgia;
+}
+.rc-promo button,
+.rc button,
+.rc select {
+  border: 2px outset white;
+  background: #d8d6cb;
+  color: #111552;
+  font:
+    bold 12px Tahoma,
+    sans-serif;
+  padding: 5px 7px;
+  cursor: pointer;
+}
+.rc-promo button,
+.rc.showroom button {
+  color: #fff3aa;
+  background: #8c2918;
+}
+.rc {
+  box-sizing: border-box;
+  margin: 8px auto;
+  max-width: 720px;
+  padding: 14px 18px;
+  font:
+    14px/1.45 Verdana,
+    sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.rc header,
+.rc footer {
+  padding: 7px 10px;
+}
+.rc footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 9px 0;
+}
+.rc output,
+.rc [data-rc-match],
+.rc [data-rc-next] {
+  display: block;
+  font:
+    bold 13px/1.4 Tahoma,
+    sans-serif;
+  padding: 5px 0;
+}
+.rc [hidden],
+.rc output:empty {
+  display: none;
+}
+.rc h1,
+.rc h2 {
+  color: inherit;
+  font: bold 24px Georgia;
+}
+.rc .rc-screen {
+  position: relative;
+  isolation: isolate;
+  background: #000;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  width: 100%;
+  border: 4px inset #9b9480;
+  box-sizing: border-box;
+}
+.rc .rc-shot,
+.rc .rc-shot img,
+.rc .rc-screen:after {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
+  box-shadow: none;
+}
+.rc .rc-shot {
+  isolation: isolate;
+}
+.rc .rc-shot img {
+  object-fit: fill;
+  filter: none;
+}
+.rc .rc-shot .rc-glare {
+  transform: scaleX(-1);
+  mix-blend-mode: screen;
+  opacity: 0.42;
+}
+.rc .rc-out {
+  filter: brightness(0.2) saturate(0.5);
+}
+.rc .rc-screen:after {
+  content: "";
+  background: repeating-linear-gradient(transparent 0 2px, #0f122533 2px 3px);
+}
+.rc .rc-screen time {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  font:
+    bold 13px "Courier New",
+    monospace;
+  color: #fff8d4;
+  text-shadow: 1px 1px black;
+}
+.rc.showroom {
+  background: #ffeabd;
+  color: #52240e;
+  border: 6px ridge #b67d43;
+  font: 15px/1.4 Georgia;
+}
+.rc.showroom header {
+  background: repeating-linear-gradient(120deg, #5e1613 0 6px, #701d0c 6px 12px);
+  text-align: center;
+  border: 3px double #ffd65d;
+  color: #ffe985;
+  margin-bottom: 9px;
+}
+.showroom header i,
+.showroom header small {
+  font: bold 11px Verdana;
+}
+.showroom header strong {
+  display: inline-block;
+  padding: 0 14px;
+  font: italic 900 33px Georgia;
+  letter-spacing: -2px;
+  text-shadow: 3px 2px black;
+}
+.showroom header span {
+  color: white;
+}
+.rc-flex {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  gap: 10px;
+}
+.rc-flex aside {
+  padding: 8px;
+  text-align: center;
+  border: 2px ridge #ad5f2d;
+  background: #fff9d3;
+  font: 13px/1.4 Tahoma;
+}
+.rc-count {
+  width: fit-content;
+  background: #160f04;
+  color: #e8ff91;
+  margin: 5px auto;
+  border: 3px inset #cfb984;
+  padding: 1px 6px;
+  font: bold 20px monospace;
+  letter-spacing: 3px;
+}
+.rc-set {
+  text-align: center;
+}
+.rc-strip {
+  display: flex;
+}
+.rc-strip button {
+  flex: 1;
+}
+.rc-strip button[aria-pressed="true"] {
+  border-style: inset;
+  color: #241402;
+  background: #f5c56b;
+}
+.rc.regular {
+  background: #050405;
+  color: #c5c2b2;
+  min-height: 340px;
+  font:
+    16px/1.42 "Times New Roman",
+    serif;
+  border: 6px double #45242d;
+}
+.regular h1 {
+  font: italic 38px Georgia;
+  color: #cc6565;
+  letter-spacing: 0.13em;
+  margin: 10px 0;
+}
+.regular small,
+.regular em {
+  color: #e48a86;
+}
+.regular button {
+  color: #88bebf;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  font: 15px Georgia;
+}
+.rc-crop {
+  float: right;
+  width: 30%;
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #552723;
+  margin: 3px 0 6px 15px;
+  filter: grayscale(0.8) contrast(1.3);
+}
+.rc .rc-crop .rc-shot {
+  width: 480%;
+  height: 256%;
+  left: -182%;
+  top: -55%;
+}
+.regular hr {
+  clear: both;
+  border: 1px dotted #643532;
+}
+.rc.bench {
+  background: #c5c5c5;
+  color: #070938;
+  border: 4px outset #eee;
+  padding: 4px 9px;
+  font:
+    12px/1.4 Tahoma,
+    sans-serif;
+}
+.rc.bench header {
+  background: #101174;
+  color: #fff;
+  font: bold 13px Tahoma;
+}
+.rc-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin: 6px 0;
+}
+.rc-tools select {
+  font: 12px Tahoma;
+  background: white;
+  border: 2px inset #ececec;
+  padding: 2px;
+}
+.rc-tools label {
+  cursor: pointer;
+}
+.rc.bench .rc-screen {
+  max-width: 390px;
+  margin: auto;
+}
+.rc-subtract .rc-shot + .rc-shot {
+  mix-blend-mode: difference;
+}
+.rc-subtract {
+  filter: brightness(2.7);
+}
+.rc-mirror .rc-shot {
+  transform: scaleX(-1);
+}
+.rc.bench summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.rc.bench output,
+.rc.bench [data-rc-next] {
+  background: #ffffdc;
+  padding: 5px;
+  border: 2px inset #eee;
+}
+.rc.field {
+  background: #f3f5ec;
+  color: #113147;
+  border: 2px solid #236483;
+  font: 14px/1.5 Arial;
+}
+.rc.field header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 34px;
+  color: #fff;
+  background: #114881;
+}
+.rc.field header div {
+  font:
+    14px "Courier New",
+    monospace;
+}
+.rc.field header b {
+  font: bold 18px Arial;
+}
+.rc.field section {
+  float: right;
+  width: 49%;
+  margin: 0 0 8px 15px;
+}
+.rc.field img {
+  width: 100%;
+  display: block;
+}
+.rc.field table {
+  width: 100%;
+  border-collapse: collapse;
+  clear: both;
+  margin-top: 8px;
+}
+.rc.field th,
+.rc.field td {
+  padding: 6px;
+  border: 1px solid #507185;
+}
+.rc.field th {
+  background: #c6dbea;
+}
+.rc.field output {
+  color: #812422;
+}
+.rc.spool {
+  background: #141729;
+  color: #c5ffdc;
+  font:
+    14px/1.6 "Courier New",
+    monospace;
+}
+.rc.spool header {
+  border: 1px dashed #dda272;
+  color: #ffce84;
+}
+.rc.spool form {
+  background: #e4e4d6;
+  color: #192746;
+  padding: 10px;
+  font: 14px Arial;
+}
+.rc.spool label {
+  display: block;
+  margin: 7px 0;
+}
+.rc.spool output {
+  color: #75111a;
+}
+.rc button:hover,
+.rc-promo button:hover {
+  background: #ffde78;
+  color: #24101d;
+}
+.rc.bench:has([data-rc-zoom]:checked) .rc-shot {
+  width: 300%;
+  height: 300%;
+  left: -100%;
+  top: -72%;
+}

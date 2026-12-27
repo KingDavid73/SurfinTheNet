@@ -1,0 +1,702 @@
+.ps-stamp,
+.ps {
+  box-sizing: border-box;
+  text-align: left;
+  background: #fff6d9;
+  color: #25211d;
+  font:
+    16px/1.36 Georgia,
+    serif;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.ps-stamp {
+  margin: 9px auto;
+  padding: 6px 10px;
+  border: 1px dashed #796743;
+  text-align: center;
+  font:
+    bold 14px Georgia,
+    serif;
+  max-width: 740px;
+}
+.ps button,
+.ps-stamp button {
+  background: none;
+  border: none;
+  font: inherit;
+  padding: 2px 3px;
+  color: #172e98;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.ps button:hover,
+.ps-stamp button:hover {
+  background: #ffe77b;
+  color: #450413;
+}
+.ps {
+  min-height: 100%;
+  background: repeating-linear-gradient(#fcf4d8 0 25px, #eae3cc 25px 26px);
+}
+.ps-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: #184b44;
+  color: #fff5ce;
+  padding: 9px 14px;
+  font: bold 13px "Courier New";
+  border: 4px double #fffae6;
+}
+.ps-head b {
+  font: bold 34px "Courier New";
+  letter-spacing: -5px;
+  border: 2px solid;
+  padding: 0 7px 0 3px;
+}
+.ps-head h1 {
+  color: inherit;
+  font: bold 34px Georgia;
+  margin: 0;
+  letter-spacing: -1px;
+}
+.ps nav,
+.ps footer,
+.ps-controls,
+.ps-filter {
+  padding: 5px;
+  text-align: center;
+  border-block: 1px solid #786238;
+  background: #f6e6ae;
+  font: bold 14px/1.5 Arial;
+}
+.ps form {
+  background: #d7d2bb;
+  padding: 9px;
+  border: 3px ridge #ffe;
+  width: auto;
+}
+.ps input {
+  max-width: 100%;
+  font: 16px "Courier New";
+  background: white;
+  color: black;
+}
+.ps form button,
+.ps [data-steps],
+.ps-filter button {
+  font: bold 14px Arial;
+  color: #101010;
+  background: #dedacb;
+  border: 3px outset #eee;
+  text-decoration: none;
+  padding: 3px 8px;
+}
+.ps-index:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px;
+  border-bottom: 1px dotted #967;
+  font: 16px Georgia;
+}
+.ps-index small,
+.ps-index button,
+.ps-controls b {
+  font: bold 13px "Courier New";
+}
+.ps-controls b {
+  display: inline-block;
+  margin-right: 6px;
+}
+.ps-sheets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.ps-sheets section {
+  min-width: 0;
+}
+.ps-sheets strong {
+  display: block;
+  color: #fff;
+  background: #333;
+  text-align: center;
+  font: bold 15px monospace;
+  padding: 4px;
+}
+.ps-sheets article {
+  padding: 12px;
+  border: 3px ridge #fff;
+}
+.ps-sheets h2,
+.ps h2 {
+  font-size: 1.35em;
+  color: inherit;
+  line-height: 1.06;
+  margin: 10px 0;
+}
+.ps-lizard {
+  background: #ffed66;
+  color: #163d21;
+  font:
+    bold 16px "Comic Sans MS",
+    cursive;
+  text-align: center;
+}
+.ps-lizard h2 {
+  color: #bd1100;
+  text-shadow: 2px 2px white;
+}
+.ps-error {
+  background: white;
+  border: 1px dashed red;
+  color: #8e1515;
+  font: 14px monospace;
+}
+.ps-barn {
+  color: #152970;
+  background: white;
+  font: 16px Arial;
+}
+.ps-barn h2 {
+  font: italic 900 22px Arial;
+  color: #c00;
+  border-block: 5px solid #152970;
+}
+.ps-air {
+  font: 15px/1.4 "Courier New";
+  color: #dbeffa;
+  background:
+    radial-gradient(#434071 1px, transparent 1px) 0 0/12px 12px,
+    #13112c;
+}
+.ps-air h2,
+.ps-air button {
+  color: #ffb3e8;
+}
+.ps-garden {
+  background: #e9ffc6;
+  color: #3f2042;
+  border: 5px dotted green !important;
+}
+.ps-garden h2 {
+  text-align: center;
+  font-style: italic;
+}
+.ps-line {
+  background: #fff;
+  color: #000;
+  font: 15px/1.3 "Courier New";
+}
+.ps-sound {
+  background: #fffceb;
+  color: #212121;
+  padding: 10px;
+  border: 2px dashed #724321;
+}
+.ps fieldset label {
+  display: block;
+  font: bold 15px/2 "Courier New";
+}
+.ps summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.ps-board {
+  background: #e0e2eb;
+  font: 16px/1.4 Arial;
+}
+.ps-board .ps-head {
+  background: #35345f;
+}
+.ps-board details {
+  margin: 5px 0;
+  background: white;
+  border: 1px solid #454875;
+}
+.ps-board summary {
+  color: #151068;
+  padding: 6px 10px;
+  background: #f6f5ff;
+  font-weight: bold;
+}
+.ps-board summary small {
+  font: 14px "Courier New";
+  color: #533243;
+}
+.ps-board summary i {
+  font: 13px Arial;
+}
+.ps-board article {
+  padding: 10px 16px;
+}
+.ps-board blockquote {
+  margin: 10px 0 0 14px;
+  border-left: 3px solid #7b71a2;
+  padding-left: 12px;
+}
+.ps-board blockquote p {
+  margin: 4px 0;
+}
+.ps-sheets strong button {
+  font: 13px Arial;
+  color: #ffe478;
+}
+.ps-board > p,
+.ps > p {
+  margin: 6px 0;
+}
+.ps-board summary small {
+  display: inline-block;
+}
+.ps-board .ps-filter {
+  padding: 2px;
+}
+.ps-filed {
+  border-top: 3px double #35345f;
+}
+.ps-sheets article p {
+  margin: 10px 0;
+}
+.ps-head h1 {
+  font-size: 28px;
+}
+.ps-head {
+  padding: 4px 10px;
+}
+.ps-dot {
+  color: #5f2347;
+  background: repeating-linear-gradient(#fff7fa 0 23px, #efdae4 23px 24px);
+  font: 17px/24px Georgia;
+}
+.ps-dot h2 {
+  font: italic bold 24px Georgia;
+  color: #ab3164;
+}
+.ps-dot h2:after {
+  content: " ❀";
+}
+.ps-pike {
+  background: #f5d795;
+  color: #372306;
+  font: 16px/1.4 Georgia;
+}
+.ps-pike h2 {
+  background: #123f44;
+  color: #ffe2a6;
+  padding: 8px;
+  border-block: 4px double;
+  text-align: center;
+}
+.ps-tag,
+.ps-pass {
+  background: #fffbca;
+  border: 2px dashed #713b1c;
+  font: bold 14px/1.6 "Courier New";
+  padding: 9px;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+.ps-planet {
+  font: 16px/1.4 Arial;
+  background:
+    radial-gradient(#5055ad 1px, transparent 1px) 0 0/14px 14px,
+    #111558;
+  color: white;
+}
+.ps-planet h2 {
+  font: italic 900 24px Arial;
+  text-align: center;
+  color: #fff237;
+  text-shadow: 2px 2px #ef138f;
+}
+.ps-planet button {
+  color: #79ffff;
+}
+.ps-desk {
+  background: repeating-linear-gradient(#edf7e6 0 19px, #d4e8cc 19px 38px);
+  color: #1a352c;
+  font: 15px/19px "Courier New";
+}
+.ps-holes {
+  color: #778779;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ps-boots {
+  background: #ffebc3;
+  color: #3e2039;
+  font:
+    16px/1.4 "Comic Sans MS",
+    cursive;
+}
+.ps-boots svg {
+  display: block;
+  margin: auto;
+}
+.ps-boots h2 {
+  color: #ac374c;
+  text-align: center;
+  border-block: 4px dotted #e99033;
+}
+.ps-rail {
+  background: #e7dbbd;
+  color: #231c18;
+  font: 16px/1.4 Georgia;
+}
+.ps-rail h2 {
+  color: #6c241c;
+  border-block: 4px double;
+  padding: 5px;
+  text-align: center;
+}
+.ps-rail svg {
+  width: 100%;
+}
+.ps-folder {
+  background: #fffbee;
+  margin: 16px 0;
+  border: 1px solid #806339;
+  border-top: 7px solid #c99b56;
+  box-shadow: 2px 2px #9d8c65;
+  padding: 13px;
+}
+.ps-folder label {
+  display: block;
+  margin-bottom: 7px;
+}
+.ps-folder select {
+  width: 92%;
+  font: 15px Arial;
+}
+.ps-folder output {
+  display: block;
+  font-weight: bold;
+  color: #78222b;
+}
+.ps-folder button:disabled {
+  opacity: 0.6;
+}
+.ps-pass {
+  margin: 15px auto;
+  max-width: 340px;
+  color: #1c4028;
+  background: #dfefd8;
+  border-color: #1c4028;
+}
+
+/* Bellwater reference desk */
+.ps-head {
+  background:
+    repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 4px), linear-gradient(100deg, #073832, #1d6053);
+  border: 3px double #efd695;
+  padding: 4px 10px;
+  gap: 10px;
+}
+.ps-head svg {
+  width: 66px;
+  flex: none;
+}
+.ps-head h1 {
+  font: italic bold 29px/1 Georgia;
+  letter-spacing: -1px;
+  text-shadow: 2px 2px #062735;
+}
+.ps-head span {
+  margin-left: auto;
+  text-align: center;
+  letter-spacing: 1px;
+  color: #ffe1a6;
+  font: bold 13px/1.3 monospace;
+  border: 1px solid;
+  padding: 2px 8px;
+  transform: rotate(-3deg);
+}
+.ps nav {
+  background: #d6c8a6;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  color: transparent;
+  font-size: 0;
+}
+.ps nav button {
+  flex: auto;
+  font: bold 13px Arial;
+  padding: 5px;
+  color: #103936;
+  background: #efe6c9;
+  border: 2px outset #fff7dd;
+}
+.ps.ps-catalogue {
+  background: #faf4dd;
+  padding: 8px;
+}
+.ps-catalogue > p {
+  font: 15px/1.15 Georgia;
+}
+.ps-catalogue form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px;
+  font: bold 13px Arial;
+  background: #d7dfcb;
+  border: 2px ridge #fff;
+}
+.ps-catalogue input,
+.ps-catalogue select {
+  font: 14px/1.4 "Courier New";
+  height: 24px;
+  max-width: 100%;
+  color: #102c28;
+  background: white;
+}
+.ps-catalogue input {
+  width: 180px;
+}
+.ps-catalogue output {
+  margin-left: auto;
+  padding: 2px 5px;
+  background: #133730;
+  color: #fcde92;
+  font: 14px monospace;
+}
+.ps-index:not([hidden]) {
+  padding: 6px;
+  line-height: 1.15;
+  border-bottom: 1px dotted #736549;
+}
+.ps-index:nth-of-type(even) {
+  background: #ede6cb;
+}
+.ps-index:hover {
+  background: #fff4b1;
+}
+.ps-number {
+  float: left;
+  margin: 1px 9px 1px 0;
+  border: 1px solid #997a46;
+  outline: 1px solid #f3d99b;
+  background: #724524;
+  color: #ffe4ac;
+  padding: 6px;
+  font: bold 14px monospace;
+}
+.ps-index small {
+  font: 12px "Courier New";
+  color: #5a4531;
+}
+.ps-index button {
+  font: bold 13px/1.5 "Courier New";
+}
+.ps-index button:last-child {
+  background: #225445;
+  color: white;
+  padding-inline: 6px;
+  text-decoration: none;
+  border: 2px outset #499280;
+}
+.ps-index button:last-child:hover {
+  background: #934125;
+}
+.ps-controls {
+  padding: 3px;
+  font-size: 13px;
+}
+.ps-sheets {
+  margin-top: 5px;
+}
+.ps-sheets strong {
+  background: #353332;
+  color: #ffe8b8;
+  border-bottom: 2px dotted #bdb598;
+}
+.ps-sheets strong button {
+  background: #eee2ba;
+  color: #2d291b;
+  border: 2px outset #fffbe2;
+  padding: 1px 5px;
+  font: bold 12px Arial;
+  text-decoration: none;
+}
+.ps-print {
+  background: #fffdf1;
+  box-shadow: 2px 2px 3px #24190b66;
+  border: 1px solid #938770;
+  float: right;
+  margin: 2px 0 8px 10px;
+  padding: 4px;
+  width: min(43%, 190px);
+  box-sizing: border-box;
+  transform: rotate(1deg);
+  color: #222;
+  text-align: center;
+}
+.ps-print figcaption {
+  font: italic 13px/1.1 Georgia;
+  padding: 4px 1px 0;
+}
+.ps .ps-print button {
+  display: block;
+  padding: 0;
+  width: 100%;
+  cursor: zoom-in;
+  position: relative;
+}
+.ps-print button span {
+  display: block;
+  aspect-ratio: 3/2;
+  background: url("../assets/images/pagespool/prints.png") var(--px) var(--py) / 306% 306% no-repeat;
+}
+.ps-print button:after {
+  content: "+";
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  background: #000a;
+  color: white;
+  font: bold 16px/18px monospace;
+  width: 18px;
+}
+.ps-print.ps-large {
+  float: none;
+  width: min(100%, 500px);
+  margin: 6px auto;
+  transform: none;
+}
+.ps .ps-large button {
+  cursor: zoom-out;
+}
+.ps-large button:after {
+  content: "−";
+}
+.ps-sheets article {
+  display: flow-root;
+}
+.ps-dot .ps-print {
+  transform: rotate(-2deg);
+}
+.ps-air .ps-print,
+.ps-line .ps-print {
+  background: #242333;
+  border: 3px ridge #999;
+  color: white;
+  transform: none;
+}
+.ps-barn .ps-print {
+  border: 3px double navy;
+  transform: none;
+}
+.ps-planet {
+  background-image:
+    radial-gradient(1px 1px at 19% 50%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 10%, #87b6ff, transparent), linear-gradient(#10114b, #392677);
+  background-size:
+    29px 37px,
+    47px 45px,
+    auto;
+}
+.ps-folder {
+  position: relative;
+  margin-top: 26px;
+  background: repeating-linear-gradient(#fff9e9 0 23px, #ede1c7 23px 24px);
+  border-top-color: #cb9d5a;
+}
+.ps-folder:before {
+  position: absolute;
+  content: "BPL   /   SPECIAL FILES";
+  bottom: 100%;
+  left: -1px;
+  background: #cb9d5a;
+  color: #392718;
+  font: bold 12px monospace;
+  padding: 3px 16px 0;
+}
+.ps-folder h2 {
+  font: bold 20px Georgia;
+  color: #753b21;
+}
+.ps-folder[data-folder] form {
+  background: #e1d1ad;
+}
+.ps-board .ps-head {
+  background:
+    repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 3px), linear-gradient(110deg, #162340, #494e95);
+  color: #aeeae8;
+  border-color: #bdd6fa;
+}
+.ps-board .ps-head h1 {
+  font: bold italic 29px/1 Verdana;
+  color: white;
+}
+.ps-board nav button {
+  background: #cccfe0;
+  border-color: #f3f2ff;
+  color: #1e2861;
+}
+.ps-board .ps-filter {
+  background: #353965;
+  color: white;
+  border: 0;
+  text-align: left;
+  padding: 4px;
+  font: 13px Verdana;
+}
+.ps-board .ps-filter button {
+  background: #dfdef2;
+  color: #111340;
+  margin-right: 6px;
+  font-size: 12px;
+}
+.ps-board details {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #8686a2;
+}
+.ps-board summary {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 1px 5px;
+  font: 14px/1.3 Verdana;
+  padding: 5px 8px;
+  text-decoration: none;
+}
+.ps-board summary:before {
+  content: "✉";
+  grid-row: 1/3;
+  font-size: 19px;
+  color: #635297;
+}
+.ps-board details[open] summary {
+  background: #fff0b9;
+}
+.ps-board details[open] summary:before {
+  content: "▼";
+}
+.ps-board summary small {
+  grid-column: 2/4;
+  font: bold 12px monospace;
+}
+.ps-board summary b {
+  text-decoration: underline;
+}
+.ps-board summary i {
+  font: 12px Verdana;
+  color: #48367d;
+}
+.ps-board blockquote {
+  background: #eeeff9;
+  padding: 7px 10px;
+}
+.ps-board article {
+  font: 15px/1.45 Verdana;
+}

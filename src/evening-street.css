@@ -1,0 +1,338 @@
+.es {
+  box-sizing: border-box;
+  margin: 7px auto;
+  padding: 12px 16px;
+  max-width: 740px;
+  text-align: left;
+  font:
+    14px/1.42 Georgia,
+    serif;
+  color: #2a2022;
+}
+.es header,
+.es footer {
+  text-align: center;
+  padding: 7px;
+}
+.es footer {
+  clear: both;
+  margin-top: 10px;
+  border-top: 1px dotted;
+}
+.es button {
+  font:
+    bold 12px/1.3 Tahoma,
+    sans-serif;
+  background: #e2ddce;
+  color: #1b2c42;
+  padding: 5px 8px;
+  cursor: pointer;
+  border: 2px outset white;
+}
+.es button:hover:not(:disabled) {
+  color: #79172d;
+  background: #ffeb92;
+}
+.es button:disabled {
+  cursor: default;
+  color: #797977;
+}
+.es button:active {
+  border-style: inset;
+}
+.es [hidden] {
+  display: none;
+}
+.es p {
+  margin: 8px 0;
+}
+.es h2 {
+  font: bold 22px Georgia;
+  margin: 6px 0;
+  color: inherit;
+}
+.es-sale {
+  background: repeating-linear-gradient(0deg, #fffbea 0 20px, #b5d6db 20px 21px);
+  border-left: 7px double #b13b4b;
+}
+.es-sale header {
+  background: #164e50;
+  color: #fff8db;
+  border: 4px double #fff8db;
+}
+.es-sale h1 {
+  font: italic bold 34px Georgia;
+  color: #ffdf93;
+  text-shadow: 2px 2px #162910;
+  margin: 2px;
+}
+.es-sale small {
+  font:
+    bold 11px "Courier New",
+    monospace;
+}
+.es-sale section {
+  margin: 9px 0;
+  padding: 8px;
+  overflow: auto;
+  background: #fff8db;
+  border: 2px ridge #8a6d43;
+}
+.es-sale img {
+  float: left;
+  width: 47%;
+  margin: 0 12px 7px 0;
+  border: 3px inset #b4a78f;
+}
+.es-sale strong {
+  font: bold 13px monospace;
+  color: #9b1431;
+}
+.es-sale details {
+  padding: 3px 5px;
+}
+.es-sale summary {
+  cursor: pointer;
+  text-decoration: underline;
+  color: navy;
+  font-weight: bold;
+}
+.es-play {
+  background: #101d26;
+  color: #ffefd0;
+  border: 5px ridge #a77e51;
+}
+.es-play header,
+.es-repair header {
+  font:
+    bold 15px "Courier New",
+    monospace;
+  letter-spacing: 0.1em;
+  background: #143f40;
+  color: #ffdf9c;
+  border: 2px groove #a08762;
+}
+.es-console {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 29%);
+  gap: 9px;
+  margin: 7px auto;
+}
+.es-console aside {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+  font:
+    13px/1.4 Tahoma,
+    sans-serif;
+}
+.es-console aside label {
+  cursor: pointer;
+}
+.es-console aside button {
+  width: 100%;
+}
+.es output {
+  font:
+    bold 12px/1.35 "Courier New",
+    monospace;
+  display: block;
+  padding: 6px 8px;
+  background: #081e19;
+  color: #c4f9a2;
+  border: 2px inset #bbb;
+}
+.es-box,
+.es-parts {
+  position: relative;
+  aspect-ratio: 1.5;
+  align-self: center;
+}
+.es .es-console img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.es .es-box button[data-key],
+.es-box i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: block;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+}
+.es-box i {
+  width: 3%;
+  top: 54.1%;
+}
+.es-box i.es-on {
+  background: radial-gradient(white, #fffa96 24%, #ffcd40 45%, #f60 67%, #4e261200);
+  box-shadow:
+    0 0 8px #ffd04e,
+    0 0 19px #ffac17;
+}
+.es .es-box button[data-key] {
+  background: transparent;
+  border: none;
+  top: 77%;
+  left: 48.8%;
+  padding: 0;
+  width: 7%;
+}
+.es .es-box button[data-key]:enabled {
+  outline: 2px dashed #fffbb4;
+  outline-offset: 2px;
+}
+.es .es-box button[data-key]:enabled:hover {
+  background: #ffffff44;
+}
+.es-slip,
+.es-repair section {
+  padding: 9px;
+  background: #fff1c3;
+  color: #35232c;
+  border: 2px dashed #ad794c;
+}
+.es-repair {
+  font:
+    13px/1.45 Tahoma,
+    sans-serif;
+  background: #e3decd;
+  border: 4px outset #eee;
+}
+.es-testrow {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  background: #382d23;
+  padding: 4px;
+}
+.es-testrow i {
+  background: #191210;
+  color: #fff;
+  border: 1px solid #eaba7a;
+  border-radius: 50%;
+  font: bold 13px/20px monospace;
+  text-align: center;
+  width: 20px;
+}
+.es-testrow i.es-on {
+  background: #ffdc59;
+  box-shadow: 0 0 6px #ff9c22;
+  color: #131313;
+}
+.es-repair li.checked {
+  color: #174f32;
+  font-weight: bold;
+}
+.es-repair li.checked:after {
+  content: " [OK]";
+}
+.es-leaf {
+  background: #f3e9cc;
+  color: #332545;
+  border: 1px solid #a18867;
+  box-shadow: 3px 4px #78654e;
+  padding: 17px 28px;
+  font:
+    15px/1.4 "Courier New",
+    monospace;
+}
+.es-leaf header {
+  border-block: 2px solid;
+  letter-spacing: 0.07em;
+  font-weight: bold;
+}
+.es-leaf h1 {
+  color: #392554;
+  font: 700 26px Georgia;
+  margin: 10px 0;
+}
+.es-leaf article {
+  margin: 15px 0 2px;
+  background: #e0dbbf;
+  border: 1px solid #867352;
+  padding: 10px;
+}
+.es-leaf .es-pencil {
+  font: italic 16px/1.4 Georgia;
+  color: #263d65;
+}
+.es-paper {
+  background: linear-gradient(
+    90deg,
+    #e0d5bc 0%,
+    #fcf8df 42.8%,
+    #c1b699 43%,
+    #eee5cc 44%,
+    #faf4d8 56%,
+    #c4b8a4 57%,
+    #f9f1d5 58%,
+    #e0d5bc
+  );
+  width: min(100%, 375px);
+  margin: 6px auto 10px;
+  box-shadow: 1px 3px 4px #0004;
+}
+.es-paper svg {
+  display: block;
+  width: 100%;
+}
+.es-paper figcaption {
+  text-align: center;
+  font: 10px monospace;
+  padding: 4px;
+}
+.es-person {
+  visibility: hidden;
+}
+.es-leaf.turned .es-person {
+  visibility: visible;
+}
+.es-leaf.turned .es-paper svg {
+  transform: scaleX(-1);
+}
+.es [data-turn-sheet] {
+  display: block;
+  margin: auto;
+}
+.es-sheet-tools {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.es .es-sheet-tools button {
+  margin: 0;
+}
+.es-leaf.backlit .es-paper {
+  background: linear-gradient(
+    90deg,
+    #f1d790,
+    #fffde8 43%,
+    #cf9d58 43.2%,
+    #fffdd9 43.6%,
+    #fffde8 56.8%,
+    #cf9d58 57%,
+    #fffdd9 57.4%,
+    #f1d790
+  );
+  box-shadow: 0 0 25px 6px #ffe686;
+}
+.es-leaf.backlit:not(.turned) .es-person {
+  visibility: visible;
+  opacity: 0.34;
+  filter: blur(0.65px);
+}
+.es [data-watermark] {
+  font: italic 16px Georgia;
+  color: #37406b;
+}

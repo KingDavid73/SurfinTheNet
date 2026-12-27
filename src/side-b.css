@@ -1,0 +1,44 @@
+.transfer .bench,.jack-panel {
+  padding:12px; border:5px ridge #8d9b98; background:#192528; color:#e2e9df;
+  font:14px/1.35 "Courier New",monospace; box-shadow:4px 5px #010d0f;
+}
+.transfer .bench output {color:#ffb868;background:#201713;padding:3px 8px}
+.transfer .sound-grid {
+  display:grid; grid-template-columns: repeat(11,minmax(0,1fr)); gap:2px;
+  padding:5px; background:#04130c; border:3px inset #667770; margin:6px 0;
+}
+.transfer .beat {
+  display:grid; align-content:end; text-align:center; height:53px;
+  font:bold clamp(10px,1vw,13px)/1.35 Arial,sans-serif; color:#649774;
+}
+.transfer .beat::before {content:"";display:block;margin:0 auto 3px;background:currentColor;width:65%;height:1px}
+.transfer .coin,.transfer .chair,.transfer .pencil {color:#9ef6b5}
+.transfer .coin::before {width:19%;height:23px}
+.transfer .chair::before {width:89%;height:16px;clip-path:polygon(0 85%,100% 0,100% 100%,0 100%)}
+.transfer .pencil::before {height:14px;width:32%;background:linear-gradient(90deg,currentColor 25%,transparent 25% 75%,currentColor 75%)}
+.transfer .long,.transfer .short {color:#ffc681}
+.transfer .long::before,.transfer .short::before {height:27px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px)}
+.transfer .short::before {width:25%}
+.transfer button:disabled {opacity:.55;cursor:default}
+.transfer [data-match-tape] {background:#f4d483}
+.bench [role=status],.jack-panel [role=status] {color:#ffdf8f}
+.browser-viewport .exchanges {font:16px/1.5 "Courier New",monospace;background:#e5e3cf;color:#112e29}
+.exchanges .jack-panel {margin-top:12px;background:repeating-linear-gradient(#26352e 0 3px,#293b32 3px 6px);padding:16px;border-color:#cecab2}
+.jack-grid {display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));margin:14px 0;gap:6px;align-items:stretch;text-align:center}
+.jack-grid small,.jack-grid strong {align-self:center;color:#eed7a3}
+.jack-grid button {margin:0;background:#d6cca9;border:2px outset #e2d9bc;color:#201d16;font:bold 14px Georgia,serif;padding:6px 2px}
+.jack-grid button i {display:block;margin:0 auto 4px;width:22px;height:22px;border-radius:50%;border:5px ridge #c6a456;background:#100e0a;box-shadow:2px 2px 1px #635143}
+.jack-grid button:is(:focus,:hover) i {background:#f4a739}
+.desk-copy .pink-slip {color:#392233;background:repeating-linear-gradient(#e9bebe 0 23px,#ca9999 23px 24px);border:1px solid #5c3741;font:16px/24px "Courier New",monospace;box-shadow:4px 4px #060008;transform:rotate(-.6deg)}
+.desk-copy .pink-slip p {margin:0 0 24px}
+.flip-card summary {cursor:pointer;background:#efd4c4;color:#391936;padding:7px 10px;font:bold 15px "Courier New",monospace}
+.flip-card summary:hover {text-decoration:underline}
+.desk-copy blockquote {margin:18px 8px;border-left:3px solid #b789bb;padding:10px 14px;font:italic 19px Georgia,serif}
+.desk-copy ins {color:#ffceb0}
+@media(max-width:960px){
+  .transfer .beat:not(:empty){writing-mode:vertical-rl;height:76px;align-items:center;justify-content:space-around;align-content:center;font-size:12px}
+  .transfer .beat::before{display:none}
+  .transfer .sound-grid{padding:2px;gap:0}
+  .jack-grid{grid-template-columns:40px repeat(3,minmax(0,1fr))}
+}
+

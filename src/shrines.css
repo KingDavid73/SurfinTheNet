@@ -1,0 +1,1129 @@
+/* Orbit's directory. Each badge, member button, action and unread flag
+   needs a lane even in the narrower text modes. */
+.page.fanverse-zone-home .fandom-member-directory > div {
+  grid-template-columns: 1fr;
+  gap: 15px;
+  padding: 17px 3%;
+  background: repeating-linear-gradient(110deg, #24123b 0 13px, #301844 13px 26px);
+}
+.page.fanverse-zone-home .fandom-member-card {
+  width: 96%;
+  min-height: 100px;
+  padding: 10px 12px;
+  clip-path: none;
+  border-radius: 10px 35px 6px 34px;
+  transform: rotate(-0.8deg);
+  box-shadow: 4px 5px #09031299;
+}
+.page.fanverse-zone-home .fandom-member-card:nth-child(even) {
+  justify-self: end;
+  border-radius: 25px 5px 36px 5px;
+}
+.page.fanverse-zone-home .fandom-member-card strong {
+  font: bold 17px/1.05 Georgia;
+}
+.page.fanverse-zone-home .fandom-member-card small {
+  font: 12px/1.25 Arial;
+}
+.page.fanverse-zone-home .fandom-member-card span b {
+  font-size: 10px;
+}
+.page.fanverse-zone-home .fandom-member-card:is(:hover, :focus-visible) {
+  outline: 3px dotted #fefe70;
+  transform: none;
+}
+.page.fanverse-zone-home .fanverse-zone-hero {
+  padding-inline: 25% 16%;
+}
+.page.fanverse-zone-home .fanverse-zone-hero h1 {
+  font-size: 7.8cqi;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+.page.fanverse-zone-home .fanverse-zone-hero p {
+  font: bold 12px/1.2 Arial;
+  background: #28103f9e;
+  padding: 4px;
+}
+
+/* Fogberry Bog. The scans hang along a loop of twine. */
+.page.fandom-page.moss-page > header {
+  grid-template-columns: 36% 1fr;
+  padding: 4px 14px 5px 5px;
+  background: radial-gradient(ellipse at 75% 70%, #596522, #283b17 58%, #0a2119 74%);
+  border-radius: 50% 25% 57% 12% / 48% 72% 30% 45%;
+  border: 4px double #cbbe66;
+}
+.page.moss-page > header img {
+  height: 27cqi;
+  border: 4px double #ffc96d;
+  box-shadow: 0 0 12px #ffe2798f;
+}
+.page.moss-page > header h1 {
+  line-height: 0.88;
+  transform: rotate(2deg);
+}
+.page.moss-page > header p {
+  font: italic 14px Georgia;
+}
+.page.moss-page .bog-post {
+  margin: 5px auto 13px;
+  transform: rotate(-2deg);
+  background: radial-gradient(ellipse, #304625, transparent 70%);
+}
+.page.moss-page .moss-leaf {
+  margin-inline: 3%;
+  grid-template-columns: 23% 1fr;
+  align-items: start;
+  gap: 9px;
+  padding: 18px 6%;
+  border-radius: 45px 15px 68px 8px;
+}
+.page.moss-page .moss-leaf div {
+  grid-area: 1/2/3/3;
+}
+.page.moss-page .moss-leaf img {
+  width: 100%;
+  height: auto;
+}
+.page.moss-page .moss-leaf p {
+  font: 14px/1.3 Georgia;
+}
+.page.moss-page .moss-winding-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 6%;
+  padding: 12px 6% 40px;
+  min-height: 0;
+}
+.page.moss-page .moss-polaroid {
+  position: relative;
+  inset: auto;
+  width: auto;
+  padding-bottom: 12px;
+}
+.page.moss-page .moss-polaroid:nth-child(even) {
+  top: 26px;
+}
+.page.moss-page .moss-polaroid::before {
+  content: "";
+  background: #b19b54aa;
+  position: absolute;
+  top: -7px;
+  left: 38%;
+  height: 16px;
+  width: 27%;
+  transform: rotate(-5deg);
+}
+.page.moss-page .moss-polaroid img {
+  height: auto;
+  aspect-ratio: 1.2;
+}
+.page.moss-page .moss-polaroid small {
+  font: 12px Georgia;
+}
+
+/* Trent wants to work on arcade cabinets. The receipt is the floor guide. */
+.page.blipzo-page .blipzo-stage > header {
+  grid-template-columns: minmax(0, 1fr) 40%;
+  padding: 10px 5%;
+  min-height: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, #532777 0 31%, transparent 32%),
+    repeating-linear-gradient(117deg, #161739 0 21px, #252050 21px 25px);
+  border-bottom: 4px double #5fffff;
+}
+.page.blipzo-page .blipzo-stage > header img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.19;
+  border-radius: 55% 42% 40% 55%;
+}
+.page.blipzo-page .blipzo-stage > header h1 {
+  font-size: 8.6cqi;
+  line-height: 0.93;
+}
+.page.blipzo-page .blipzo-stage > header p {
+  font-size: 2.5cqi;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+.page.blipzo-page .mall-directory {
+  margin: 5px 0 16px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 9px 0 0;
+  background: linear-gradient(transparent 14%, #fdfade 14% 85%, transparent 85%);
+  transform: rotate(-1.5deg);
+}
+.page.blipzo-page .mall-directory .doodle {
+  width: 17%;
+}
+.page.blipzo-page .mall-directory button {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+  box-shadow: none;
+  height: auto;
+  border: none;
+  transform: none;
+  border-left: 2px dotted #604f60;
+  background: none;
+  color: #25122b;
+  padding: 6px 2px;
+  border-radius: 0;
+  font: bold 12px/1.1 "Courier New";
+  text-decoration: underline;
+}
+.page.blipzo-page .mall-directory button:last-child {
+  flex: 0.55;
+  background: #c33655;
+  color: white;
+  transform: rotate(5deg);
+}
+.page.blipzo-page .mall-directory button:is(:hover, :focus-visible) {
+  color: #000;
+  background: #8affeb;
+  outline: 2px dashed #640085;
+}
+.page.blipzo-page .blipzo-intro {
+  margin: 9px 1%;
+  padding: 10px;
+  align-items: start;
+}
+.page.blipzo-page .blipzo-intro img {
+  width: 27%;
+  height: auto;
+}
+.page.blipzo-page .blipzo-intro p {
+  font: 13px/1.3 Verdana;
+}
+.page.blipzo-page .blipzo-screen-orbit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 4%;
+  min-height: 0;
+  height: auto;
+}
+.page.blipzo-page .blipzo-screen-orbit article {
+  position: relative;
+  inset: auto;
+  width: 100%;
+}
+.page.blipzo-page .blipzo-screen-orbit img {
+  height: auto;
+}
+.page.blipzo-page .blipzo-screen-orbit article span {
+  font-size: 11px;
+}
+.page.blipzo-page .blipzo-center-disc {
+  position: static;
+  align-self: center;
+  justify-self: center;
+  transform: rotate(8deg);
+  width: 120px;
+  height: 120px;
+}
+
+/* Tess's cabinet keys hang from the header. */
+.page.fandom-page.starthimble-page > header {
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 4%;
+  min-height: 0;
+  border-radius: 60% 45% 3px 4px / 28px 36px 4px 4px;
+  border: 6px ridge #bd9c62;
+  background: repeating-linear-gradient(87deg, #382014, #492919 7px, #3a2115 9px);
+}
+.page.starthimble-page > header img {
+  width: 100%;
+  height: auto;
+  border: 6px ridge #d6b676;
+}
+.page.starthimble-page > header h1 {
+  font-size: 4.3cqi;
+}
+.page.starthimble-page > header h2 {
+  font-size: 5.5cqi;
+  line-height: 0.99;
+}
+.page.starthimble-page .attic-hooks {
+  display: grid;
+  grid-template-columns: 1fr 1fr 16% 1fr 1fr;
+  align-items: start;
+  gap: 6px;
+  margin: -3px 4% 0;
+}
+.page.starthimble-page .attic-hooks button {
+  position: relative;
+  margin-top: 12px;
+  padding: 7px 1px;
+  color: #41200c;
+  border: 3px ridge #e7c674;
+  background: linear-gradient(110deg, #bc8243, #fff0b0, #dfa348);
+  transform: rotate(-4deg);
+  font: bold 14px Georgia;
+  box-shadow: 1px 4px #3b2318aa;
+  border-radius: 12px 1px;
+  text-decoration: underline;
+}
+.page.starthimble-page .attic-hooks button::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 45%;
+  height: 16px;
+  width: 7px;
+  border: 2px solid #392011;
+  border-radius: 8px;
+  box-shadow: 1px 0 #ffda87;
+}
+.page.starthimble-page .attic-hooks button:nth-child(even) {
+  transform: rotate(5deg);
+}
+.page.starthimble-page .attic-hooks button:is(:hover, :focus-visible) {
+  transform: none;
+  background: #fff4a4;
+}
+.page.starthimble-page .star-welcome {
+  grid-template-columns: 23% 1fr 21%;
+  margin: 12px 1%;
+  padding: 12px;
+  gap: 10px;
+}
+.page.starthimble-page .star-welcome img {
+  width: 100%;
+  height: auto;
+}
+.page.starthimble-page .star-welcome p {
+  font: 14px/1.3 Georgia;
+}
+
+/* Aya's prism splits into navigable rays. */
+.page.fandom-page.prism5-page > header {
+  min-height: 0;
+  grid-template-columns: 57% 43%;
+  padding: 8px 4%;
+  margin-bottom: 0;
+  background: repeating-conic-gradient(from 45deg at 74% 52%, #21214a 0 4deg, #24194a 5deg 14deg);
+}
+.page.prism5-page > header img {
+  width: 100%;
+  height: 29cqi;
+  border: 0;
+  transform: rotate(-5deg);
+}
+.page.fandom-page.prism5-page > header h1 {
+  font-size: 8cqi;
+}
+.page.prism5-page .prism-flight {
+  margin: 0 auto 18px;
+  align-items: center;
+  padding: 0;
+  width: 98%;
+}
+.page.prism5-page .prism-flight .doodle {
+  width: 18%;
+}
+.page.prism5-page .prism-flight button.hb-hop {
+  width: 20%;
+  padding: 15px 2px;
+  transform: rotate(7deg);
+  font: bold italic 13px Arial;
+  clip-path: polygon(0 0, 100% 23%, 91% 90%, 8% 100%);
+  color: white;
+  background: linear-gradient(#ffabda, #ab2577 32%, #630c61 70%, #ff6ccf);
+}
+.page.prism5-page .prism-flight button:nth-child(2n) {
+  background: linear-gradient(#6dffea, #17489b 32%, #1e237d 70%, #7deeff);
+}
+.page.prism5-page .prism-flight button:nth-last-child(-n + 2) {
+  transform: rotate(-7deg);
+  clip-path: polygon(0 23%, 100% 0, 92% 100%, 9% 90%);
+}
+.page.prism5-page .prism-flight button:is(:hover, :focus-visible) {
+  background: #fff468;
+  color: #471456;
+}
+.page.prism5-page .prism-welcome {
+  margin: 4px auto 15px;
+  grid-template-columns: 20% 1fr 20%;
+  gap: 9px;
+  padding: 12px;
+}
+.page.prism5-page .prism-welcome img {
+  width: 100%;
+  height: auto;
+}
+.page.prism5-page .prism-welcome p {
+  font: 13px/1.3 Verdana;
+}
+
+/* Dot's lift only serves floors she has mapped. */
+.page.fandom-page.gemwell-page .gemwell-mouth {
+  min-height: 0;
+  padding: 14px 5% 28px;
+  display: grid;
+  grid-template-columns: 70% 27%;
+  gap: 11px 3%;
+  align-items: start;
+}
+.page.gemwell-page .gemwell-mouth > button {
+  justify-self: start;
+}
+.page.gemwell-page .gemwell-mouth > div {
+  grid-area: 2/1;
+  margin: 6px auto;
+}
+.page.gemwell-page .gemwell-mouth h1 {
+  margin-bottom: 2px;
+  font-size: 8.5cqi;
+}
+.page.gemwell-page .gemwell-mouth h2 {
+  font-size: 3.1cqi;
+  line-height: 1.1;
+}
+.page.gemwell-page .gemwell-mouth p {
+  font: 14px/1.35 Georgia;
+}
+.page.gemwell-page .gemwell-mouth aside {
+  margin: 0;
+  grid-column: 1;
+  padding: 8px;
+  width: 100%;
+}
+.page.gemwell-page .mine-lift {
+  grid-area: 1/2/4/3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 6px 5px 14px;
+  gap: 5px;
+  background: repeating-linear-gradient(90deg, #2c2450 0 9px, #171535 10px 16px);
+  border: 5px ridge #a69bd1;
+  border-radius: 50% 50% 0 0 / 58px 58px 0 0;
+  box-shadow: 4px 6px #060719;
+}
+.page.gemwell-page .mine-lift .doodle {
+  grid-column: 1/-1;
+  justify-self: center;
+}
+.page.gemwell-page .gemwell-mouth .mine-lift div {
+  grid-column: 1/-1;
+  margin: 0;
+  color: #ffde86;
+  font: bold 15px Georgia;
+}
+.page.gemwell-page .mine-lift button,
+.page.gemwell-page .gemwell-down button {
+  border-radius: 35%;
+  padding: 6px 1px;
+  border: 2px outset #a7c2cf;
+  background: linear-gradient(#33365d, #0b0b20);
+  color: #b0f8ff;
+  font: bold 11px "Courier New";
+}
+.page.gemwell-page .gemwell-down button {
+  padding-inline: 10px;
+}
+.page.gemwell-page :is(.mine-lift, .gemwell-down) button:is(:hover, :focus-visible) {
+  background: #ffda74;
+  color: #341427;
+}
+
+/* Mapmouse Mina. Bookmarks and an album of little postage plates. */
+.page.fandom-page.atlas-page > header {
+  padding: 6px 4%;
+  background: #f5dfaf9c;
+  transform: rotate(-1deg);
+  border-bottom: none;
+}
+.page.atlas-page > header h1 {
+  margin: 3px;
+  line-height: 1;
+}
+.page.atlas-page > header p {
+  margin: 4px;
+}
+.page.atlas-page .map-fold {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+  background: linear-gradient(transparent 40%, #59301b 40% 47%, #a37b42 47% 55%, transparent 55%);
+}
+.page.atlas-page .map-fold button {
+  padding: 12px 4% 19px;
+  background: #89382e;
+  color: #ffe9ba;
+  font: bold italic 16px Georgia;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  border: 4px double #e2b664;
+}
+.page.atlas-page .map-fold button:last-child {
+  background: #2b533d;
+}
+.page.atlas-page .map-fold button:is(:hover, :focus-visible) {
+  background: #f8d67c;
+  color: #412319;
+}
+.page.atlas-page .atlas-intro {
+  margin: 7px 3%;
+}
+.page.atlas-fragment-page {
+  --post: #3e5845;
+  background: repeating-linear-gradient(
+    125deg,
+    var(--post) 0 15px,
+    #edddbc 15px 28px,
+    #a14634 28px 42px,
+    #edddbc 42px 56px
+  );
+}
+.page:is(
+  .atlas-fragment-whale-library,
+  .atlas-fragment-pocket-sea,
+  .atlas-fragment-rain-house,
+  .atlas-fragment-bell-marsh
+) {
+  --post: #275975;
+}
+.page:is(
+  .atlas-fragment-moth-ferry,
+  .atlas-fragment-borrowed-moon,
+  .atlas-fragment-sleeping-rail,
+  .atlas-fragment-door-at-noon
+) {
+  --post: #623a59;
+}
+.page.fandom-page.atlas-fragment-page > nav,
+.page.atlas-fragment-page .leaf-through {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  background: var(--post);
+  padding: 6px;
+  color: #ffebcd;
+  font: bold 12px "Courier New";
+}
+.page.fandom-page.atlas-fragment-page article {
+  margin: 0;
+  padding: 16px;
+  gap: 5%;
+  grid-template-columns: 41% 54%;
+  border: none;
+  background: #fff1cf;
+}
+.page.atlas-fragment-page article img {
+  border: 8px dotted #fff1cf;
+  outline: 3px double var(--post);
+  transform: rotate(-3deg);
+  box-shadow: 3px 5px #76512666;
+}
+.page.atlas-fragment-page article h1 {
+  color: var(--post);
+}
+.page.atlas-fragment-page .atlas-pencil {
+  font: 14px/1.3 "Comic Sans MS";
+  color: #3f4058;
+  transform: rotate(-1deg);
+}
+.page.atlas-fragment-page .atlas-pencil summary {
+  cursor: pointer;
+  text-decoration: underline;
+  color: #663b3a;
+}
+.page.atlas-fragment-page .atlas-pencil p {
+  margin: 3px 0;
+}
+.page.atlas-fragment-page .leaf-through button {
+  margin: 0;
+  background: #f5dfac;
+  border: 2px outset #ffe9c1;
+  color: #442c26;
+  font: inherit;
+  padding: 5px;
+}
+.page.atlas-fragment-page .leaf-through button:hover {
+  background: white;
+}
+
+/* Keesha's gold-edition VCR. */
+.page.newcomer-keesha > header {
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto;
+  border: 5px ridge #efae49;
+  background: radial-gradient(ellipse at bottom, #93243b 0 40%, #620a27 41% 65%, #370e2b 66%);
+  border-radius: 44% 44% 0 0/34px 34px 0 0;
+}
+.browser-viewport .page.newcomer-keesha > header h1 {
+  font: italic 900 5.2cqi/0.98 Georgia;
+  color: #ffe471;
+  text-shadow:
+    1px 1px white,
+    3px 4px #450b25;
+  margin: 3px;
+}
+.page.newcomer-keesha > header :is(small, p) {
+  font: 12px "Courier New";
+  letter-spacing: 0.08em;
+  margin: 3px;
+}
+.browser-viewport .page.newcomer-keesha .royal-deck {
+  display: grid;
+  align-items: center;
+  gap: 5px;
+  grid-template-columns: 1.3fr 19% 1fr 1fr;
+  margin: 0 0 14px;
+  background: repeating-linear-gradient(#1d1322 0 3px, #3e3142 3px 6px);
+  border: 4px outset #806c78;
+  padding: 2px 11px;
+  box-shadow: 0 5px #130a10;
+}
+.browser-viewport .page.newcomer-keesha .royal-deck button {
+  font: bold 12px Arial;
+  min-height: 35px;
+  color: #2d1b12;
+  text-decoration: none;
+  padding: 3px;
+  background: linear-gradient(#fff6bf, #af7846 48%, #dfac64 51%, #ffe89d);
+  border: 2px outset #ffd87b;
+  box-shadow: 0 3px #8e6137;
+}
+.page.newcomer-keesha .newcomer-intro {
+  margin-inline: 3%;
+  grid-template-columns: 31% 1fr;
+  align-items: start;
+  gap: 14px;
+  border-radius: 7px 36px 7px 36px;
+}
+.page.newcomer-keesha .newcomer-intro img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-4deg);
+  border: 4px solid #fff4d7;
+  box-shadow: 4px 6px #180513;
+}
+.page.newcomer-keesha .newcomer-intro p {
+  font: 14px/1.4 Georgia;
+}
+.page.newcomer-keesha .keesha-tape-wall {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 6%;
+  padding: 0 4% 14px;
+  background: repeating-linear-gradient(90deg, #5e2d20, #472319 6px, #683125 11px);
+  border: 5px ridge #b48243;
+}
+.page.newcomer-keesha .keesha-tape-wall h2 {
+  background: #fff1af;
+  color: #5e1c2c;
+  transform: rotate(-2deg);
+  border: 3px double;
+  margin: 10px auto;
+  padding: 4px 8%;
+}
+.page.newcomer-keesha .keesha-tape-wall figure {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  background: #241724;
+  color: #fff5bf;
+  border: 4px outset #666;
+  font: italic 13px Georgia;
+}
+.page.newcomer-keesha .keesha-tape-wall figure img {
+  width: 100%;
+  height: auto;
+}
+
+/* Route tabs and the holes Lily keeps punching through her printouts. */
+.page.newcomer-lily > header {
+  padding: 12px 7%;
+  transform: rotate(-1.4deg);
+  color: #183453;
+  box-shadow: 3px 4px #67493661;
+}
+.page.newcomer-lily > header p {
+  margin: 5px 0;
+}
+.browser-viewport .page.newcomer-lily .binder-tabs {
+  display: flex;
+  gap: 4px;
+  align-items: end;
+  border: 0;
+  border-bottom: 6px solid #734631;
+  padding: 0 2%;
+  margin-top: 7px;
+}
+.page.newcomer-lily .binder-tabs .doodle {
+  width: 20%;
+}
+.browser-viewport .page.newcomer-lily .binder-tabs button {
+  flex: 1;
+  padding: 9px 4px;
+  border-radius: 13px 13px 0 0;
+  background: #ffe39c;
+  color: #321b27;
+  border: 1px solid #682f29;
+  font: bold 13px "Comic Sans MS";
+  box-shadow: 2px -2px #33294355;
+}
+.browser-viewport .page.newcomer-lily .binder-tabs button:nth-child(3) {
+  background: #ffa98f;
+  padding-top: 16px;
+  flex: 1.4;
+}
+.browser-viewport .page.newcomer-lily .binder-tabs button:last-child {
+  background: #c5e382;
+}
+.page.newcomer-lily > p {
+  background: #fff4cf;
+  color: #352637;
+  padding: 8px 12px;
+  margin: 0 0 10px;
+}
+.page.newcomer-lily .lily-desk {
+  grid-template-columns: 28% 1fr;
+  padding-left: 42px;
+  background:
+    radial-gradient(circle at 17px 32px, #483c31 5px, #9ca0a0 6px, transparent 8px) 0 0/100% 78px,
+    repeating-linear-gradient(#fffdee 0 20px, #d7dfe7 20px 21px);
+}
+.page.newcomer-lily .lily-desk div {
+  grid-area: 1/2/3/3;
+}
+.page.newcomer-lily .lily-desk img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-4deg);
+}
+.page.newcomer-lily .lily-desk img:nth-child(2) {
+  transform: rotate(4deg);
+}
+.page.newcomer-lily .lily-desk p {
+  font: 15px/21px Georgia;
+}
+.page.newcomer-lily .lily-review-board {
+  grid-template-columns: 1fr;
+  padding: 0 3%;
+}
+.page.newcomer-lily .lily-review-board article {
+  width: 93%;
+  grid-template-columns: 28% 1fr;
+  transform: rotate(-1deg);
+  border: 2px dashed #956b5a;
+}
+.page.newcomer-lily .lily-review-board article:nth-child(even) {
+  justify-self: end;
+  transform: rotate(1deg);
+}
+.page.newcomer-lily .lily-review-board img {
+  width: 100%;
+  height: auto;
+}
+.page.newcomer-lily .lily-review-board button {
+  justify-self: start;
+  background: #ffe999;
+  border: 3px outset #ffc67b;
+}
+
+/* Rayna's centering experiment is local to this page load. */
+.browser-viewport .page.newcomer-rayna > header {
+  transform: rotate(-2deg);
+  margin: 0 auto;
+  width: 96%;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(19deg, #ffac93, #fff383, #ffbaf4);
+  border: 4px dashed #961967;
+  border-radius: 10% 49% 20% 51% / 50% 12% 40% 9%;
+}
+.browser-viewport .page.newcomer-rayna > header h1 {
+  font: bold 5cqi/1.06 "Comic Sans MS";
+  text-shadow: 2px 2px white;
+}
+.page.newcomer-rayna header p {
+  margin: 6px auto;
+  font: bold 13px "Comic Sans MS";
+}
+.page.newcomer-rayna .rayna-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 5px auto;
+}
+.page.newcomer-rayna .rayna-help button {
+  background: #ffddfb;
+  padding: 6px 12px;
+  color: #4124af;
+  border: 4px outset #ff91ec;
+  font: bold 14px "Comic Sans MS";
+}
+.page.newcomer-rayna .rayna-entry {
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+  margin-top: 0;
+  border: 6px ridge #bf6c9d;
+}
+.page.newcomer-rayna .rayna-entry p {
+  font: 14px/1.4 Georgia;
+}
+.page.newcomer-rayna .rayna-polaroids {
+  grid-template-columns: 1fr;
+  gap: 0;
+  transform: rotate(-5deg);
+}
+.page.newcomer-rayna .rayna-polaroids img:nth-child(2) {
+  transform: rotate(12deg) translate(10%, -3%);
+}
+.page.newcomer-rayna .rayna-test {
+  background: #ffd8f6;
+  font: 15px/1.5 "Comic Sans MS";
+  color: #4e215f;
+  padding: 12px;
+  text-align: center;
+  border: 4px dotted;
+  margin: 10px 4%;
+  transform: rotate(1deg);
+}
+.page.newcomer-rayna .rayna-test label {
+  display: block;
+  background: #fff4ba;
+  cursor: pointer;
+}
+.page.newcomer-rayna .rayna-test .rayna-copy {
+  text-align: left;
+}
+.page.newcomer-rayna .rayna-test strong,
+.rayna-test:has(input:checked) .rayna-copy {
+  display: none;
+}
+.page.newcomer-rayna .rayna-test:has(input:checked) strong {
+  display: block;
+}
+
+/* Zack files rescued images by drive letter. */
+.browser-viewport .page.newcomer-zack > header {
+  justify-content: center;
+  text-align: center;
+  border-radius: 42px 42px 6px 6px;
+  padding: 12px 7%;
+  margin-bottom: 0;
+}
+.browser-viewport .page.newcomer-zack > header h1 {
+  font: bold 5cqi/1.05 "Courier New";
+  letter-spacing: -0.06em;
+  text-shadow: 0 0 6px #52ef6185;
+}
+.page.newcomer-zack > header p {
+  margin: 5px 0;
+  font: 12px "Courier New";
+}
+.browser-viewport .page.newcomer-zack .zack-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr 19%;
+  gap: 6px;
+  align-items: center;
+  padding: 3px 3%;
+  background: #a49f96;
+  border: 4px outset #bcb8ad;
+}
+.browser-viewport .page.newcomer-zack .zack-strip button {
+  background: #262629;
+  color: #bcffc0;
+  border: 4px inset #989293;
+  box-shadow: 0 2px #eee;
+  padding: 7px 2px;
+  font: bold 13px "Courier New";
+}
+.page.newcomer-zack .zack-workbench {
+  grid-template-columns: 24% minmax(0, 1fr) 15%;
+}
+.page.newcomer-zack .zack-workbench img {
+  width: 100%;
+}
+.page.newcomer-zack .zack-scan-strip {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background: #161112;
+  padding: 15px;
+  border-block: 7px dashed #d7c59c;
+}
+.page.newcomer-zack .zack-scan-strip figure {
+  background: #fff6db;
+}
+.browser-viewport
+  .page.newcomer-page
+  :is(.royal-deck, .zack-strip, .binder-tabs, .rayna-help)
+  button.hb-hop:is(:hover, :focus-visible) {
+  background: #fffc73;
+  color: #260c30;
+  outline: 2px dotted #28062e;
+}
+
+.page.fanverse-zone-home .fanverse-zone-hero > div {
+  z-index: 9;
+  text-shadow: 1px 1px 2px #28103f;
+}
+.page.fanverse-zone-home .fanverse-zone-hero .fanverse-media-art-blipzo {
+  left: 10%;
+  width: 14%;
+}
+.page.fanverse-zone-home .fanverse-zone-hero .fanverse-fanart-art-chart {
+  right: 8%;
+  width: 10%;
+}
+.page.fanverse-zone-home .fanverse-zone-hero .fanverse-media-art-prism {
+  right: 4%;
+  width: 15%;
+}
+.page.fanverse-zone-home .fanverse-zone-hero .fanverse-media-art-moss {
+  width: 18%;
+}
+.page.fanverse-zone-home .fanverse-zone-hero .fanverse-media-art-star {
+  left: 18%;
+}
+.page.fanverse-zone-home .fanverse-zone-hero small {
+  background: #36154f;
+  color: white;
+}
+.page.moss-page .bog-post > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+  align-items: center;
+}
+.page.moss-page .bog-post i {
+  grid-column: 1/-1;
+}
+.page.moss-page .bog-post .critter {
+  max-width: 27%;
+}
+.page.moss-page .bog-post .hb-hop:is(:hover, :focus-visible) {
+  filter: brightness(1.3);
+  text-decoration: underline;
+}
+@container document (max-width:560px) {
+  .page.fanverse-zone-home .fandom-member-card {
+    width: 100%;
+  }
+  .page.blipzo-page .mall-directory button {
+    font-size: 11px;
+    padding-inline: 0;
+  }
+  .page.starthimble-page .attic-hooks button {
+    font-size: 12px;
+  }
+  .page.prism5-page .prism-flight button.hb-hop {
+    font-size: 11px;
+  }
+  .page.fandom-page.gemwell-page .gemwell-mouth {
+    padding-inline: 3%;
+    grid-template-columns: 64% 33%;
+  }
+  .page.gemwell-page .mine-lift button {
+    font-size: 10px;
+  }
+  .page.atlas-page .map-fold button {
+    padding-inline: 2%;
+  }
+  .page.newcomer-keesha .keesha-tape-wall figure {
+    grid-template-columns: 1fr;
+  }
+  .page.newcomer-lily .lily-desk {
+    padding-left: 32px;
+  }
+  .browser-viewport .page.newcomer-lily .binder-tabs button {
+    font-size: 12px;
+  }
+}
+
+/* Let long fan stories flow past the pictures at Orbit's text sizes. */
+.page.fandom-page :is(.moss-fiction, .blipzo-fiction, .star-fiction, .prism-fiction) {
+  display: flow-root;
+  margin-inline: 4%;
+  padding: 20px 6%;
+  text-align: left;
+}
+.page.fandom-page :is(.moss-fiction, .blipzo-fiction, .star-fiction, .prism-fiction) img {
+  float: left;
+  width: 28%;
+  height: auto;
+  margin: 4px 14px 7px 0;
+}
+.page.fandom-page :is(.moss-fiction, .blipzo-fiction, .star-fiction, .prism-fiction) div img {
+  float: right;
+  margin: 4px 0 4px 14px;
+}
+.page.fandom-page
+  :is(
+    .moss-fiction,
+    .blipzo-fiction,
+    .star-fiction,
+    .prism-fiction,
+    .moss-theory,
+    .star-zine-strip,
+    .prism-null-file,
+    .blipzo-zero-file,
+    .prism-sixth-file
+  )
+  :is(p, blockquote) {
+  font-size: 14px;
+  line-height: 1.34;
+  margin: 8px 0;
+}
+.page.moss-page .moss-theory {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  align-items: start;
+}
+.page.moss-page .moss-theory div {
+  grid-area: 1/2/3/3;
+}
+.page.moss-page .moss-theory img {
+  width: 100%;
+  height: auto;
+  transform: rotate(3deg);
+}
+.page.moss-page .moss-theory img:last-child {
+  transform: rotate(-7deg);
+}
+.page.blipzo-page .blipzo-zero-file,
+.page.starthimble-page .star-zine-strip {
+  grid-template-columns: 24% 1fr 22%;
+  gap: 10px;
+  padding: 16px 6%;
+}
+.page.blipzo-page .blipzo-zero-file {
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+}
+.page.blipzo-page .blipzo-zero-file img,
+.page.starthimble-page .star-zine-strip img {
+  width: 100%;
+  height: auto;
+}
+.page.prism5-page .prism-null-file {
+  grid-template-columns: 26% 1fr;
+  gap: 14px;
+  padding: 18px 7%;
+  clip-path: polygon(0 3%, 98% 0, 100% 95%, 5% 100%);
+}
+.page.prism5-page .prism-null-file img,
+.page.prism5-page .prism-sixth-file img {
+  width: 100%;
+  height: auto;
+  transform: rotate(4deg);
+}
+.page.prism5-page .prism-null-file img:first-child {
+  transform: rotate(-4deg);
+}
+.page.prism5-page .prism-null-file div {
+  grid-area: 1/2/3/3;
+}
+.page.prism5-page .prism-sixth-file > div {
+  grid-template-columns: 30% 1fr;
+}
+.page.prism5-page .prism-sixth-file > div.open {
+  max-height: none;
+}
+.page.prism5-page .prism-episode-shards {
+  grid-template-columns: 1fr 1fr;
+}
+.page.prism5-page .prism-episode-shards article p {
+  font-size: 13px;
+}
+.page.atlas-page .atlas-legend {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.page.atlas-page .atlas-legend button {
+  align-items: center;
+  border: 2px dashed #937347;
+}
+.page.atlas-page .atlas-legend img {
+  width: 32%;
+  height: auto;
+}
+.page.atlas-page .atlas-legend b {
+  font-size: 14px;
+}
+.page.atlas-page .atlas-legend em {
+  font-size: 12px;
+}
+.page.newcomer-rayna .rayna-test .traded-button:first-of-type {
+  margin: 4px auto;
+}
+.page.newcomer-rayna .rayna-test .rayna-copy .traded-button {
+  margin-left: 0;
+}
+.page.newcomer-rayna .rayna-polaroids img:nth-child(2) {
+  transform: rotate(9deg);
+}
+.page.newcomer-lily .lily-review-board img {
+  aspect-ratio: 1.54;
+  object-fit: cover;
+  object-position: top;
+}
+.page.newcomers-zone-home .newcomer-member-directory > div > .newcomer-member-card::after {
+  right: 0;
+  bottom: 0;
+  transform: none;
+  background-position: 24px 27px;
+  background-repeat: no-repeat;
+}
+.page.newcomers-zone-home
+  .newcomer-member-directory
+  > div
+  > .newcomer-member-card:not([data-nav*="barnbeatben"])::before {
+  content: none;
+}
+.page.newcomers-zone-home .newcomer-member-card:not([data-nav*="barnbeatben"]) > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.page.newcomers-zone-home .newcomer-member-card span {
+  display: block;
+}
+.page.newcomers-zone-home .newcomer-member-card :is(small, b) {
+  display: block;
+  font: 12px/1.2 Arial;
+  margin-top: 4px;
+}
+.page.newcomers-zone-home .newcomer-member-card b {
+  font: bold 11px "Courier New";
+}
+.page.newcomers-zone-home .newcomer-member-card em {
+  font: bold 11px Arial;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page.atlas-page .atlas-hotspot i {
+    animation: none;
+  }
+}
+
+.page.blipzo-page .blipzo-stage > header {
+  clip-path: none;
+  grid-template-columns: 60% 38%;
+  gap: 2%;
+  padding: 6px 4%;
+}
+.page.blipzo-page .blipzo-stage > header img {
+  aspect-ratio: 1.24;
+}
+.page.blipzo-page .blipzo-stage > header p {
+  font-size: 2.4cqi;
+}
+.page.atlas-page .atlas-hotspot:focus-visible {
+  outline: 3px solid #fff;
+  z-index: 4;
+}
+.page.fanverse-zone-home .fanverse-zone-hero .fanverse-fanart-art-chart {
+  right: 5%;
+}

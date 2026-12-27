@@ -1,4 +1,6 @@
-import type { PageComment, PageDefinition } from "./types";
+import { stamp,credit,jump } from "./homebrew";
+import { storeButton } from "./roomcam";
+import type { GameState, PageComment, PageDefinition } from "./types";
 
 const ASSETS = {
   rewindLogo: new URL("../assets/images/filler-business/rewind-logo.png", import.meta.url).href,
@@ -76,6 +78,7 @@ type BusinessSite =
 
 interface BusinessSpec {
   id: string;
+  headline: string;
   url: string;
   site: BusinessSite;
   ownerId: string;
@@ -123,17 +126,18 @@ const seed = (spec: BusinessSpec): PageComment[] => [
 
 const specs: BusinessSpec[] = [
   {
+    headline: "Tonight at the video counter",
     id: "rewind", url: "web://rewindharbor.video/home", site: "rewindbusiness", ownerId: "rewind_riley", ownerName: "RewindRiley",
     name: "Rewind Harbor Video", eyebrow: "YOUR NEIGHBORHOOD MOVIE PORT", tagline: "Take something home for the night.",
     summary: "Rewind Harbor is a neighborhood VHS rental shop with new releases, five-night favorites, staff picks, and a forgiving rewind policy.",
     searchTerms: ["video", "video rental", "movie", "movies", "VHS", "tape", "rental", "new release", "horror", "comedy"],
-    description: "Our shelves hold new releases, old favorites, odd imports, cartoons, exercise tapes, and three movies Riley insists are documentaries. Membership takes one card and a local phone number.",
+    description: `Check the sleeve before you leave. Somebody brought back a wedding in a copy of <i>Revenge at Red Creek</i>. <button type="button" class="pen-link" data-nav="web://fanverse.zone/users/tapeattictess/home">Tess</button> recognized the church from the carpet and we got the tape home in time for their anniversary. I still need the movie. — Riley`,
     offerings: ["New releases: $3.49 for two nights", "Harbor Favorites: $1.49 for five nights", "Kids tapes: two for $2 every Tuesday"],
     hours: "Mon–Thu 11–9 · Fri–Sat 11–11 · Sun noon–8", address: "18 Beacon Plaza, Dynamo City", phone: "555-0148",
     logo: ASSETS.rewindLogo, accent: ASSETS.rewindLighthouse,
     hero: { src: ASSETS.rewindStore, alt: "Rewind Harbor's small video storefront at dusk" },
     gallery: [
-      { src: ASSETS.rewindShelves, alt: "Rows of fictional VHS rentals" },
+      { src: ASSETS.rewindShelves, alt: "Rows of VHS rentals" },
       { src: ASSETS.rewindCounter, alt: "Riley at the rental counter" },
       { src: ASSETS.rewindCard, alt: "Rewind Harbor membership-card art" }
     ],
@@ -141,11 +145,12 @@ const specs: BusinessSpec[] = [
     reply: "It came back without the case, Ted. I put it behind the counter with a handwritten one."
   },
   {
+    headline: "How many quarters do I need?",
     id: "bubble", url: "web://bubbleborough.com/home", site: "laundrybusiness", ownerId: "bubble_babs", ownerName: "BubbleBabs",
     name: "Bubble Borough Laundromat", eyebrow: "WASH · DRY · FOLD · FIND THAT OTHER SOCK", tagline: "The cleanest hour you can spend with a magazine.",
     summary: "Bubble Borough is a coin laundromat with big washers, long dryers, drop-off folding, detergent cups, and an optimistic lost-sock basket.",
     searchTerms: ["laundry", "laundromat", "wash", "washer", "dryer", "clothes", "drop off", "folding", "detergent"],
-    description: "Twenty-two washers, eighteen dryers, three folding tables, one change machine, and Babs behind the counter until close. Last wash starts forty-five minutes before closing.",
+    description: `Last wash 45 minutes before closing. Please leave the wheeled baskets for the laundry. <button type="button" class="pen-link" data-nav="web://gamegrid.zone/users/quarterqueen/home">Queenie</button> kept putting her coat in the laundry basket while she played the video game. I lent her my stool to put her coat on. Then I had to stand all evening. — Babs`,
     offerings: ["Standard wash: $1.25", "Big blanket washer: $2.75", "Wash-dry-fold service: 75¢ per pound"],
     hours: "Daily 7 AM–10 PM", address: "440 Belltower Avenue", phone: "555-0220",
     logo: ASSETS.bubbleLogo, accent: ASSETS.bubbleSock,
@@ -159,11 +164,12 @@ const specs: BusinessSpec[] = [
     reply: "It is on the corkboard beside the vending machine. At this point that sock has more regular customers than I do."
   },
   {
+    headline: "Flowers for the kitchen table",
     id: "snapdragon", url: "web://snapdragonstring.floral/home", site: "floristbusiness", ownerId: "petal_pat", ownerName: "PetalPat",
     name: "Snapdragon & String Floral Co.", eyebrow: "FLOWERS FOR BIG DAYS AND REGULAR TUESDAYS", tagline: "Tied by hand. Delivered without drama.",
     summary: "Snapdragon & String makes affordable bouquets, corsages, sympathy arrangements, desk plants, and local flower deliveries.",
     searchTerms: ["flower", "flowers", "florist", "bouquet", "roses", "wedding", "corsage", "delivery", "plant", "gift"],
-    description: "Pat arranges flowers at the shop each morning and makes local deliveries after lunch. Call early for school dances, weddings, holidays, and anything involving twelve identical centerpieces.",
+    description: `I save the short stems in a jelly jar for the ladies at <button type="button" class="pen-link" data-nav="web://halocomb.salon/home">Halo Comb</button>. Last Friday they sent the jar back full of bobby pins. I wondered what on earth I was going to do with those. By Saturday I’d used half of them on a bride. — Pat`,
     offerings: ["Everyday bouquet from $18", "Desk plants from $9", "Local delivery: $4 inside Dynamo City"],
     hours: "Mon–Sat 8–6 · Closed Sunday", address: "9 Willow Market", phone: "555-0173",
     logo: ASSETS.snapdragonLogo, accent: ASSETS.snapdragonBouquet,
@@ -176,25 +182,27 @@ const specs: BusinessSpec[] = [
     reply: "Absolutely. Yellow snapdragons, purple asters, no red roses, and a card that says exactly what you tell me."
   },
   {
+    headline: "Pick a weekend. We’ll do the rest.",
     id: "faraway", url: "web://farawaydesk.travel/home", site: "travelbusiness", ownerId: "faraway_frankie", ownerName: "FarawayFrankie",
     name: "Faraway Desk Travel Service", eyebrow: "REAL PEOPLE · PAPER TICKETS · ONE PHONE CALL", tagline: "Your vacation starts at our beige desk.",
-    summary: "Faraway Desk is a small travel agency booking fictional regional trips, package holidays, paper airline tickets, hotels, cruises, and family itineraries.",
+    summary: "Faraway Desk is a small travel agency booking regional trips, package holidays, paper airline tickets, hotels, cruises, and family itineraries.",
     searchTerms: ["travel", "vacation", "trip", "holiday", "flight", "airline", "hotel", "cruise", "tour", "travel agent"],
-    description: "Frankie compares fares by phone, prints the itinerary, staples every important paper together, and writes the confirmation number twice. Internet prices change; the desk lamp remains.",
+    description: `Going to Glasswater? Ask for a seat on the left going out. You see the whole lake between the feed mill and the tunnel. On the way back the driver usually stops at <button type="button" class="pen-link" data-nav="web://secondsunrise.shop/home">Second Sunrise</button>. He says it’s for coffee. He collects those little glass hens. — Frankie`,
     offerings: ["Sunspoke Coast weekends", "Glasswater Lake family packages", "Pine Needle Caverns motorcoach tours"],
     hours: "Mon–Fri 9–6 · Sat by appointment", address: "Suite 3, 81 Meridian Road", phone: "555-0381",
     logo: ASSETS.farawayLogo, accent: ASSETS.farawayPostcards,
     hero: { src: ASSETS.farawayOffice, alt: "Faraway Desk's map-lined travel office" },
-    gallery: [{ src: ASSETS.farawayBrochures, alt: "A rack of fictional vacation brochures" }],
+    gallery: [{ src: ASSETS.farawayBrochures, alt: "A rack of vacation brochures" }],
     visitor: { author: "BeachPlease99", text: "Is Sunspoke actually sunny in March or is that just the name?" },
     reply: "The name is doing some work. April is safer unless you enjoy windbreakers and aggressively empty beaches."
   },
   {
+    headline: "COPY COUNTER / PRICE SHEET",
     id: "inkmoth", url: "web://inkmoth.copy/home", site: "copybusiness", ownerId: "inkmoth_ian", ownerName: "InkMoth_Ian",
     name: "InkMoth Copy & Fax", eyebrow: "COPIES WHILE YOU WAIT · FAXES WHILE THEY SCREECH", tagline: "Bring us paper. Leave with more paper.",
     summary: "InkMoth is a neighborhood copy and fax center offering black-and-white copies, color flyers, binding, laminating, résumé paper, and outgoing fax service.",
     searchTerms: ["copy", "copies", "photocopy", "printing", "printer", "fax", "flyer", "laminating", "binding", "resume", "office"],
-    description: "Menus, club flyers, homework packets, family newsletters, résumés, maps, zines, and faxes to offices that still insist. Ian can fix most crooked originals with tape and patience.",
+    description: `If your copy of <button type="button" class="pen-link" data-nav="web://soundwave.zone/users/safetypinsid/home">Stapled Noise</button> skips from page 4 to page 13, bring it back in. Sid and I folded two hundred of them during lunch and the demonstration copy was the only one we checked. There’s a box of the good ones under the counter. — Ian`,
     offerings: ["Black-and-white copies: 6¢", "Outgoing fax: $1 first page, 50¢ after", "Stapling is free if you ask before we finish"],
     hours: "Mon–Fri 8–8 · Sat 10–5", address: "206 Paper Mill Lane", phone: "555-0266",
     logo: ASSETS.inkmothLogo, accent: ASSETS.inkmothMascot,
@@ -207,11 +215,12 @@ const specs: BusinessSpec[] = [
     reply: "Yes, but mark the front page and stay for the first test copy. Weird order means different things to different staplers."
   },
   {
+    headline: "SOFAS UNDER $300!",
     id: "sofa", url: "web://sofasafari.furn/home", site: "furniturebusiness", ownerId: "sofa_sylvia", ownerName: "SofaSafariSylvia",
     name: "Sofa Safari Furniture Outlet", eyebrow: "TRACK DOWN A WILD DEAL", tagline: "The showroom is crowded. The prices are domesticated.",
     summary: "Sofa Safari sells discount sofas, recliners, dinettes, lamps, end tables, floor models, and local delivery from an overstuffed showroom.",
     searchTerms: ["furniture", "sofa", "couch", "recliner", "chair", "table", "dining", "lamp", "mattress", "delivery"],
-    description: "Our outlet has matching sets, nearly matching sets, and one leopard recliner that refuses to match anything. Floor models are priced as marked. Sylvia carries the tape measure.",
+    description: `The leopard recliner is back. A lady had it all the way up three flights before we found out her apartment has a turn in the hall that wasn’t on the little drawing. You can borrow my tape measure overnight. — Sylvia`,
     offerings: ["Sofas from $299", "Recliners from $149", "Local curb delivery from $29"],
     hours: "Mon–Sat 10–8 · Sun noon–5", address: "900 Warehouse Loop", phone: "555-0733",
     logo: ASSETS.sofaLogo, accent: ASSETS.sofaSale,
@@ -225,11 +234,12 @@ const specs: BusinessSpec[] = [
     reply: "Yes and yes. The pattern is louder than the mechanism. I will hold it until five if you call."
   },
   {
+    headline: "Your first visit to the Meadow",
     id: "molar", url: "web://molarmeadow.dent/home", site: "dentalbusiness", ownerId: "dr_marlow", ownerName: "DrMarlow_DDS",
     name: "Molar Meadow Family Dentistry", eyebrow: "GENTLE FAMILY DENTAL CARE", tagline: "A calmer chair and a very patient fish tank.",
-    summary: "Molar Meadow is a fictional family dental office offering checkups, cleanings, fillings, sealants, X-rays, and appointment scheduling.",
+    summary: "Molar Meadow is a family dental office offering checkups, cleanings, fillings, sealants, X-rays, and appointment scheduling.",
     searchTerms: ["dentist", "dental", "teeth", "tooth", "cleaning", "cavity", "checkup", "family dentist", "appointment"],
-    description: "Dr. Marlow and Jo see children and adults in a small two-chair practice. The waiting-room fish are named Brush, Floss, and Kevin. Call the office for appointments or urgent concerns.",
+    description: `Our two chairs look out on the same fish tank. A boy coming in for his first visit asked Jo which fish was hers. She said Brush and Floss. He asked if he could have the other one. Kevin gets a birthday card from him every March.`,
     offerings: ["Routine exams and cleanings", "Fillings, sealants, and X-rays", "New-patient appointments available"],
     hours: "Mon–Thu 8–5 · Fri 8–noon", address: "14 Clover Medical Court", phone: "555-0602",
     logo: ASSETS.molarLogo, accent: ASSETS.molarMascot,
@@ -239,11 +249,12 @@ const specs: BusinessSpec[] = [
     reply: "That is Kevin. He has no dental training and should not be consulted about your appointment."
   },
   {
+    headline: "Water where it shouldn’t be?",
     id: "gurgle", url: "web://gurglebros.plumb/home", site: "plumbingbusiness", ownerId: "gurgle_gus", ownerName: "GurgleGus",
     name: "Gurgle Brothers Plumbing & Drain", eyebrow: "IF IT DRIPS, BACKS UP, OR MAKES THAT NOISE", tagline: "We bring the wrench and wipe our boots.",
     summary: "Gurgle Brothers is a local plumbing service handling leaky faucets, clogged drains, toilets, disposals, water heaters, and small pipe repairs.",
     searchTerms: ["plumber", "plumbing", "pipe", "drain", "clog", "leak", "faucet", "toilet", "water heater", "repair"],
-    description: "Gus and Len handle ordinary household plumbing across Dynamo City. Describe the noise when you call. If water is actively flooding, shut off the nearest valve first and call immediately.",
+    description: `Gus and Len here. Leave the sound on the answering machine if you can. We’ve got a tape of a lady doing an imitation of her pipes and Len doing it back to her to make sure. She got it exactly right. Calls in Dynamo City all week.`,
     offerings: ["Drain clearing", "Faucet and toilet repairs", "Water-heater service and small repipes"],
     hours: "Weekdays 7–7 · Saturday 8–4", address: "Service vans dispatched from Bell Street", phone: "555-0437",
     logo: ASSETS.gurgleLogo, accent: ASSETS.gurgleMascot,
@@ -253,11 +264,12 @@ const specs: BusinessSpec[] = [
     reply: "Very useful. Tell me which floor and whether the trap smells afterward. Len will bring the long cable."
   },
   {
+    headline: "A guide for new members",
     id: "neighbornest", url: "web://neighbornest.cu/home", site: "creditbusiness", ownerId: "nest_nora", ownerName: "NestNora",
     name: "NeighborNest Community Credit Union", eyebrow: "LOCAL SAVINGS · LOCAL LOANS · LOCAL PEOPLE", tagline: "A smaller branch for the place you actually live.",
-    summary: "NeighborNest is a fictional member-owned credit union offering savings, checking, certificates, small loans, and a staffed neighborhood branch.",
+    summary: "NeighborNest is a member-owned credit union offering savings, checking, certificates, small loans, and a staffed neighborhood branch.",
     searchTerms: ["bank", "credit union", "savings", "checking", "loan", "money", "account", "deposit", "teller", "finance"],
-    description: "Membership is open to people who live or work in three fictional local counties. Nora and the branch team handle accounts in person; this page provides general information but never accepts account numbers.",
+    description: `Membership is open to people who live or work in the three counties we serve. A little league team brought in $86 in pennies for uniforms. We’re still picking bits of grape candy out of the machine. Please empty your jars onto a towel first. Account questions in person only. — Nora`,
     offerings: ["Share savings and checking", "Certificates and small personal loans", "Free coin counting for members"],
     hours: "Mon–Thu 9–5 · Fri 9–6 · Sat 9–noon", address: "300 Hearthstone Street", phone: "555-0112",
     logo: ASSETS.neighbornestLogo, accent: ASSETS.neighbornestSeal,
@@ -270,11 +282,12 @@ const specs: BusinessSpec[] = [
     reply: "Members get it free. If you bring more than one coffee can, please come before Friday afternoon."
   },
   {
+    headline: "Bring a picture of the cut you like!",
     id: "halo", url: "web://halocomb.salon/home", site: "salonbusiness", ownerId: "halo_holly", ownerName: "HaloComb_Holly",
     name: "Halo Comb Hair Studio", eyebrow: "CUTS · COLOR · CURLS · BIG EVENT HAIR", tagline: "Good hair under extremely flattering mirrors.",
     summary: "Halo Comb is a neighborhood salon offering cuts, blowouts, perms, color, updos, bang trims, and Saturday appointments.",
     searchTerms: ["hair", "salon", "haircut", "stylist", "beauty", "perm", "color", "blowout", "updo", "bang trim"],
-    description: "Holly, Dee, and Marisol cut and style the whole family. Bring a magazine picture if you have one. We will discuss what the picture is asking from your hair before anybody picks up scissors.",
+    description: `Pat at <button type="button" class="pen-link" data-nav="web://snapdragonstring.floral/home">Snapdragon</button> brings us flowers on Fridays. If you want one pinned in, ask for Marisol. She did a whole wedding party last week, including the bride’s dad, who insisted he had enough hair left to hold a daisy. He did.`,
     offerings: ["Haircuts from $16", "Bang trims: $5", "Color, perms, and event styles by consultation"],
     hours: "Tue–Fri 9–7 · Sat 8–4", address: "62 Plum Arcade", phone: "555-0909",
     logo: ASSETS.haloLogo, accent: ASSETS.haloHair,
@@ -292,19 +305,21 @@ function businessArt(src: string, alt: string, className = "") {
   return `<img class="filler-business-art ${className}" src="${src}" alt="${alt}">`;
 }
 
-function renderBusiness(spec: BusinessSpec) {
+function renderBusiness(spec: BusinessSpec,state: GameState) {
   const passiveArchive = spec.id === "bubble"
     ? `<aside class="filler-business-download"><b>TOKEN &amp; DRYER GUIDE</b><span>Save a printable counter card with token facts, lint-screen reminders, and Babs's pocket-check list.</span><button type="button" data-business-download="bubbleborough">DOWNLOAD PRINTABLE GUIDE</button></aside>`
     : "";
   return `<main class="page filler-business-page filler-${spec.id}">
     <header>
+      ${spec.id==="snapdragon"?'<i class="hb-cut hb-roses" aria-hidden="true"></i>':""}
       ${businessArt(spec.logo, `${spec.name} logo`, "business-logo")}
       <div><small>${spec.eyebrow}</small><h1>${spec.name}</h1><p>${spec.tagline}</p></div>
       ${businessArt(spec.accent, `${spec.name} company artwork`, "business-accent")}
       ${localWebGif(spec.id, 0, "header")}
     </header>
+    ${spec.id==="snapdragon"?`<div class="hb-shop">${jump(".filler-business-gallery","Bouquet book","butterfly")}${credit}</div>`:spec.id==="halo"?`<div class="hb-shop">${stamp("heart")}${jump(".filler-business-gallery","Holly’s look book")}</div>`:spec.id==="rewind"?`<div class="hb-shop">${jump(".filler-business-gallery","On the shelf","tape")}${jump(".filler-business-info","Return hours")}</div>`:""}
     <section class="filler-business-hero">
-      <div><h2>Welcome to our homepage!</h2><p>${spec.description}</p>
+      <div><h2>${spec.headline}</h2><p data-life>${spec.description}</p>
         <ul>${spec.offerings.map((offering) => `<li>${offering}</li>`).join("")}</ul>
       </div>
       <figure>${businessArt(spec.hero.src, spec.hero.alt)}<figcaption>${spec.hero.alt}</figcaption></figure>
@@ -318,8 +333,9 @@ function renderBusiness(spec: BusinessSpec) {
       <div><b>FIND US</b><span>${spec.address}</span></div>
       <div><b>CALL</b><span>${spec.phone}</span></div>
     </aside>
+    ${spec.id === "sofa" ? storeButton(state) : ""}
     ${passiveArchive}
-    <p class="business-owner">Questions posted below are answered by ${spec.ownerName} when somebody remembers to check the website.</p>
+    <p class="business-owner">Your host on Orbit is <b>${spec.ownerName}</b>. Please call ${spec.phone} for same-day questions.</p>
     <footer>Locally owned · Serving the Orbit area · This page last checked November 1999</footer>
   </main>`;
 }
@@ -337,6 +353,6 @@ export const fillerBusinessPages: Record<string, PageDefinition> = Object.fromEn
     listed: true,
     hubId: "business",
     searchTerms: spec.searchTerms,
-    render: () => renderBusiness(spec)
+    render: (state:GameState) => renderBusiness(spec,state)
   }
 ]));

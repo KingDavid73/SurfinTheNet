@@ -1,0 +1,1588 @@
+/* Badges wake up like the characters on a player select screen. */
+.page:is(.zone-gamegrid, .zone-petplanet) .member-page-directory > div > button .member-loop {
+  display: none;
+  grid-area: 1/1;
+  justify-self: center;
+  width: 100%;
+  min-width: 0;
+}
+.page:is(.zone-gamegrid, .zone-petplanet)
+  .member-page-directory
+  > div
+  > button:is(:hover, :focus-visible)
+  .member-loop {
+  display: block;
+}
+.page:is(.zone-gamegrid, .zone-petplanet)
+  .member-page-directory
+  > div
+  > button:is(:hover, :focus-visible)
+  .zone-page-badge {
+  visibility: hidden;
+}
+.page:is(.zone-gamegrid, .zone-petplanet) .member-page-directory > div > button:is(:hover, :focus-visible) {
+  outline: 3px dotted #ffdf5e;
+  outline-offset: 1px;
+  z-index: 5;
+  transform: none;
+}
+.page.zone-gamegrid .gamegrid-zone-hero .gamegrid-zone-art-burst,
+.page.zone-petplanet .petplanet-zone-hero .petplanet-zone-art-iguana {
+  right: 4px;
+  transform: none;
+}
+.page.zone-gamegrid .gamegrid-zone-hero .gamegrid-zone-art-crt {
+  right: 13%;
+  width: 14%;
+}
+.page.zone-gamegrid .gamegrid-zone-hero {
+  padding-inline: 22% 26%;
+}
+.page.zone-gamegrid .gamegrid-zone-hero div {
+  position: relative;
+  z-index: 6;
+}
+.page.zone-gamegrid .gamegrid-zone-hero p {
+  font: bold 12px/1.2 Arial;
+  background: #1b155bb3;
+  padding: 3px;
+}
+.page.zone-gamegrid .gamegrid-member-directory > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  background: repeating-conic-gradient(#1d1740 0 25%, #171232 0 50%) 0/24px 24px;
+}
+.page.zone-gamegrid .gamegrid-member-directory > div > button.gamegrid-member-card {
+  display: grid;
+  grid-template-columns: 33% 1fr !important;
+  align-items: center;
+  text-align: left;
+  padding: 5px;
+  gap: 4px 8px;
+  position: relative;
+  background: linear-gradient(119deg, #144e80 0 28%, #28bfc3 28% 29%, #202156 29% 97%, #e360c5 97%);
+  color: #e4f4ff;
+  border: 4px ridge #62a9de;
+  box-shadow: 3px 4px #050512;
+  transform: none;
+  min-width: 0;
+  overflow: visible;
+}
+.page.zone-gamegrid .gamegrid-member-directory > div > button:nth-child(3n + 2) {
+  border-color: #fe8ad8;
+  background: linear-gradient(62deg, #812969 0 28%, #f389f6 28% 29%, #3f174d 29%);
+}
+.page.zone-gamegrid .gamegrid-member-directory > div > button:nth-child(3n) {
+  border-color: #ffc544;
+  background: linear-gradient(105deg, #c3452f 30%, #372046 30%);
+}
+.page.zone-gamegrid .gamegrid-member-card > span:not([class]) {
+  padding: 4px 0 !important;
+}
+.page.zone-gamegrid .gamegrid-member-card .zone-page-badge {
+  grid-area: 1/1;
+  justify-self: center;
+  max-width: 100%;
+}
+.page.zone-gamegrid .gamegrid-member-card :is(.gamegrid-zone-art, .member-button-art, .zone-action) {
+  display: none !important;
+}
+.page.zone-gamegrid .gamegrid-member-card strong {
+  font: italic 900 16px/0.99 Arial;
+  color: #fff572;
+  text-shadow: 2px 2px #1e0b39;
+  display: block;
+}
+.page.zone-gamegrid .gamegrid-member-card small {
+  font: 12px/1.15 Arial;
+  color: #fff;
+  display: block;
+  margin: 5px 0;
+}
+.page.zone-gamegrid .gamegrid-member-card span b {
+  font: bold 10px "Courier New";
+  color: #a9ffff;
+}
+.page.zone-petplanet .petplanet-zone-hero {
+  padding-inline: 24%;
+  border-radius: 8px 8px 28% 28% / 8px 8px 12% 12%;
+}
+.page.zone-petplanet .petplanet-zone-hero .petplanet-zone-art-rabbit {
+  left: 7%;
+  width: 13%;
+}
+.page.zone-petplanet .petplanet-zone-hero .petplanet-zone-art-dog {
+  right: 12%;
+  width: 16%;
+}
+.page.zone-petplanet .petplanet-zone-hero .petplanet-zone-art-heart {
+  left: 14%;
+  width: 9%;
+}
+.page.zone-petplanet .petplanet-zone-hero p {
+  font: bold 12px/1.13 Georgia;
+}
+.page.zone-petplanet .petplanet-member-directory > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  padding: 18px 4%;
+  background:
+    repeating-linear-gradient(#d4777333 0 9px, transparent 9px 18px),
+    repeating-linear-gradient(90deg, #c16b7030 0 9px, transparent 9px 18px), #fff2cf;
+}
+.page.zone-petplanet .petplanet-member-directory > div > button.petplanet-member-card {
+  width: 94%;
+  transform: rotate(-1deg);
+  border: 3px dashed #ad697f;
+  border-radius: 38px 12px 28px 6px;
+  box-shadow: 3px 4px #9d625860;
+  clip-path: none;
+  overflow: visible;
+  background: #ffedec;
+  padding: 8px;
+}
+.page.zone-petplanet .petplanet-member-directory > div > button:nth-child(even) {
+  justify-self: end;
+  transform: rotate(1deg);
+  background: #edffdf;
+  border-color: #558a6a;
+}
+.page.zone-petplanet .petplanet-member-card strong {
+  font: bold 16px/1.1 "Comic Sans MS";
+  color: #75244c;
+}
+.page.zone-petplanet .petplanet-member-card small {
+  font: 13px/1.15 Georgia;
+  color: #543b32;
+}
+.page.zone-petplanet .petplanet-member-card span b {
+  font: bold 11px "Courier New";
+  color: #2d6141;
+}
+.page.zone-petplanet .petplanet-member-directory > div > button::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  top: -9px;
+  width: 42px;
+  height: 13px;
+  background: #e7cc87bb;
+  transform: rotate(-9deg);
+}
+.page.zone-petplanet .petplanet-member-card .member-button-art {
+  display: none !important;
+}
+.page.zone-petplanet .petplanet-member-card > span:not([class]) {
+  padding-right: 27px !important;
+}
+
+.page .member-toy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.page .member-toy button {
+  flex: none;
+  cursor: pointer;
+}
+.page .member-toy output {
+  font: bold 12px/1.25 "Courier New";
+  text-align: left;
+}
+.browser-viewport .page :is(.member-toy button, .hb-hop):focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: -4px;
+}
+@container document (max-width:570px) {
+  .page.zone-gamegrid .gamegrid-member-directory > div {
+    grid-template-columns: 1fr;
+  }
+  .page.zone-gamegrid .gamegrid-member-directory > div > button.gamegrid-member-card {
+    grid-template-columns: 27% 1fr !important;
+  }
+  .page.zone-gamegrid .gamegrid-zone-hero :is(.gamegrid-zone-art-controller, .gamegrid-zone-art-arcade) {
+    width: 20%;
+  }
+  .page.zone-petplanet .petplanet-member-directory > div > button.petplanet-member-card {
+    width: 100%;
+  }
+}
+
+/* Lag drew the bevels one pixel at a time. */
+.browser-viewport .page.lagmaster-page > header {
+  padding: 15px 12%;
+  border: 0;
+  background: linear-gradient(104deg, #be2515 0 12%, #ffcb39 12% 13%, #480604 13% 86%, #fa992d 86% 88%, #a81c0d 88%);
+  clip-path: polygon(0 0, 100% 0, 99% 82%, 79% 82%, 73% 100%, 19% 100%, 16% 81%, 0 81%);
+}
+.browser-viewport .page.lagmaster-page > header h1 {
+  font: italic 6.7cqi/1 Impact;
+  letter-spacing: 0.015em;
+  margin-bottom: 12px;
+}
+.browser-viewport .page.lagmaster-page > nav {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  border: none;
+  background: repeating-linear-gradient(120deg, #fbba28 0 8px, #100606 8px 16px);
+}
+.browser-viewport .page.lagmaster-page > nav button {
+  background: #200000;
+  color: #fff091;
+  min-height: 28px;
+  border: 3px outset #ce473b;
+}
+.page.lagmaster-page .lag-gauge {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 20% 1fr;
+  gap: 6px;
+  background: repeating-linear-gradient(#060803 0 3px, #121609 3px 5px);
+  border: 4px inset #622c2b;
+  padding-right: 8px;
+}
+.page.lagmaster-page .toy-ping {
+  color: #caff54;
+}
+.page.lagmaster-page .toy-ping button {
+  padding: 7px;
+  background: linear-gradient(#ff6c24, #720302);
+  border: 3px outset #b4240e;
+  color: white;
+  font: bold italic 13px Arial;
+}
+.page.lagmaster-page .lag-game-list article:nth-child(2) {
+  margin-left: 5%;
+  border-right: 10px double #f24b18;
+}
+.page.lagmaster-page .lag-hero p {
+  font: 13px/1.35 "Courier New";
+}
+
+/* The save point. */
+.page.velvetmage-page .hb-constellation {
+  display: grid;
+  grid-template-columns: 1fr 19% 1.22fr 1fr;
+  align-items: center;
+  gap: 3px;
+  margin: 2px 1% 10px;
+  background: linear-gradient(4deg, transparent 48%, #e8c1f6 49%, transparent 51%);
+}
+.page.velvetmage-page .hb-constellation .member-loop {
+  grid-area: 1/2;
+}
+.page.velvetmage-page .hb-constellation button.hb-hop {
+  width: auto;
+  white-space: normal;
+  font: bold italic 15px Georgia;
+  padding: 7px 2px;
+  border-radius: 50%;
+  background: radial-gradient(#693884, #221235);
+  border: 2px double #c49dda;
+  color: #ffdfed;
+}
+.page.velvetmage-page .hb-constellation button.hb-hop:hover {
+  background: #ffddab;
+  color: #621d64;
+}
+.page.velvetmage-page .velvet-journals {
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 8px 4%;
+}
+.page.velvetmage-page .velvet-journals article {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 3px 14px;
+  align-items: center;
+  transform: rotate(-1deg);
+  text-align: left;
+  padding: 14px 6%;
+  border-radius: 70px 4px 40px 12px;
+  border: 4px double #9776b0;
+}
+.page.velvetmage-page .velvet-journals article img {
+  grid-area: 1/1/5/2;
+  width: 100%;
+  height: auto;
+  transform: rotate(-5deg);
+}
+.page.velvetmage-page .velvet-journals article:nth-child(2) {
+  transform: rotate(1deg);
+  grid-template-columns: 1fr 35%;
+  border-radius: 4px 57px 10px 42px;
+}
+.page.velvetmage-page .velvet-journals article:nth-child(2) img {
+  grid-column: 2;
+}
+.page.velvetmage-page .velvet-journals article p {
+  font: 14px/1.4 Georgia;
+}
+
+/* P4's couch poll */
+.browser-viewport .page.playerfour-page > nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px 8px 35px 35px;
+  background: #311461;
+  border: 4px ridge #ecc045;
+}
+.browser-viewport .page.playerfour-page > nav button {
+  padding: 6px 8px;
+  box-shadow: 1px 3px #260842;
+}
+.browser-viewport .page.playerfour-page > nav .hb-hop {
+  background: #ff5b81;
+  color: #300739;
+  transform: rotate(4deg);
+  border: 3px outset #ff96c3;
+}
+.page.playerfour-page .four-scoreboard {
+  border: 7px ridge #ed84da;
+  transform: rotate(-1deg);
+  margin-inline: 3%;
+  box-shadow: 4px 6px #7b2c6155;
+}
+.page.playerfour-page .four-scoreboard :is(td, th) {
+  font-size: 12px;
+  padding: 6px;
+}
+.page.playerfour-page .four-poll {
+  display: grid;
+  grid-template-columns: 22% 1fr 20%;
+  align-items: center;
+  gap: 7px;
+  background: #301454;
+  color: #fff1ba;
+  padding: 12px;
+  border: 5px ridge #ab7aec;
+  border-radius: 53px 15px 72px 11px;
+}
+.page.playerfour-page .four-poll .four-poll-art {
+  width: 100%;
+  height: auto;
+  transform: rotate(-7deg);
+}
+.page.playerfour-page .four-poll fieldset {
+  min-width: 0;
+  font: 14px "Comic Sans MS";
+  border: 2px dotted #f796e9;
+}
+.page.playerfour-page .four-poll label {
+  display: block;
+  cursor: pointer;
+}
+.page.playerfour-page .four-poll p {
+  font: bold 13px/1.3 Arial;
+  color: #fffb99;
+}
+.page.playerfour-page .four-poll :is(p[class], fieldset:has(:checked) p) {
+  display: none;
+}
+.page.playerfour-page .four-poll fieldset:has([value="cute"]:checked) .moon-cute,
+.page.playerfour-page .four-poll fieldset:has([value="sad"]:checked) .moon-sad,
+.page.playerfour-page .four-poll fieldset:has([value="both"]:checked) .moon-both {
+  display: block;
+}
+
+/* Maddy's map editor */
+.browser-viewport .page.maddy-page > header {
+  margin: 0;
+  background: linear-gradient(90deg, #0a145b, #6679c6);
+  border: 3px outset silver;
+  text-align: left;
+}
+.browser-viewport .page.maddy-page > header h1 {
+  font: bold 5cqi "Courier New";
+  letter-spacing: -0.06em;
+}
+.browser-viewport .page.maddy-page > nav {
+  background: #c5c5be;
+  color: #000;
+  justify-content: flex-start;
+  border: 0;
+  padding: 3px;
+}
+.browser-viewport .page.maddy-page > nav button {
+  border: 0;
+  background: none;
+  color: #1d204e;
+}
+.page.maddy-page .hb-maddy {
+  display: grid;
+  grid-template-columns: 22% 1fr 1fr 1fr;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  float: none;
+  width: auto;
+  margin: 0;
+  background:
+    repeating-linear-gradient(90deg, #ffffff18 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(0deg, #ffffff18 0 1px, #16262f 1px 12px);
+  border: 4px inset silver;
+}
+.page.maddy-page .hb-maddy button.hb-hop {
+  padding: 5px 2px;
+  font: bold 12px Tahoma;
+  background: silver;
+  color: #161822;
+  border: 3px outset white;
+  min-height: 34px;
+}
+.page.maddy-page .hb-maddy button.hb-hop:active {
+  border-style: inset;
+}
+.page.maddy-page .maddy-workbench {
+  background: #08181b;
+  color: #99ffb6;
+  border: 6px ridge #c8c7b7;
+  grid-template-columns: 42% 1fr;
+}
+.page.maddy-page .maddy-workbench div {
+  background: none;
+  color: #aeffcc;
+}
+.page.maddy-page .maddy-workbench h2 {
+  color: #ffeca2;
+}
+.page.maddy-page .game-shot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.page.maddy-page .game-shot-grid article {
+  border: 3px outset #e9e6da;
+  transform: none;
+  padding: 6px;
+  background: #cbc9c1;
+  color: #160522;
+}
+.page.maddy-page .game-shot-grid article:last-child {
+  grid-column: 1/-1;
+}
+.page.maddy-page .game-shot-grid img {
+  width: 100%;
+  height: auto;
+}
+.page.maddy-page .game-shot-grid h2 {
+  font: bold 13px Tahoma;
+  color: white;
+  background: #232277;
+  padding: 5px;
+}
+
+/* Quarter Queen's coin return and bank of cabinets */
+.browser-viewport .page.queenie-page > header {
+  margin-inline: 2%;
+  padding-inline: 9%;
+  border: 0;
+  background: repeating-conic-gradient(from 90deg at 22% 50%, #481a79 0 8deg, #301254 8deg 16deg);
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+}
+.browser-viewport .page.queenie-page > header h1 {
+  font: italic 900 6.6cqi/0.86 Arial;
+  letter-spacing: -0.05em;
+  text-shadow:
+    3px 4px #e32484,
+    6px 7px #652d99;
+}
+.browser-viewport .page.queenie-page > nav {
+  border: 5px ridge #e25997;
+  background: repeating-linear-gradient(95deg, #d01c64 0 10px, #932d7c 11px 15px);
+}
+.page.queenie-page .taxi-stop {
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  align-items: center;
+  gap: 5px;
+  background: #080718;
+  border: 4px ridge #995ed1;
+}
+.page.queenie-page .taxi-stop .hb-slot {
+  margin: 0;
+  padding: 6px;
+  width: auto;
+  text-align: left;
+}
+.page.queenie-page .taxi-stop output {
+  font: 12px/1.4 "Courier New";
+}
+.page.queenie-page .queenie-ticker {
+  white-space: normal;
+  font: bold 11px/1.25 "Courier New";
+  padding: 4px;
+}
+.page.queenie-page .queenie-shots {
+  gap: 8px;
+  align-items: start;
+  padding-bottom: 25px;
+}
+.page.queenie-page .queenie-shots article {
+  clip-path: polygon(0 0, 100% 0, 95% 47%, 100% 56%, 95% 100%, 5% 100%, 0 56%, 5% 47%);
+  padding: 8px 9% 13px;
+  background: linear-gradient(#290d54 30%, #981958 44%, #281240 55%);
+  color: #fff;
+  border-top: 6px ridge #4de1fa;
+}
+.page.queenie-page .queenie-shots article:nth-child(2) {
+  transform: translateY(21px);
+}
+.page.queenie-page .queenie-shots h2 {
+  font: italic 900 14px Arial;
+  color: #fff173;
+}
+.page.queenie-page .queenie-shots img {
+  width: 100%;
+  height: auto;
+  border-radius: 16%;
+}
+.page.queenie-page .queenie-shots p {
+  font: 12px Arial;
+}
+
+/* CodeDex's file drawer */
+.browser-viewport .page.dex-page > header {
+  grid-template-columns: 21% 1fr 17%;
+  background: #102348;
+  margin: 0;
+  border: 5px ridge #cda760;
+}
+.browser-viewport .page.dex-page > header h1 {
+  font: bold 5cqi/0.99 "Courier New";
+  color: #ffeeb4;
+}
+.page.dex-page .dex-tabs {
+  display: block;
+}
+.page.dex-page .dex-spines {
+  display: flex;
+  gap: 5px;
+  margin: 8px 4% 0;
+  align-items: end;
+}
+.page.dex-page .dex-spines button {
+  flex: 1;
+  background: #e5ad73;
+  border: 2px outset #ffe4c1;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  font: bold 12px "Courier New";
+  padding: 9px 0 7px;
+  color: #1d2147;
+  text-decoration: underline;
+}
+.page.dex-page .dex-spines button:nth-child(even) {
+  background: #ffedaf;
+  padding-top: 15px;
+}
+.page.dex-page .dex-files {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 0;
+  padding: 14px 5%;
+  background: #e8cb8b;
+  border: 4px ridge #b37a53;
+}
+.page.dex-page .dex-files article {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 4px 14px;
+  padding: 10px;
+  background: repeating-linear-gradient(#fffcee 0 19px, #ccdfdd 19px 20px);
+  box-shadow: 2px 3px #6d431544;
+  align-items: center;
+}
+.page.dex-page .dex-files article:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+.page.dex-page .dex-files article header {
+  grid-column: 1/-1;
+}
+.page.dex-page .dex-files article img {
+  grid-row: 2/4;
+  width: 100%;
+  height: auto;
+}
+.page.dex-page .dex-files article p {
+  font: 14px/20px Georgia;
+  margin: 0;
+}
+
+/* Thane's hand, Rae's pennants, Burt's keyboard. */
+.browser-viewport .page:is(.cardforge-page, .minimarshal-page, .bitbunker-page) > nav {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 18% 1fr 1fr 1fr;
+  gap: 6px;
+  padding: 0 6px;
+  margin: 0 0 12px;
+  border: none;
+}
+.browser-viewport .page:is(.cardforge-page, .minimarshal-page, .bitbunker-page) > nav button {
+  padding: 6px 1px;
+  min-height: 40px;
+  line-height: 1.2;
+}
+.browser-viewport .page.cardforge-page > header {
+  background: radial-gradient(ellipse at bottom, #852860, #321038 55%, #160d35);
+  border: 5px ridge #dab866;
+  border-radius: 100% 12% 3px 3px / 38px 17px 3px 3px;
+  padding: 20px 5% 8px;
+}
+.browser-viewport .page.cardforge-page > header h1 {
+  font: bold 5.7cqi/1 Georgia;
+  letter-spacing: -0.06em;
+}
+.browser-viewport .page.cardforge-page > nav {
+  background: #180b27;
+}
+.browser-viewport .page.cardforge-page > nav button {
+  font: bold 12px Georgia;
+  color: #372038;
+  background: linear-gradient(50deg, #af8742, #ffedba, #bd8d46);
+  border: 4px double #683325;
+  border-radius: 7px;
+  transform: rotate(-5deg);
+}
+.browser-viewport .page.cardforge-page > nav button:nth-child(odd) {
+  transform: rotate(4deg);
+}
+.page.cardforge-page .cardforge-deck-grid {
+  gap: 6px;
+  padding: 12px 3% 22px;
+  align-items: start;
+}
+.page.cardforge-page .cardforge-deck-grid article {
+  border-radius: 12px;
+  transform: rotate(-6deg);
+  background: #fff3b8;
+  color: #442645;
+  border: 5px ridge #bea370;
+}
+.page.cardforge-page .cardforge-deck-grid article:nth-child(2) {
+  transform: translateY(-8px);
+  background: #ffdcb1;
+}
+.page.cardforge-page .cardforge-deck-grid article:last-child {
+  transform: rotate(6deg);
+  background: #cff2ea;
+}
+.page.cardforge-page .cardforge-deck-grid article:hover {
+  z-index: 2;
+  transform: translateY(-5px) scale(1.06);
+}
+.page.cardforge-page .cardforge-deck-grid article img {
+  height: auto;
+  width: 100%;
+}
+.page.cardforge-page .cardforge-deck-grid :is(h2, small) {
+  color: #572335;
+}
+.page.cardforge-page .cardforge-combo {
+  grid-template-columns: 1fr 34%;
+  padding: 11px;
+  gap: 9px;
+}
+.page.cardforge-page .cardforge-combo img {
+  width: 100%;
+  height: auto;
+}
+.browser-viewport .page.minimarshal-page > header {
+  margin-bottom: 0;
+  border: 0;
+  border-bottom: 6px ridge #b98247;
+  background: repeating-linear-gradient(90deg, #671b17 0 32px, #7f281a 32px 61px);
+  padding-inline: 5%;
+}
+.browser-viewport .page.minimarshal-page > header h1 {
+  font: bold 5cqi/0.95 Georgia;
+}
+.browser-viewport .page.minimarshal-page > nav {
+  background: transparent;
+  align-items: start;
+}
+.browser-viewport .page.minimarshal-page > nav button {
+  padding: 7px 3px 23px;
+  border: 0;
+  background: #821c17;
+  color: #ffe6a9;
+  clip-path: polygon(0 0, 100% 0, 94% 78%, 50% 100%, 6% 78%);
+  font: bold 12px Georgia;
+}
+.browser-viewport .page.minimarshal-page > nav button:nth-child(odd) {
+  background: #344529;
+}
+.page.minimarshal-page .toy-goblin {
+  margin: 6px 3% 15px;
+  padding: 8px;
+  background: #ffebc3;
+  color: #43191a;
+  border: 2px dashed #98441c;
+  transform: rotate(-1deg);
+}
+.page.minimarshal-page .toy-goblin button {
+  background: #6b181b;
+  color: white;
+  border: 4px outset #b0543c;
+  padding: 6px;
+  font: bold 13px Georgia;
+}
+.page.minimarshal-page .minimarshal-cards {
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.page.minimarshal-page .minimarshal-cards article:nth-child(even) {
+  transform: rotate(2deg);
+}
+.page.minimarshal-page .minimarshal-cards article img {
+  height: auto;
+}
+.browser-viewport .page.bitbunker-page > header {
+  border: 9px outset #cdb08d;
+  border-radius: 21px 21px 4px 4px;
+  background: repeating-linear-gradient(#121915 0 2px, #10110c 2px 4px);
+  padding: 8px 5%;
+}
+.browser-viewport .page.bitbunker-page > header h1,
+.browser-viewport .page.bitbunker-page > header h1 span {
+  font: bold 5.2cqi/0.94 "Courier New";
+  color: #84ff9c;
+  letter-spacing: -0.06em;
+  text-shadow: 0 0 8px #52d262;
+}
+.browser-viewport .page.bitbunker-page > nav {
+  background: linear-gradient(#bda383, #a58566);
+  border: 5px outset #cab393;
+}
+.browser-viewport .page.bitbunker-page > nav button {
+  background: #44362b;
+  border: 4px outset #725b47;
+  color: #fff6ce;
+  box-shadow: 0 3px #372514;
+  font: bold 11px "Courier New";
+}
+.page.bitbunker-page .toy-tape {
+  padding: 6px;
+  background: #202381;
+  border: 6px solid #7c9ae3;
+  color: #afffff;
+}
+.page.bitbunker-page .toy-tape button {
+  padding: 6px;
+  background: #9bbcfa;
+  color: #1b2550;
+  border: 0;
+  font: bold 15px "Courier New";
+}
+.page.bitbunker-page .bitbunker-club > div {
+  display: block;
+}
+.page.bitbunker-page .bitbunker-club > div img {
+  width: 100%;
+  height: auto;
+}
+.page.bitbunker-page .bitbunker-game-shelf > div {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.page.bitbunker-page .bitbunker-game-shelf article:first-child {
+  grid-column: 1/-1;
+}
+.page.gamegrid-user-page :is(.cardforge-intro, .minimarshal-intro, .bitbunker-intro) {
+  display: grid;
+  grid-template-columns: 33% minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px;
+  align-items: start;
+}
+.page.gamegrid-user-page :is(.cardforge-intro, .minimarshal-intro, .bitbunker-intro) img {
+  width: 100%;
+  height: auto;
+}
+.page.gamegrid-user-page :is(.cardforge-intro, .minimarshal-intro, .bitbunker-intro) aside {
+  grid-column: 1/-1;
+  padding: 8px;
+  min-height: 0;
+}
+.page.gamegrid-user-page :is(.cardforge-intro, .minimarshal-intro, .bitbunker-intro) h2 {
+  font: bold 18px/1.1 Georgia;
+  margin-top: 3px;
+}
+.page.gamegrid-user-page
+  :is(.cardforge-intro, .minimarshal-intro, .bitbunker-intro, .cardforge-deck-grid, .bitbunker-club)
+  p {
+  font: 14px/1.32 Georgia;
+}
+.browser-viewport .page.gamegrid-user-page > nav button:is(:hover, :focus-visible),
+.page .member-toy button:is(:hover, :focus-visible),
+.page .dex-spines button:is(:hover, :focus-visible) {
+  color: #2d1444;
+  background: #fffc83;
+  text-decoration: underline;
+  transform: none;
+}
+
+/* Album links are written by the pet owners. Keep the little drawings
+   clear of the labels even with XL Orbit type. */
+.browser-viewport .page.pet-member-page > nav {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr 18% 1fr 1fr;
+  align-items: center;
+  gap: 5px;
+  padding: 0 5px;
+  border: none;
+  margin: 7px 0;
+}
+.browser-viewport .page.pet-member-page > nav button {
+  min-width: 0;
+  min-height: 35px;
+  padding: 4px;
+  font: bold 12px/1.12 "Comic Sans MS";
+  text-decoration: underline;
+}
+.page.pet-member-page .album-leaves p {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.page.pet-member-page .pet-member-facts p {
+  font-size: 13px;
+}
+.page.pet-member-page .pet-member-owner-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  text-align: center;
+}
+.page.pet-member-page .pet-member-owner-note img {
+  position: static;
+  float: none;
+  width: auto;
+  height: auto;
+  max-width: 56px;
+  max-height: 46px;
+  margin: 0;
+}
+.page.pet-member-page .pet-page-flourish summary {
+  cursor: pointer;
+}
+.page.pet-member-page .pet-page-flourish details[open] p {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* Mr Boots, chairman. Carla's staff handbook has a filing tab for each department. */
+.browser-viewport .page.carla-page > header {
+  margin: 8px 3%;
+  border-radius: 65px 12px 60px 6px;
+  transform: rotate(-2deg);
+  padding-left: 5%;
+  box-shadow: 4px 5px #642344;
+}
+.browser-viewport .page.carla-page > nav {
+  background: transparent;
+  border-bottom: 6px double #903966;
+  align-items: end;
+}
+.browser-viewport .page.carla-page > nav button {
+  border-radius: 14px 14px 0 0;
+  border: 2px solid #9b4771;
+  border-bottom: none;
+  color: #682647;
+  background: #ffdaeb;
+  padding: 8px 2px;
+}
+.browser-viewport .page.carla-page > nav button:nth-child(even) {
+  background: #fff6ad;
+  padding-top: 16px;
+}
+.page.carla-page .carla-scrapbook {
+  grid-template-columns: 10% 1fr 42%;
+  margin: 9px 2%;
+  gap: 7px;
+  transform: rotate(1deg);
+}
+.page.carla-page .carla-scrapbook img {
+  max-width: 100%;
+  height: auto;
+}
+.page.carla-page .carla-scrapbook details {
+  min-width: 0;
+}
+.page.carla-page .album-leaves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  gap: 9px;
+}
+.page.carla-page .album-leaves .pet-member-intro {
+  grid-column: 1/-1;
+  grid-template-columns: 1fr 32%;
+  padding: 12px 5%;
+  border: 4px double #c96690;
+  background: repeating-linear-gradient(#fff7f0 0 21px, #e4d6da 21px 22px);
+}
+.page.carla-page .pet-member-intro img {
+  width: 100%;
+  height: auto;
+}
+.page.carla-page .pet-member-intro p {
+  font: 15px/22px Georgia;
+}
+.page.carla-page .pet-member-feature {
+  display: block;
+  margin: 10px 0 0;
+  padding: 12px 5%;
+  transform: rotate(-1deg);
+  align-self: start;
+}
+.page.carla-page .pet-member-feature img {
+  width: 100%;
+  height: auto;
+}
+.page.carla-page .pet-member-facts {
+  grid-area: 2/2/4/3;
+  display: block;
+}
+.page.carla-page .pet-member-facts article {
+  margin-bottom: 9px;
+  border: 1px solid #dbac8d;
+  background: #fff3a8;
+  box-shadow: 3px 3px #af5f8266;
+  transform: rotate(2deg);
+}
+.page.carla-page .pet-member-facts article:nth-child(even) {
+  background: #ffc1dd;
+  transform: rotate(-2deg);
+}
+.page.carla-page .toy-keyboard {
+  display: block;
+  align-self: start;
+  color: #172e38;
+  background: #b7af9d;
+  padding: 8px;
+  border: 4px outset #e0d9c8;
+}
+.page.carla-page .toy-keyboard button {
+  border: 3px outset white;
+  font: bold 12px Tahoma;
+  background: #f8efd8;
+  color: #531549;
+  padding: 5px;
+}
+.page.carla-page .toy-keyboard output {
+  display: block;
+  padding: 8px;
+  background: white;
+  overflow-wrap: anywhere;
+  border: 2px inset #e5ddc9;
+}
+.page.carla-page .pet-member-closeup {
+  grid-column: 1/-1;
+}
+
+/* Ray's local sports affiliate. */
+.browser-viewport .page.ray-page > header {
+  border: 0;
+  transform: none;
+  padding: 12px 8% 16px;
+  background: linear-gradient(118deg, #d74625 0 9%, #fbb925 9% 11%, #135181 11% 86%, #f9b124 86% 89%, #dc4a23 89%);
+  clip-path: polygon(0 0, 100% 0, 96% 90%, 83% 90%, 80% 100%, 19% 100%, 15% 90%, 3% 90%);
+}
+.browser-viewport .page.ray-page > header h1 {
+  font: italic 5.4cqi/1 Impact;
+  text-shadow: 2px 3px #082342;
+}
+.browser-viewport .page.ray-page > nav {
+  background: repeating-linear-gradient(90deg, #fff8 0 2px, transparent 2px 10%), #42854b;
+  border-block: 3px double white;
+}
+.browser-viewport .page.ray-page > nav button {
+  background: linear-gradient(#fff, #98d5f5);
+  color: #123866;
+  border: 3px outset #fff;
+  transform: skew(-8deg);
+  font: bold italic 13px Arial;
+}
+.page.ray-page .ray-scoreboard {
+  grid-template-columns: 17% 34% 1fr;
+  gap: 7px;
+  padding: 8px;
+}
+.page.ray-page .ray-scoreboard :is(b, span) {
+  font: bold 13px "Courier New";
+  white-space: nowrap;
+  padding: 4px 0;
+}
+.page.ray-page .ray-scoreboard img {
+  max-width: 100%;
+  height: auto;
+}
+.page.ray-page .ray-scoreboard summary {
+  font: bold 12px/1.2 "Courier New";
+}
+.page.ray-page .pet-member-feature {
+  grid-template-columns: 55% 1fr;
+  margin: 14px 4% 0 0;
+  padding: 8px;
+  transform: rotate(-1deg);
+}
+.page.ray-page .pet-member-intro {
+  grid-template-columns: 30% 1fr;
+  margin: 10px 0 0 4%;
+  font-family: Arial;
+}
+.page.ray-page .pet-member-intro img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 6px double #f2873b;
+}
+.page.ray-page .pet-member-facts {
+  display: block;
+  background: #092646;
+  border: 5px ridge #96c7de;
+  padding: 5px;
+}
+.page.ray-page .pet-member-facts article {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 11% 28% 1fr;
+  align-items: center;
+  margin: 4px 0;
+  padding: 8px 3%;
+  border: none;
+  clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%);
+}
+.page.ray-page .pet-member-facts b {
+  position: static;
+  font: italic 23px Impact;
+  opacity: 1;
+  color: #b52d10;
+}
+.page.ray-page .pet-member-facts h2 {
+  font: bold italic 14px Arial;
+  margin: 3px;
+}
+
+/* Bea's tunnel system. Two rabbit ears protrude above the cardboard entrance. */
+.browser-viewport .page.bea-page > header {
+  position: relative;
+  margin: 42px 5% 0;
+  border: 3px dashed #966642;
+  border-radius: 48% 46% 8px 8px/39px 39px 7px 7px;
+  box-shadow: 0 4px #926746;
+}
+.browser-viewport .page.bea-page > header::before,
+.browser-viewport .page.bea-page > header::after {
+  content: "";
+  position: absolute;
+  width: 37px;
+  height: 57px;
+  left: 11%;
+  top: -42px;
+  transform: rotate(-24deg);
+  background: radial-gradient(ellipse at bottom, #f7abab 0 41%, #efd4a7 46%);
+  border: 3px solid #a37252;
+  border-radius: 90% 90% 32% 32%;
+  border-bottom: none;
+}
+.browser-viewport .page.bea-page > header::after {
+  left: auto;
+  right: 10%;
+  transform: rotate(32deg);
+}
+.browser-viewport .page.bea-page > header h1 {
+  font: italic bold 4.7cqi/1.08 Georgia;
+}
+.browser-viewport .page.bea-page > nav {
+  background: linear-gradient(transparent 39%, #a06c40 40% 60%, transparent 61%);
+  width: auto;
+  margin: 8px 1%;
+}
+.browser-viewport .page.bea-page > nav button {
+  background: radial-gradient(ellipse at bottom, #634227, #342219);
+  color: #fff5d4;
+  border: 6px ridge #d89960;
+  border-bottom: 2px solid #764d38;
+  border-radius: 55% 55% 0 0 / 86% 86% 0 0;
+  padding: 15px 3px 6px;
+  font: bold 13px Georgia;
+}
+.page.bea-page .bea-burrow-map {
+  margin: 7px 4%;
+  transform: rotate(-1deg);
+  border: 2px dashed #88633e;
+}
+.page.bea-page .bea-burrow-map details {
+  margin: 6px auto;
+  padding: 6px;
+  background: #fff3bd;
+}
+.page.bea-page .album-leaves {
+  position: relative;
+  padding: 3px 3%;
+  background: linear-gradient(
+    90deg,
+    transparent 44%,
+    #85502e 44% 45%,
+    #bb8756 45% 55%,
+    #784626 55% 56%,
+    transparent 56%
+  );
+}
+.page.bea-page .pet-member-intro,
+.page.bea-page .pet-member-feature {
+  width: 94%;
+  padding: 15px 5%;
+  border: 4px double #a37654;
+}
+.page.bea-page .pet-member-intro {
+  grid-template-columns: 34% 1fr;
+  border-radius: 16px 65px 50px 10px;
+}
+.page.bea-page .pet-member-feature {
+  grid-template-columns: 1fr 42%;
+  margin-left: auto;
+  border-radius: 63px 7px 8px 67px;
+}
+.page.bea-page .album-leaves img {
+  width: 100%;
+  height: auto;
+}
+.page.bea-page .pet-member-facts {
+  gap: 6px;
+}
+.page.bea-page .pet-member-facts article:nth-child(2) {
+  margin-top: 19px;
+}
+.page.bea-page .pet-member-facts article {
+  padding: 17px 7px 9px;
+}
+.page.bea-page .pet-member-facts h2 {
+  margin-inline: 0;
+}
+.page.bea-page .pet-member-facts article b {
+  position: static;
+  display: block;
+  font-size: 12px;
+  color: #814628;
+  opacity: 1;
+}
+.page.bea-page .pet-member-closeup {
+  grid-template-columns: 39% 1fr;
+  border-radius: 25% 5px 32% 9px;
+  background: #fff3ca;
+}
+
+/* Hal drew the network as a run of plastic tubes. */
+.browser-viewport .page.hal-page > header {
+  background: repeating-linear-gradient(#0c211f 0 2px, #152f27 2px 4px);
+  border: 5px inset #678d71;
+  transform: none;
+}
+.browser-viewport .page.hal-page > header h1 {
+  font: bold 5.5cqi/1 "Courier New";
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 6px #75ff57;
+}
+.browser-viewport .page.hal-page > nav {
+  border: 0;
+  gap: 0;
+  background: linear-gradient(transparent 32%, #113527 32%, #b7f4bb 39%, #72ae5b 51%, #324c37 65%, transparent 65%);
+}
+.browser-viewport .page.hal-page > nav button {
+  padding: 7px 4px;
+  border: 5px ridge #91be74;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #071916 45%, #306862);
+  color: #cbff70;
+  font: bold 12px "Courier New";
+  min-height: 55px;
+}
+.browser-viewport .page.hal-page > nav button:nth-child(2n) {
+  transform: translateY(6px);
+}
+.page.hal-page .hal-telemetry {
+  grid-template-columns: 16% 12% 1fr;
+}
+.page.hal-page .album-leaves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  gap: 6px;
+}
+.page.hal-page .pet-member-intro {
+  grid-column: 1/-1;
+  grid-template-columns: 1fr 32%;
+}
+.page.hal-page .album-leaves img {
+  width: 100%;
+  height: auto;
+}
+.page.hal-page .pet-member-feature {
+  display: block;
+  min-width: 0;
+  background: #09211a;
+  color: #c6ff90;
+  border-radius: 27px 27px 6px 6px;
+  align-self: start;
+}
+.page.hal-page .pet-member-feature img {
+  border-radius: 38% / 18%;
+  border: 4px inset #89b17d;
+}
+.page.hal-page .pet-member-facts {
+  grid-area: 2/2/4/3;
+  display: block;
+  background: #192c22;
+}
+.page.hal-page .pet-member-facts article {
+  background: #0c1912;
+  color: #b7ef9b;
+  border: 3px outset #8d9e6e;
+  font-family: "Courier New";
+}
+.page.hal-page .pet-member-facts article b {
+  position: static;
+  opacity: 1;
+  color: #ffe678;
+  font: 12px "Courier New";
+}
+.page.hal-page .pet-member-facts b::before {
+  content: "NODE ";
+}
+.page.hal-page .pet-member-facts article h2 {
+  color: #ffefc9;
+  margin-right: 0;
+}
+.page.hal-page .pet-member-closeup {
+  grid-column: 1/-1;
+  grid-template-columns: 31% 1fr;
+}
+.page.hal-page .toy-tube {
+  padding: 7px;
+  display: block;
+  background: #031412;
+  color: #caffab;
+  border: 4px inset #699171;
+}
+.page.hal-page .toy-tube button {
+  background: #b6ea71;
+  color: #051908;
+  padding: 5px;
+  border: 3px outset #99da69;
+  font: bold 13px "Courier New";
+}
+.page.hal-page .toy-tube output {
+  display: block;
+  margin-top: 5px;
+}
+
+/* Iris treats Gomez as a touring headliner. */
+.browser-viewport .page.iris-page > header {
+  position: relative;
+  text-align: center;
+  background: conic-gradient(
+    from 146deg at 50% -25%,
+    #342027 0 9deg,
+    #78244f 9deg 24deg,
+    #913560 24deg 46deg,
+    #78244f 46deg 59deg,
+    #342027 59deg 68deg,
+    #080b0b 68deg
+  );
+  border: 2px solid #92bf55;
+  border-radius: 50% 50% 10px 10px / 40px 40px 8px 8px;
+  box-shadow: 0 4px #1f3821;
+}
+.browser-viewport .page.iris-page > header h1 {
+  font: italic 900 11cqi/0.96 Georgia;
+  letter-spacing: 0.14em;
+  color: #d1ec65;
+  text-shadow:
+    2px 3px #080f04,
+    5px 5px #db4685;
+}
+.browser-viewport .page.iris-page > nav {
+  background: linear-gradient(175deg, transparent 43%, #9c6b4d 45% 52%, #462e27 53% 56%, transparent 57%);
+}
+.browser-viewport .page.iris-page > nav button {
+  padding: 8px 4px;
+  border: 2px outset #a3c159;
+  background: linear-gradient(11deg, #36501e 49%, #90a745 50%, #546f21 56%);
+  color: #fffdd0;
+  font: bold italic 15px Georgia;
+  border-radius: 70% 0 70% 0;
+  transform: rotate(-8deg);
+  text-shadow: 1px 1px #050c07;
+}
+.browser-viewport .page.iris-page > nav button:nth-child(even) {
+  border-radius: 0 70%;
+  transform: rotate(7deg);
+}
+.page.iris-page .iris-green-room {
+  width: 87%;
+  margin: 10px auto;
+  transform: rotate(-2deg);
+  border: 2px dashed #f097c3;
+}
+.page.iris-page .pet-member-intro {
+  grid-template-columns: 41% 1fr;
+  gap: 18px;
+  margin: 15px 4%;
+  align-items: center;
+}
+.page.iris-page .pet-member-intro img {
+  width: 100%;
+  height: auto;
+}
+.page.iris-page .album-leaves p {
+  font: 15px/1.32 Georgia;
+}
+.page.iris-page .pet-member-intro h2 {
+  font: italic bold 21px Georgia;
+  color: #ed97bd;
+}
+.page.iris-page .pet-member-feature {
+  margin-inline: 4%;
+  transform: rotate(1deg);
+}
+.page.iris-page .pet-member-feature img {
+  height: auto;
+  max-height: 400px;
+}
+.page.iris-page .pet-member-feature div {
+  position: relative;
+  width: 84%;
+  padding: 10px 6%;
+  margin-top: -48px;
+}
+.page.iris-page .pet-member-facts {
+  grid-template-columns: 1fr;
+  gap: 5px;
+  padding: 10px 4%;
+}
+.page.iris-page .pet-member-facts article {
+  width: 91%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 10% 29% 1fr;
+  gap: 5px;
+  min-height: 0;
+  background: #221522;
+  border: 1px solid #862e57;
+  border-left: 9px solid #b94079;
+}
+.page.iris-page .pet-member-facts article:nth-child(even) {
+  justify-self: end;
+}
+.page.iris-page .pet-member-facts article b {
+  position: static;
+  color: #bced71;
+  opacity: 1;
+}
+.page.iris-page .pet-member-closeup {
+  grid-template-columns: 38% 1fr;
+  margin: 0 3%;
+  transform: rotate(-2deg);
+}
+.page.iris-page .pet-member-closeup img {
+  width: 100%;
+  height: auto;
+}
+
+/* Sam's kitchen incident file. */
+.browser-viewport .page.sam-page > header {
+  margin: 11px 3% 0;
+  padding: 15px 4%;
+  position: relative;
+  background: #efdfb8;
+  color: #31281f;
+  text-align: left;
+  transform: rotate(-1.5deg);
+  border: 3px double #554934;
+  box-shadow: 4px 5px #58463277;
+}
+.browser-viewport .page.sam-page > header :is(h1, small, p) {
+  color: #29261b;
+  font-family: "Courier New";
+  text-shadow: none;
+}
+.browser-viewport .page.sam-page > header h1 {
+  font-size: 4.2cqi;
+  letter-spacing: -0.06em;
+  max-width: 84%;
+}
+.page.sam-page > header::after {
+  content: "CASE\A 031";
+  white-space: pre;
+  position: absolute;
+  right: 4%;
+  top: 12%;
+  padding: 5px 7px;
+  border: 4px double;
+  color: #a13626;
+  transform: rotate(14deg);
+  font: bold 16px/1.05 "Courier New";
+  text-align: center;
+}
+.browser-viewport .page.sam-page > nav {
+  margin: 4px 4% 0;
+  background: none;
+  align-items: end;
+  width: auto;
+  gap: 3px;
+}
+.browser-viewport .page.sam-page > nav button {
+  border: none;
+  padding-top: 9px;
+  background: #edcf8d;
+  border-radius: 8px 8px 0 0;
+  color: #472f20;
+  box-shadow: 1px -2px #604733;
+  font: bold 12px "Courier New";
+}
+.browser-viewport .page.sam-page > nav button:nth-child(even) {
+  background: #a33c29;
+  color: white;
+  min-height: 43px;
+}
+.page.sam-page .sam-incident-file {
+  margin: 0 2% 12px;
+  border-top: 6px solid #765533;
+  transform: none;
+}
+.page.sam-page .sam-incident-file details {
+  background: #f1e6c9;
+  border: 1px dotted;
+  padding: 9px;
+}
+.page.sam-page .album-leaves {
+  display: flex;
+  flex-direction: column;
+}
+.page.sam-page .pet-member-feature {
+  order: -1;
+  grid-template-columns: 36% minmax(0, 1fr);
+  transform: rotate(1deg);
+  margin: 5px 3%;
+  background: #fff4cd;
+  border-left: 6px double #a93426;
+}
+.page.sam-page .pet-member-feature img {
+  height: auto;
+  transform: rotate(-4deg);
+}
+.page.sam-page .pet-member-feature small {
+  color: #6d392a;
+}
+.page.sam-page .album-leaves h2 {
+  font: bold 17px "Courier New";
+  color: #622c21;
+}
+.page.sam-page .album-leaves p {
+  font: 14px/1.3 "Courier New";
+}
+.page.sam-page .pet-member-intro {
+  grid-template-columns: 1fr 30%;
+}
+.page.sam-page .pet-member-intro img {
+  width: 100%;
+  height: auto;
+}
+.page.sam-page .pet-member-facts {
+  padding: 0 5%;
+}
+.page.sam-page .pet-member-facts article {
+  min-height: 0;
+  padding-left: 10%;
+}
+.page.sam-page .pet-member-facts b {
+  left: 2%;
+  top: 9px;
+  color: #8f3423;
+  opacity: 1;
+  right: auto;
+}
+.browser-viewport .page.pet-member-page > nav[aria-label] button:is(:hover, :focus-visible) {
+  background: #fff186;
+  color: #3f1936;
+  border-color: #aa4133;
+  text-shadow: none;
+  outline: 2px dashed #6e1b42;
+  transform: none;
+}
+
+.page.minimarshal-page .minimarshal-cards {
+  padding-inline: 10px;
+}
+.browser-viewport .page.lagmaster-page > header {
+  padding-bottom: 20px;
+}
+.page.zone-petplanet .petplanet-zone-hero {
+  padding-inline: 23% 29%;
+}
+.page.zone-petplanet .petplanet-zone-hero h1 {
+  font-size: 7.2cqi;
+}
+.page.zone-petplanet .petplanet-zone-hero div {
+  position: relative;
+  z-index: 5;
+}
+@container document (max-width:560px) {
+  .page.pet-member-page .album-leaves .pet-member-closeup {
+    grid-template-columns: 35% minmax(0, 1fr);
+    margin-inline: 3%;
+    gap: 10px;
+  }
+  .page.pet-member-page .pet-member-closeup img {
+    width: 100%;
+    height: auto;
+  }
+  .page.pet-member-page .pet-member-facts:not(.sam-page *) article {
+    padding-inline: 6px;
+  }
+  .page.pet-member-page .pet-member-facts p {
+    font-size: 13px;
+  }
+  .page.carla-page .album-leaves,
+  .page.hal-page .album-leaves {
+    grid-template-columns: minmax(0, 1fr) 35%;
+  }
+  .page.queenie-page .queenie-intro,
+  .page.dex-page .dex-intro {
+    grid-template-columns: 22% minmax(0, 1fr) 20%;
+    gap: 9px;
+  }
+  .page.queenie-page .queenie-intro img,
+  .page.dex-page .dex-intro img {
+    width: 100%;
+    height: auto;
+  }
+  .page.gamegrid-user-page .lag-hero {
+    grid-template-columns: 1fr;
+  }
+  .page.gamegrid-user-page .velvet-journals article {
+    grid-template-columns: 34% minmax(0, 1fr);
+  }
+  .page.gamegrid-user-page .velvet-journals article:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr) 34%;
+  }
+  .page.gamegrid-user-page .bitbunker-artifacts,
+  .page.gamegrid-user-page .cardforge-trade-row {
+    grid-template-columns: 22% minmax(0, 1fr) 22%;
+  }
+  .page.gamegrid-user-page :is(.bitbunker-artifacts, .cardforge-trade-row) img {
+    width: 100%;
+    height: auto;
+  }
+}

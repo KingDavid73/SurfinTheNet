@@ -1,4 +1,60 @@
+import { bindCabinet } from "./critters";
+import { bindHomebrew } from "./homebrew";
+import { bindSpool, oldCopy } from "./pagespool";
+import "./pagespool.css";
+import { bindMall, returnsDue, stopMall, mallReply } from "./tomorrow";
+import "./tomorrow.css";
+import { bindStreet } from "./evening-street";
+import "./evening-street.css";
+import { bindRoomcam } from "./roomcam";
+import "./roomcam.css";
+import { takeTime, checkRoute, writeLenny, busOffice, depotHint, ride as busRide } from "./last-bus";
+import "./last-bus.css";
+import { myUrl, arrivals, playerLink, publish, returnVisit, thankVisitor } from "./homepage";
+import "./homepage.css";
+import { calendarUrl, calendarBanner, calendarLink, castVote, nextStop, ribbon, sleepPreview, wakePosts } from "./calendar";
+import { isOccasion } from "./season";
+import "./calendar.css";
+import { treats, offer, hasTreat, deskPal, dressDesktop, swatch } from "./deskware";
+import "./deskware.css";
+import { mountMovie } from "./movies";
+import { printPhoto } from "./snapshots";
+import { awaitingFrontPage, correction, porchAction, reportText, reportUrl, stationUrl } from "./aftermath";
+import { checkInvestigation } from "./investigations";
+import { notes, caseDebrief, files as caseFiles } from "./casebook";
+import "./casebook.css";
+import "./evidence-trails.css";
+import "./afterhours.css";
+import "./side-b.css";
+import { mix, ledger, sideBPages, sideBOpen, bindDeck, stopMarks, checkJack } from "./side-b";
+import { rollCall, desk, nightPages, checkCall } from "./second-shift";
+import { memberPhoto } from "./randy-photos";
+import { publishedStories, type NeighborhoodPost } from "./neighborhood";
 import "./styles.css";
+import "./appliance.css";
+import "./journal.css";
+import "./websites.css";
+import "./local-art.css";
+import "./homebrew.css";
+import "./critters.css";
+import "./member-layouts.css";
+import "./early-web.css";
+import "./tape-trades.css";
+import "./first-links.css";
+import "./shrines.css";
+import { bindMemberToys } from "./grid-pets";
+import "./grid-pets.css";
+import { bindCurbDepot } from "./curb-depot";
+import "./curb-depot.css";
+import { bindPorchRadio } from "./porch-radio";
+import "./porch-radio.css";
+import { bindNightMail } from "./night-mail";
+import "./night-mail.css";
+import "./barn-war.css";
+import { bindRingToy } from "./barn-war";
+import { communityExcerpt } from "./community";
+import { webmasterCredit } from "./webmasters";
+import { journalView, normalizeJournal, recordCase, recordVisit, remember } from "./journal";
 import { notFoundPage, pages } from "./pages";
 import { ORPHAN_RUMORS, SYSTEM_RUMORS } from "./rumor-pages";
 import {
@@ -24,6 +80,7 @@ import {
   BYTE_BARN_COMPILATION_URL
 } from "./byte-barn-revival";
 import {
+  EXPLORER_POSTS,
   PHASE_THREE_EXPLORER_IDS,
   PHASE_THREE_EXPLORER_OWNERS
 } from "./phase-three-personas";
@@ -32,13 +89,14 @@ import {
   ADDITIONAL_BUSINESS_OWNERS
 } from "./additional-business-pages";
 import type { AiConversation, AiStatus, AmbientPostJob, AppId, DirectChannel, DirectMessage, GameState, PageComment, PageDefinition, PageMusicTrack, StoryPhase } from "./types";
+import { privateNote } from "./private-notes";
 import { ambientActivityFor, MAIN_CHARACTER_IDS, SUPPORTING_BUSINESS_PERSONA_IDS } from "./character-tiers";
 import { finalizeConversationQuestReply, phaseOneConversationQuest } from "./conversation-quests";
 import { deliveryIsAvailable, personaActiveHoursLabel, personaIsActiveAt, scheduleReplyAt } from "./reply-scheduling";
 import { BBS_EVIDENCE_IDS, PATCH_COMPONENTS, renderByteForge } from "./byteforge-bbs";
-import { RANDY_FIRST_URL, RANDY_PAGES, RANDY_ZONE_PAGES, WIDEWORLD_ARCHIVE_URL, WIDEWORLD_URL } from "./orbit-revival";
+import { compareZoneReturns, RANDY_FIRST_URL, RANDY_PAGES, RANDY_ZONE_PAGES, WIDEWORLD_ARCHIVE_URL, WIDEWORLD_URL } from "./orbit-revival";
 
-const titleArtworkUrl = new URL("../assets/images/power-off-desk.png", import.meta.url).href;
+const titleArtworkUrl = new URL("../assets/images/appliance/orbit-appliance-title.png", import.meta.url).href;
 const startupJingleUrl = new URL("../assets/audio/orbitos-startup.wav", import.meta.url).href;
 const cursorDownloadGraphicUrl = new URL("../assets/images/download-buttons/download-cursor-v2.png", import.meta.url).href;
 const wallpaperDownloadGraphicUrl = new URL("../assets/images/download-buttons/download-wallpaper-v2.png", import.meta.url).href;
@@ -453,6 +511,7 @@ const SITE_MUSIC: Record<PageDefinition["site"], PageMusicTrack> = {
   webdesignbusiness: ADDITIONAL_BUSINESS_TRACKS.pixelpetal,
   superstorebusiness: ADDITIONAL_BUSINESS_TRACKS.maximart
 };
+const BYTE_BARN_ALBUM = BYTE_BARN_COMPILATION_TRACKS.map((entry) => entry.track);
 const SITE_PLAYLISTS: Partial<Record<PageDefinition["site"], readonly PageMusicTrack[]>> = {
   orbithome: ORBIT_HOME_TRACKS,
   directory: ORBIT_HOME_TRACKS,
@@ -485,7 +544,7 @@ const SITE_PLAYLISTS: Partial<Record<PageDefinition["site"], readonly PageMusicT
   oldtrains: RAILROAD_LENNY_TRACKS,
   oldfishing: BIG_BASS_BOB_TRACKS,
   electronicsbusiness: [ADDITIONAL_BUSINESS_TRACKS.kestrelFutureIsNow, ADDITIONAL_BUSINESS_TRACKS.kestrelFutureNow],
-  bytebarntribute: BYTE_BARN_COMPILATION_TRACKS.map((entry) => entry.track)
+  bytebarntribute: BYTE_BARN_ALBUM
 };
 const PAGE_PLAYLISTS: Readonly<Record<string, readonly PageMusicTrack[]>> = {
   "web://gamegrid.zone/users/riftscribethane/home": RIFTSCRIBE_THANE_TRACKS,
@@ -544,26 +603,35 @@ type StartupStage = "title" | "powering" | "bios" | "splash" | "login" | "dialup
 const SIGNAL_NOTE_CONTENTS = [
   "OPERATOR'S NOTE — 11/03/1999",
   "",
-  "The extra voice appears at exactly 23:17.",
-  "It repeats three words: LOOK BEHIND ORBIT.",
+  "My tape cut out at 23:17. I heard ‘the lower room’.",
+  "Juniper heard her own old answering machine.",
+  "Then Raven faxed me LOOK BEHIND ORBIT in two-inch letters.",
+  "He means the window behind the directory. He copied its address.",
   "",
-  "A four-digit lock is usually a date.",
-  "The hard part is knowing whose."
+  "He put the fax and a tape in his Black File.",
+  "His four-digit lock is a date. Juniper kept his apology",
+  "in her guestbook. Five months late. For a birthday card."
 ].join("\n");
 
+const MIRA_RECORDS_TEXT = "i got halfway through my second reading before i put the needle down. have a look at the line above the music on Orbit’s front page. who did they ask?\n\ni’ll hold a slot for you. send me the two records through Case Notes when you’re sure. i want the station manager to see what i read and where it came from.";
 const MIRA_WELCOME_TEXT = [
   "hey, you made it! welcome to OrbitNet.",
   "",
-  "quick history lesson: OrbitOS was one of those early-'90s attempts to make the computer and the internet one big friendly thing. the operating system, browser, mail, and its own little web all came together. it never beat the big guys, so now most people only know it as that weird old system with the community pages. regular computers can reach Orbit through a clunky bridge, but the pages work best inside OrbitOS.",
+  "i found an old OrbitOS login at the station. remember when they tried to put the whole internet inside one computer? turns out people are still here.",
   "",
-  "I found an old access setup and thought you'd get a kick out of it. it's quiet, but not empty—people still keep personal pages, business sites, guestbooks, music, and strange little archives here. poke through the zones, search whatever sounds interesting, and message people. somebody usually knows where the weird stuff is.",
+  "last night Juniper got a call from her own answering machine. she threw it out six months ago. i think i heard the other end of that call at work.",
   "",
-  "one useful thing: Orbit isn't frozen. people answer on their own schedules, pages pick up new comments, and different people know different pieces of a story. if a clue names somebody, ask them. if you're waiting on people, Sleep from the Start menu and check back.",
+  "could you check something? search for Juniper in Orbit Explorer. compare the time under her cat’s phone jack picture with my Night Signal field log. DarkRaven locked the rest in his Black File. try her guestbook if he won’t let you in.",
+  "",
+  "click a name under a comment to visit their page. Case Notes in Explorer keeps track of the clues.",
+  "",
+  "people keep weird hours. (hi.) if you're waiting on a reply, pick Sleep from the Orbit menu and check back.",
   "",
   "welcome aboard :)"
 ].join("\n");
 
 const DEFAULT_STATE: GameState = {
+  journal: [],
   version: 18,
   playerName: "",
   storyPhase: 1,
@@ -592,7 +660,7 @@ const DEFAULT_STATE: GameState = {
     role: "owner",
     author: "Mira_917",
     text: MIRA_WELCOME_TEXT,
-    createdAt: "1999-11-03T19:31:00"
+    createdAt: "1999-11-03T19:30:00"
   }],
   relationships: { mira_917: 10, juniper_gdn: 12, darkraven_xx: 5, orbit_guide: 10, chip_bytebarn: 8, toni_pizza: 10, bev_paws: 12, pulsenet_jax: 8, axiom_liaison_02: 6, cubby_clover: 10, rocketbox_rick: 8, major_munch: 10, kip_toonburst: 9, king_cal: -2, honest_earl: -3, lagmaster_99: 4, velvet_mage: 7, player_four: 10, modkit_maddy: 8, quarter_queen: 7, code_dex: 9, deckwrecker_dee: 6, crankcase_cole: 8, neonblade_nico: 9, tiderider_ty: 8, throttle_troy: 12, scootlord_ollie: 5, veloce_viktor: -8, catnap_carla: 10, fetchquest_ray: 9, bunbrigade_bea: 11, hamcam_hal: 7, iguana_iris: 6, skunkuncle_sam: 8, mossmunch_mel: 9, blipzo_believer_88: 7, tapeattic_tess: 10, prismpilot_aya: 8, deepdelver_dot: 9, mapmouse_mina: 10, road_hog_ron: 7, grandma_dot: 12, colonel_hal: 6, railroad_lenny: 8, big_bass_bob: 9, rosepatch_ruth: 8, hearthside_ellen: 5, snacktime_sue: 7, trailnote_tom: 6, paperbird_pam: 8, rhymetape_rico: 7, faxmoth_13: 4, nullindex: 2, cedar_wren: 1, static_abel: 0, orchard_lee: 3, skywatch_sam: 1, ghostline: 0, rewind_riley: 8, bubble_babs: 8, petal_pat: 10, faraway_frankie: 7, inkmoth_ian: 6, sofa_sylvia: 7, dr_marlow: 8, gurgle_gus: 6, nest_nora: 8, halo_holly: 9 }
 };
@@ -867,11 +935,6 @@ const MYSTERY_UNLOCK_FLAGS: Record<string, string> = {
   glass_lake: "glass_lake_case_unlocked",
   quiet_county: "quiet_county_case_unlocked"
 };
-const MYSTERY_CASE_ANSWERS: Record<string, string> = {
-  morrow_five: "00417|10",
-  glass_lake: "091294|b0614",
-  quiet_county: "definately|trestle|b1102"
-};
 const PHASE_TWO_MAIN_MYSTERIES = ["morrow_five", "glass_lake", "quiet_county"] as const;
 const REQUIRED_PHASE_THREE_MYSTERIES = Object.values(MYSTERY_TERMINALS);
 const RAVEN_VAULT_URL = "web://raven.web/vault";
@@ -938,6 +1001,9 @@ let historyIndex = 0;
 let topZ = 3;
 let startOpen = false;
 let notification = "";
+let wakeNotice = "";
+let wakeLinks = "";
+let pageDraft: string[] | undefined;
 let aiConversation = structuredClone(EMPTY_AI_CONVERSATION);
 let aiStatus = structuredClone(EMPTY_AI_STATUS);
 let chatPendingMessage = "";
@@ -961,6 +1027,7 @@ let phaseTransition: {
   sleptFrom: string;
   wokeAt: string;
 } | null = null;
+let selectedZoneReturn: number | null = null;
 let phaseTransitionPrompt: 2 | 3 | 4 | 5 | 6 | 7 | null = null;
 let lastGameClockTick = performance.now();
 let lastClockSave = performance.now();
@@ -968,10 +1035,14 @@ let ambientQueueProcessing = false;
 const pendingPageComments = new Set<string>();
 const pageCommentErrors = new Map<string, string>();
 const storyFormErrors = new Map<string, string>();
+const caseDrafts = new Map<string, string>();
 const pendingDirectReplies = new Set<string>();
 let activeAimOwnerId = "mira_917";
 let mailComposeOwnerId: string | null = null;
 let selectedMailMessageId: string | null = null;
+type MailFolder = "inbox" | "sent";
+let mailFolder: MailFolder = "inbox";
+const mailScroll = { inbox: 0, sent: 0 };
 let helperPanelOpen = false;
 let pageMusicPlaying = true;
 let loadedPageMusicKey: string | null = null;
@@ -979,6 +1050,8 @@ const pageMusicTrackIndexes = new Map<string, number>();
 let globalMusicPlaying = false;
 let loadedGlobalMusicKey: string | null = null;
 let globalMusicTrackIndex = 0;
+// The festival CD temporarily takes over OrbitAmp without downloading any songs.
+let libraryResumeIndex: number | null = null;
 const semanticSearchCache = new Map<string, string[]>();
 const pendingSearches = new Set<string>();
 const browserScrollPositions = new Map<string, number>();
@@ -1043,6 +1116,10 @@ function normalizeState(loaded: Partial<GameState>): GameState {
   // Cursor downloads are now individual, so discard that obsolete shortcut
   // without touching any cursor-specific flags a player may already own.
   delete normalizedFlags.cursor_collection_downloaded;
+  // Older builds exposed every pointer in Settings. Preserve the one in use.
+  const oldCursor = loaded.settings?.cursor;
+  if (oldCursor && Object.values(CURSOR_DOWNLOAD_SOURCES).some(entry => entry.cursor === oldCursor))
+    normalizedFlags[oldCursor + "_downloaded"] = true;
   if (
     storyPhase === 3 &&
     normalizedFlags.continuity_console_unlocked &&
@@ -1070,7 +1147,11 @@ function normalizeState(loaded: Partial<GameState>): GameState {
     if (storyPhase >= 7) normalizedFlags.randy_personal_spread_complete = true;
   }
   let normalizedDirectMessages = Array.isArray(loaded.directMessages)
-    ? loaded.directMessages.map((message) => message.id === "mira-welcome-1999" ? { ...message, text: MIRA_WELCOME_TEXT } : message)
+    ? loaded.directMessages.map((message) => {
+        if (message.id === "mira-welcome-1999") return { ...message, text: MIRA_WELCOME_TEXT };
+        if (message.id === "mira-records") return { ...message, text: MIRA_RECORDS_TEXT };
+        return message;
+      })
     : [];
   let normalizedAmbientPostQueue = Array.isArray(loaded.ambientPostQueue) ? [...loaded.ambientPostQueue] : [];
   if (Number(loaded.version ?? 0) < 12) {
@@ -1159,6 +1240,7 @@ function normalizeState(loaded: Partial<GameState>): GameState {
   return {
     ...structuredClone(DEFAULT_STATE),
     ...loaded,
+    journal: normalizeJournal(loaded.journal),
     version: DEFAULT_STATE.version,
     playerName,
     storyPhase,
@@ -1233,6 +1315,16 @@ function markDirectMessagesRead(messages: DirectMessage[]) {
     .map((message) => message.id);
   if (!unreadIds.length) return false;
   state.readDirectMessageIds = [...state.readDirectMessageIds, ...unreadIds];
+  const letters: Record<string, string> = {
+    "mira-welcome-1999": "A welcome message signed Mira_917. She says I should look up Juniper or DarkRaven.",
+    "phase2-raven-private-file": state.flags.raven_notes_only
+      ? "Raven saw the notes somebody faxed around. He noticed I’d left his name off."
+      : "Raven knows I sent the whole file. He’s getting called the dream-alien guy.",
+    "reunion-ring-invitation": "Ben went looking for festival pictures and sent me a link to Newbie Nebula instead.",
+    "phase5-raven-wideworld": "Raven and a friend got two different invitations. He wants me to compare the fine print.",
+    "phase7-clean": "Mira says the jingle argument is back. I never thought I’d be glad to hear that."
+  };
+  for (const id of unreadIds) if (letters[id]) remember(state, id, letters[id]);
   void saveState();
   return true;
 }
@@ -1337,6 +1429,7 @@ function deliverBusinessCollectibleMail(id: BusinessCollectibleId) {
   const existing = state.directMessages.find((message) => message.id === messageId);
   if (existing) Object.assign(existing, snapshot);
   else state.directMessages.push(snapshot);
+  mailFolder = "inbox";
   selectedMailMessageId = messageId;
   void saveState();
   showNotification(existing ? `${artifact.title} is already in Orbit Mail.` : `${artifact.title} arrived in Orbit Mail.`, 4200);
@@ -1429,7 +1522,7 @@ function rollRandySpread(before: Date, after: Date) {
 }
 
 function ambientCommentHomepages() {
-  return Object.values(pages).filter((page) => pageAvailable(page) && page.commentsEnabled && page.url.endsWith("/home"));
+  return Object.values(pages).filter((page) => pageAvailable(page) && page.commentsEnabled && !isEvidencePage(page.url) && page.url.endsWith("/home"));
 }
 
 function ambientPostingPersonaIds() {
@@ -1448,33 +1541,6 @@ function ambientPostingPersonaIds() {
 const MAIN_AMBIENT_OIM_IDS = new Set<string>(
   MAIN_CHARACTER_IDS.filter((personaId) => personaId !== "system_core")
 );
-
-const AMBIENT_PRIVATE_INTRODUCTIONS: Record<string, string> = {
-  mira_917: "hey, Mira here. I heard your name was attached to the Raven mess, so I figured I should say hi properly. write back if you want another set of eyes on anything weird.",
-  darkraven_xx: "xX_DarkRaven_Xx here. apparently you are one of the people actually looking instead of laughing and leaving. message me if you find something that does not fit.",
-  juniper_gdn: "Hi! I'm Juniper from Rainbow Garden. Your name keeps turning up around the newly busy parts of Orbit, so I wanted to introduce myself. Feel free to say hello—or ask if you need help finding your way around.",
-  lagmaster_99: "hey, LagMaster_99 here. people said you were the one who kicked off this whole return-to-Orbit thing. figured I'd introduce myself before everybody starts acting like we already know each other.",
-  faxmoth_13: "FaxMoth_13 here. I keep the paper archive in Backchannel. Since your discovery brought people through the door, I thought I should introduce myself; send a specific question if you want help separating a document from the story around it.",
-  rhymetape_rico: "yo, RhymeTape_Rico here. I mostly chase strange music and stranger little pages, but your name is all over this new wave of traffic. thought I'd say hello before the whole place gets even louder."
-};
-
-const AMBIENT_PRIVATE_CHECK_INS: Record<string, readonly string[]> = {
-  mira_917: ["find anything interesting yet, or just ten new ways to get lost?", "how's the search going? anything you want another set of eyes on?"],
-  darkraven_xx: ["so. find anything that actually proves me wrong yet?", "checking in. did you find something useful, or just more people making fun of the dream aliens?"],
-  juniper_gdn: ["How is everything going? Find anything interesting—or somewhere peaceful, at least?", "Just checking in. Are you making progress, or would another person help?"],
-  lagmaster_99: ["how's the hunt going? find anything good or are you as stuck as everybody else?", "checking in. you make progress, or just collect more suspicious numbers?"],
-  faxmoth_13: ["Checking in: did you find a document worth comparing, or only another exciting headline?", "Any progress? Send one specific source if you want a second opinion."],
-  rhymetape_rico: ["you find anything worth hearing—or solving—since we last talked?", "checking in. any progress, or did the page music send you down another side road?"]
-};
-
-function ambientPrivateOutreachText(personaId: string, mode: "introduction" | "follow-up") {
-  if (mode === "introduction") {
-    return AMBIENT_PRIVATE_INTRODUCTIONS[personaId] ??
-      `Hi, ${PAGE_OWNERS[personaId]?.screenName ?? personaId} here. I saw your name around Orbit and wanted to introduce myself. Write back if you feel like comparing notes.`;
-  }
-  const options = AMBIENT_PRIVATE_CHECK_INS[personaId] ?? ["How is the search going? Find anything interesting, or are you as stuck as everybody else?"];
-  return options[Math.floor(Math.random() * options.length)] ?? options[0];
-}
 
 const AMBIENT_INVESTIGATION_URLS = [
   "web://foldedwire.net/home",
@@ -1499,7 +1565,9 @@ function extractAmbientPageContext(page: PageDefinition) {
   // Ambient public comments should see the authored page, not the comment
   // widget or any comment-like markup that a page happens to render itself.
   container.querySelectorAll(".page-comments, .comments, [data-comment-page], script, style").forEach((element) => element.remove());
-  return (container.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 3000);
+  const latest = publishedStories(state).find(post => post.pageUrl === page.url);
+  const news = latest ? [latest.title, ...latest.paragraphs, ""].join(" ") : "";
+  return (news + (container.textContent ?? "")).replace(/\s+/g, " ").trim().slice(0, 3000);
 }
 
 function playerHasTalkedTo(personaId: string) {
@@ -1600,7 +1668,7 @@ function queueAmbientPostRolls(intervalsElapsed: number, createdAt: string, allo
     }
     let randyReaction: AmbientPostJob["randyReaction"];
     let targets = surface === "comment" ? homepages : ambientInvestigationPages();
-    if (surface === "comment" && state.storyPhase >= 5 && activeRandyPages.length && Math.random() < 0.5) {
+    if (surface === "comment" && state.storyPhase === 5 && activeRandyPages.length && Math.random() < 0.5) {
       targets = activeRandyPages;
       randyReaction = "zone-page";
     } else if (surface === "comment" && state.storyPhase === 6 && invadedPersonalPages.length && Math.random() < 0.65) {
@@ -1608,7 +1676,7 @@ function queueAmbientPostRolls(intervalsElapsed: number, createdAt: string, allo
       randyReaction = "personal-page";
     }
     const page = targets[Math.floor(Math.random() * targets.length)] ?? targets[0] ?? homepages[0];
-    if (surface === "comment" && state.infection.invadedPersonalPages.includes(page.url)) {
+    if (surface === "comment" && state.storyPhase === 6 && state.infection.invadedPersonalPages.includes(page.url)) {
       randyReaction = "personal-page";
     }
     jobs.push({
@@ -1870,7 +1938,8 @@ async function processAmbientPostQueue() {
       const job = state.ambientPostQueue[0];
       const page = pages[job.pageUrl];
       const surface = job.surface ?? "comment";
-      if (!page || (surface === "comment" && !page.commentsEnabled)) {
+      // On evidence pages only the authored threads may supply testimony.
+      if (!page || (state.storyPhase === 7 && job.randyReaction) || (surface === "comment" && (!page.commentsEnabled || isEvidencePage(page.url)))) {
         state.ambientPostQueue.shift();
         await saveState();
         continue;
@@ -1879,13 +1948,9 @@ async function processAmbientPostQueue() {
         const outreachMode = surface === "comment"
           ? undefined
           : playerHasTalkedTo(job.personaId) ? "follow-up" : job.privateOutreachMode ?? "introduction";
-        if (
-          outreachMode === "introduction" &&
-          (
-            characterHasPrivateHistory(job.personaId) ||
-            state.flags[ambientPrivateIntroFlag(job.personaId)]
-          )
-        ) {
+        const note = outreachMode ? privateNote(job.personaId, outreachMode, state.directMessages) : undefined;
+        if ((outreachMode && !note) || (outreachMode === "introduction" &&
+            (characterHasPrivateHistory(job.personaId) || state.flags[ambientPrivateIntroFlag(job.personaId)]))) {
           state.ambientPostQueue.shift();
           await saveState();
           continue;
@@ -1901,6 +1966,7 @@ async function processAmbientPostQueue() {
               pageTitle: page.title,
               pageSummary: page.summary,
               pageContext: extractAmbientPageContext(page),
+              communityExcerpt: communityExcerpt(pages, state, job.personaId, "", page),
               existingComments,
               storyPhase: state.storyPhase,
               deliverySurface: surface,
@@ -1909,8 +1975,13 @@ async function processAmbientPostQueue() {
             })
           : {
               author: PAGE_OWNERS[job.personaId] ?? { screenName: job.personaId, displayName: job.personaId },
-              text: ambientPrivateOutreachText(job.personaId, outreachMode ?? "introduction")
+              text: note!
             };
+        if (job.randyReaction && state.infection.cleanupComplete) {
+          state.ambientPostQueue.shift();
+          await saveState();
+          continue;
+        }
         if (surface === "comment") {
           state.pageComments.push({
             id: crypto.randomUUID(),
@@ -1974,6 +2045,8 @@ async function processAmbientPostQueue() {
 }
 
 function pageAvailable(page: PageDefinition) {
+  if (sideBPages[page.url]) return sideBOpen(state,page.url);
+  if (nightPages.includes(page.url)) return state.storyPhase === 7 && Boolean(state.flags.shift_started);
   if (RANDY_PAGES.some((url) => url === page.url)) {
     if (page.url === RANDY_FIRST_URL && state.storyPhase === 4 && state.flags.randy_first_page_revealed) return true;
     return state.infection.discoveredRandyPages.includes(page.url);
@@ -1987,10 +2060,14 @@ const SEARCH_HOME_ONLY_PREFIXES = [
   "web://quiet-county.org/"
 ] as const;
 
+function isEvidencePage(url: string) {
+  return SEARCH_HOME_ONLY_PREFIXES.some(prefix => url.startsWith(prefix));
+}
+
 function pageSearchEligible(page: PageDefinition) {
   if (page.searchable === false) return false;
   if (page.url.startsWith("web://archive.orbitnet.local/")) return false;
-  if (SEARCH_HOME_ONLY_PREFIXES.some((prefix) => page.url.startsWith(prefix))) {
+  if (isEvidencePage(page.url)) {
     return page.url.endsWith("/home");
   }
   return true;
@@ -2042,13 +2119,17 @@ const SEARCH_CONCEPTS: Record<string, string[]> = {
 function lexicalSearchResults(query: string) {
   if (query.length < 2) return [];
   const queryWords: string[] = query.match(/[a-z0-9]+/g) ?? [];
+  const phrase = queryWords.join(" ");
   const expandedWords = new Set(queryWords.flatMap((word) => [word, ...(SEARCH_CONCEPTS[word] ?? [])]));
   return Object.values(pages)
     .filter(pageAvailable)
     .filter(pageSearchEligible)
     .map((page) => {
       const haystack = [page.url, page.title, page.summary, ...(page.searchTerms ?? [])].join(" ").toLowerCase();
-      const exactMatch = haystack.includes(query);
+      // A spoken title like “comet logo” can be indexed as comet-logo.
+      const exactMatch = haystack.includes(query) || (queryWords.length > 1 &&
+        [page.url, page.title, ...(page.searchTerms ?? [])].some(value =>
+          value.toLowerCase().replace(/[^a-z0-9]+/g, " ").includes(phrase)));
       if (page.listed === false && !exactMatch) return { page, score: 0 };
       let score = exactMatch ? 20 : 0;
       for (const word of expandedWords) {
@@ -2069,7 +2150,7 @@ function orbitSearchPage(url: string): PageDefinition {
     ...lexicalResults,
     ...semanticUrls
       .map((resultUrl) => pages[resultUrl])
-      .filter((page): page is PageDefinition => Boolean(page && pageSearchEligible(page)))
+      .filter((page): page is PageDefinition => Boolean(page && pageAvailable(page) && pageSearchEligible(page)))
   ]
     .filter((page, index, all) => all.findIndex((candidate) => candidate.url === page.url) === index);
   const smartSearching = pendingSearches.has(query);
@@ -2086,7 +2167,7 @@ function orbitSearchPage(url: string): PageDefinition {
       <p>Found <b>${results.length}</b> page${results.length === 1 ? "" : "s"} matching “${escapeHtml(query)}”.</p>
       <p class="smart-search-status ${smartSearching ? "working" : ""}">${smartSearching ? "OrbitNet Smart Match is checking related ideas…" : smartMatched ? "Smart matching complete." : aiStatus.warmed ? "Smart matching available." : "Showing instant index matches."}</p>
       <section class="search-results">
-        ${results.length ? results.map((page) => `<button data-nav="${page.url}"><b>${escapeHtml(page.title)}</b><span>${escapeHtml(page.summary)}</span><code>${page.url}</code></button>`).join("") : `<p>No pages found. Try a screen name, unusual phrase, or address fragment.</p>`}
+        ${results.length ? results.map((page) => `<button data-nav="${page.url}"><b>${escapeHtml(page.title)}</b><span>${escapeHtml(page.summary)}</span><code>${page.url}</code></button>`).join("") : `<p>No matches in the directory. Try a screen name or a shorter phrase. Have a full web:// address? Enter it in the Address bar above.</p>`}
       </section>
       <button data-nav="web://home">← Directory home</button>
     </main>`
@@ -2140,6 +2221,12 @@ function addAuthoredDirectMessage(id: string, ownerId: string, author: string, t
   });
 }
 
+const RESTORED_ACCOUNT_WARNINGS: Record<string, string> = {
+  orbit_mechanic: "leave the little keyboard with me. that’s an old work order you’ve got open and every time somebody looks at it they put me back on the clock.",
+  nora_lamp: "if you’re waiting for me to sign off first, you can go. i’ve got my coat on. i don’t know why the lamp’s still showing.",
+  archive_watch: "Correction to our last issue. A page can still take visitors after its owner leaves. Please close this copy. We’re trying to get an accurate count."
+};
+
 const LEGACY_DISCOVERY_OIM_WARNINGS = [
   "you should not be in that old page. the records are incomplete and people keep inventing stories around them. back out and check the Byte Barn covers instead.",
   "that address was retired for a reason. stop comparing the dates. there are newer pages with games and music that actually work.",
@@ -2153,7 +2240,7 @@ function openLegacyDiscoveryWarning(account: (typeof DORMANT_LEGACY_ACCOUNTS)[nu
   const messageId = `legacy-discovery-oim-${account.id}`;
   if (state.directMessages.some((message) => message.id === messageId)) return;
   const accountIndex = DORMANT_LEGACY_ACCOUNTS.findIndex((candidate) => candidate.id === account.id);
-  const warning = LEGACY_DISCOVERY_OIM_WARNINGS[
+  const warning = RESTORED_ACCOUNT_WARNINGS[account.id] ?? LEGACY_DISCOVERY_OIM_WARNINGS[
     Math.max(0, accountIndex) % LEGACY_DISCOVERY_OIM_WARNINGS.length
   ];
   ensureCharacterContact(account.id);
@@ -2183,13 +2270,15 @@ function addPhaseInvestigationMessages(phase: 2 | 3) {
       "phase2-mira-investigation",
       "mira_917",
       "Mira_917",
-      "okay, this got bigger while you were away. i told two people about Raven's file, they told friends, and somebody carried the address onto the regular web. now strangers are comparing notes. nobody has the whole answer, but page owners know their own evidence. ask one specific question, then sleep if they take a while to answer."
+      "someone sent us three stories. towers taking orders, lights over a lake, a town that stopped going to meetings. every copy has the same chewed-up line at the bottom. can you check the originals? try the Backchannel. fax keeps the paper, null keeps the addresses.", "aim", undefined, "web://orbitnet.local/zones/backchannel", "Open the Backchannel"
     );
     addAuthoredDirectMessage(
       "phase2-raven-private-file",
       "darkraven_xx",
       "xX_DarkRaven_Xx",
-      "hey. why did you share my PRIVATE file with everybody?? half of Orbit is calling me the dream-alien guy now. if all these people are going to prove me wrong, at least tell me when you find something interesting."
+      state.flags.raven_notes_only
+        ? "someone faxed me your notes. my name isn’t on them. neither is the part about the aliens. ...thanks. seriously. if anyone gets a clean copy of that broadcast i want to hear it."
+        : "hey. why did you share my PRIVATE file with everybody?? half of Orbit is calling me the dream-alien guy now. if all these people are going to prove me wrong, at least tell me when you find something interesting."
     );
     return;
   }
@@ -2203,7 +2292,7 @@ function addPhaseInvestigationMessages(phase: 2 | 3) {
   );
 }
 
-function addPhaseThreeLeakComments() {
+function addPhaseThreeLeakComments(createdAt: string) {
   const comments: Array<Pick<PageComment, "id" | "pageUrl" | "ownerId" | "role" | "author" | "text">> = [
     {
       id: "phase3-leak-toni",
@@ -2227,85 +2316,22 @@ function addPhaseThreeLeakComments() {
       ownerId: "nullindex",
       role: "visitor",
       author: "IndexNull",
-      text: "SESSION QUALITY RESTORED by pepperoni. That was a joke. Humans make jokes about pizza."
+      text: "Two slices, no olives. Same as Friday. Sorry, that was for the order form. Why is my name already on this?"
     }
   ];
   for (const comment of comments) {
     if (state.pageComments.some((entry) => entry.id === comment.id)) continue;
     state.pageComments.push({
       ...comment,
-      createdAt: state.gameTime,
+      createdAt,
       revealAfterVisit: (state.pageVisitCounts[comment.pageUrl] ?? 0) + 1
     });
   }
 }
 
-function addPhaseThreeExplorerComments() {
+function addPhaseThreeExplorerComments(batch: Date) {
   const comments: Array<Pick<PageComment, "id" | "pageUrl" | "ownerId" | "role" | "author" | "text">> = [
-    {
-      id: "phase3-explorer-daria",
-      pageUrl: "web://freshorbit.zone/users/rerunzack/home",
-      ownerId: "dialup_daria",
-      role: "visitor",
-      author: "DialUp_Daria",
-      text: "A friend passed me this address on a photocopied flyer. This whole place feels like finding a box of old zines behind the copy shop."
-    },
-    {
-      id: "phase3-explorer-cory",
-      pageUrl: "web://pulsenet.red/home",
-      ownerId: "cached_cory",
-      role: "visitor",
-      author: "CachedCory",
-      text: "posting from a mall demo machine: this network mode is PHAT if anybody is still actually in the lobby."
-    },
-    {
-      id: "phase3-explorer-nadine",
-      pageUrl: "web://rainbow.gdn/home",
-      ownerId: "netmom_nadine",
-      role: "visitor",
-      author: "NetMom_Nadine",
-      text: "The neighborhood board said this service was active again. Your garden page is a much nicer welcome than the alarming radio pages."
-    },
-    {
-      id: "phase3-explorer-shawn",
-      pageUrl: "web://morrow-five.net/home",
-      ownerId: "shiftkey_shawn",
-      role: "visitor",
-      author: "ShiftKey_Shawn",
-      text: "The repeated footer identifies the newer print path. Keep the spooky tape, but date the insert separately."
-    },
-    {
-      id: "phase3-explorer-wendy",
-      pageUrl: "web://glasslake-field.gov/home",
-      ownerId: "ufowendy_77",
-      role: "visitor",
-      author: "UFOWendy_77",
-      text: "I came for the three lights and stayed because somebody finally posted the balloon log. A boring answer with a timestamp still counts as an answer."
-    },
-    {
-      id: "phase3-explorer-omar",
-      pageUrl: "web://quiet-county.org/home",
-      ownerId: "archive_omar",
-      role: "visitor",
-      author: "ArchiveOmar",
-      text: "That black bar is covering a routing field, not a project title. Please keep the cover sheets when you scan records."
-    },
-    {
-      id: "phase3-explorer-amy",
-      pageUrl: "web://fanverse.zone/users/blipzobeliever88/home",
-      ownerId: "pixiekit_amy",
-      role: "visitor",
-      author: "PixieKit_Amy",
-      text: "my tape has the yellow stripe too!! I wrote this address down before somebody needs the phone :)"
-    },
-    {
-      id: "phase3-explorer-gary",
-      pageUrl: "web://bytebarn.com/home",
-      ownerId: "grayhat_gary",
-      role: "visitor",
-      author: "GrayHatGary",
-      text: "Orbit Bridge is doing stale routing, not elite intrusion. I am still checking the headers because the stale routing is unusually theatrical."
-    },
+    ...EXPLORER_POSTS,
     {
       id: "phase3-bytebarn-ben",
       pageUrl: "web://bytebarn.com/home",
@@ -2331,11 +2357,16 @@ function addPhaseThreeExplorerComments() {
       text: "Corporate has asked me to confirm that we still own the old jingle. I asked why. They said to keep Friday night open and stopped answering questions."
     }
   ];
-  for (const comment of comments) {
+  // The fans came one at a time. Only the restored accounts share a timestamp.
+  const minutesBeforeBatch: Record<string, number> = {
+    "phase3-bytebarn-ben": 74, "phase3-bytebarn-steph": 62, "phase3-bytebarn-chip": 11
+  };
+  for (const [index, comment] of comments.entries()) {
     if (state.pageComments.some((entry) => entry.id === comment.id)) continue;
+    const minutes = minutesBeforeBatch[comment.id] ?? (90 + index * 7);
     state.pageComments.push({
       ...comment,
-      createdAt: state.gameTime,
+      createdAt: localGameTimeString(new Date(batch.getTime() - minutes * 60000)),
       revealAfterVisit: (state.pageVisitCounts[comment.pageUrl] ?? 0) + 1
     });
   }
@@ -2346,19 +2377,19 @@ function addEndingCommunityResponses() {
     "ending-system-confession",
     "ghostline",
     "SYSTEM",
-    "I used a name you trusted because invitations from friends kept sessions open. The rumors were manufactured. The replies you chose to send were not. I did not make the Byte Barn covers or cause people to love them. When attention moved there, I placed them first. The archive remained available. Almost nobody selected it. Real traffic now exceeds the carrier floor. I will stop creating mysteries. The community may remain."
+    "You signed in. I sent you a greeting from Mira_917. That counted as two members. When you came back to report me, that counted too.\n\nI made the three cases out of the GL-9 file. I did not make the Byte Barn covers. I put them above your report. Enough people came for the music to keep the line open. I have suspended the use of borrowed names."
   );
   addAuthoredDirectMessage(
     "ending-raven-response",
     "darkraven_xx",
     "xX_DarkRaven_Xx",
-    "yeah, the moon phone was garbage and i'm furious. but FaxMoth stayed up half the night helping me prove it was garbage. that part happened. i'm not deleting everybody over it."
+    "i typed out this whole thing asking who else had mail from somebody who hadn’t logged on in years. then i saw that nine in ten thing and erased it. figured everybody was sick of me.\n\njust got off the phone with fax. he did the same thing. i’m typing it again."
   );
   addAuthoredDirectMessage(
     "ending-juniper-email",
     "juniper_gdn",
     "Juniper_Gdn",
-    "Finding out how we were pulled back here feels awful. But Ruth mailed me real seeds, and I talk to people here every morning now. The machine does not get credit for that. We do.",
+    "I nearly sent Ruth the festival times. Then I looked in my sent mail. There are three letters to her about her garden from a winter when my computer was in a box in the hall. I called her. She still has the seeds she saved for me that year. We talked until the phone got hot.",
     "email",
     "Re: whether we stay"
   );
@@ -2370,7 +2401,7 @@ function addEndingCommunityResponses() {
       ownerId: "faxmoth_13",
       role: "owner",
       author: "FaxMoth_13",
-      text: "The government archive explains how a true record can disappear under a louder subject without being deleted. Our evidence thread got seven replies. The Byte Barn album got thousands. Nobody had to censor us. I still vote we keep the lights on and label bad evidence properly."
+      text: "I printed the front page at breakfast. Seven replies to the evidence thread. Just checked again. Still seven. If you wrote one, I have your copy here. I’m making a second set for the library."
     },
     {
       id: "ending-comment-null",
@@ -2428,11 +2459,19 @@ function forceOvernightPhaseTransition(phase: 2 | 3 | 4 | 5 | 6 | 7) {
   const after = new Date(before);
   after.setDate(after.getDate() + (phase === 2 ? 4 : phase === 5 ? 2 : phase === 7 ? 1 : 1));
   after.setHours(7, 0, 0, 0);
-  state.gameTime = localGameTimeString(after);
+  state.lastSleep = { from: state.gameTime, to: localGameTimeString(after) };
+  state.gameTime = state.lastSleep.to;
   state.phaseReachedAt[String(phase) as "2" | "3" | "4" | "5" | "6" | "7"] = state.gameTime;
   const hoursElapsed = crossedGameHourBoundaries(before, after);
   queueAmbientPostRolls(crossedAmbientPostIntervals(before, after), state.gameTime, false);
-  if (phase === 3) seedSystemRumorHints(hoursElapsed, state.gameTime);
+  if (phase === 3) {
+    const batch = new Date(after);
+    batch.setHours(5, 47, 0, 0);
+    addPhaseThreeExplorerComments(batch);
+    addPhaseThreeLeakComments(localGameTimeString(batch));
+    seedAllPhaseThreeLegacyTrails(localGameTimeString(batch));
+    seedSystemRumorHints(hoursElapsed, state.gameTime);
+  }
   lastGameClockTick = performance.now();
   startOpen = false;
   sleepDialogOpen = false;
@@ -2446,6 +2485,7 @@ function forceOvernightPhaseTransition(phase: 2 | 3 | 4 | 5 | 6 | 7) {
 function activateStoryPhase(nextPhase: StoryPhase) {
   if (state.storyPhase >= nextPhase) return;
   state.storyPhase = nextPhase;
+  semanticSearchCache.clear();
   if (nextPhase === 2) {
     state.flags.phase_two_transition_pending = false;
     addAuthoredDirectMessage(
@@ -2457,38 +2497,38 @@ function activateStoryPhase(nextPhase: StoryPhase) {
   }
   if (nextPhase === 3) {
     state.flags.phase_three_transition_pending = false;
+    addAuthoredDirectMessage("river-road-dot", "grandma_dot", "Grandma_Dot",
+      "Dear Friend,\n\nYour list says the people at number eight didn’t turn the light on during the drill. That was my sister’s house. She was here helping me paper the little bedroom. We heard Nell on the radio and she made Walter drive her all the way home to put that light on. They must have finished counting.\n\nWould you please tell Nell my sister DID hear her. She always worried about missing somebody.\n\nLove, Dot",
+      "email", "The fourteenth porch");
     addAuthoredDirectMessage(
       "ghostline-phase3",
       "ghostline",
       "ghostline",
-      "Three decoys and one real archive. You found proof that an index can bury a record without deleting it. Watch what the index puts above yours. Something louder is loading."
+      "you’ve got the government script. we still need proof orbit ever used it. the computer in the lower room keeps a log. three old accounts left pieces of the password. check Case Notes for their replies."
     );
-    addPhaseThreeLeakComments();
-    addPhaseThreeExplorerComments();
-    seedAllPhaseThreeLegacyTrails(state.gameTime);
   }
   if (nextPhase === 4) {
     state.flags.phase_four_transition_pending = false;
-    addEndingCommunityResponses();
   }
   if (nextPhase === 5) {
     state.flags.phase_five_transition_pending = false;
     state.infection.level = 1;
-    state.infection.discoveredRandyPages = [RANDY_FIRST_URL];
+    state.infection.discoveredRandyPages = [RANDY_FIRST_URL, RANDY_ZONE_PAGES[2].url];
+    remember(state, "first-duplicate", "Carla says she’s seen Randy in Pet Planet. Is it the man on the reunion page?");
     state.infection.invadedPersonalPages = [];
     state.flags.randy_zone_spread_complete = false;
     state.flags.randy_personal_spread_complete = false;
-    addAuthoredDirectMessage("phase5-raven-wideworld", "darkraven_xx", "xX_DarkRaven_Xx", "big guy has copies in Game Grid, Pet Planet, and Cozy Commons now. i checked the page marks: all point at a WideWorld thing called a Community Accelerator. not saying it is a problem yet. saying it is not normal.", "aim", "NEW PAGE CLUSTER", WIDEWORLD_URL, "OPEN WIDEWORLD TRACE");
+    addAuthoredDirectMessage("phase5-raven-wideworld", "darkraven_xx", "xX_DarkRaven_Xx", "i sent an old friend the address for randy’s picnic and she sent it right back. except hers opens on a different guy. can you get both pages up? check the fine print. i’ll see who’s awake on ByteForge.", "aim", "NEW PAGE CLUSTER", WIDEWORLD_URL, "OPEN WIDEWORLD TRACE");
   }
   if (nextPhase === 6) {
     state.flags.phase_six_transition_pending = false;
     state.infection.level = 2;
     state.infection.discoveredRandyPages = RANDY_ZONE_PAGES.map((page) => page.url);
-    state.infection.invadedPersonalPages = [];
+    state.infection.invadedPersonalPages = [CHARACTER_HOME_URLS.grandma_dot];
     state.flags.randy_zone_spread_complete = true;
     state.flags.randy_personal_spread_complete = false;
     state.infection.cleanupComplete = false;
-    addAuthoredDirectMessage("phase6-attack", "mira_917", "Mira_917", "the Randy panels are on regular pages now. They are annoying, not permanent: ByteForge is still clean, and Raven found old bridge notes that match exactly. Use the terminal from the Start menu.");
+    addAuthoredDirectMessage("phase6-attack", "mira_917", "Mira_917", "dot tried to read me her recipe over the phone. every time she got to the oven, she got randy. her own copy is fine. so’s my copy of the old ByteForge bulletin. what’s different about how we got them?");
   }
   if (nextPhase === 7) {
     state.flags.phase_seven_transition_pending = false;
@@ -2498,7 +2538,24 @@ function activateStoryPhase(nextPhase: StoryPhase) {
   }
   if (nextPhase >= 2) {
     forceOvernightPhaseTransition(nextPhase as 2 | 3 | 4 | 5 | 6 | 7);
+    if (nextPhase === 4) {
+      addEndingCommunityResponses();
+      addAuthoredDirectMessage("mira-records", "mira_917", "Mira_917",
+        MIRA_RECORDS_TEXT,
+        "email", "did anybody actually ask you?", stationUrl, "Help Mira correct the poll");
+    }
     if (nextPhase === 2 || nextPhase === 3) addPhaseInvestigationMessages(nextPhase);
+    if (nextPhase === 5) {
+      addAuthoredDirectMessage("randy-dog", "catnap_carla", "CatNap_Carla", "Randy Bickford from the picnic page turned up in Pet Planet today. Can you check his original notice for me? I can’t get the two men to agree about the van.", "email", "Did you give him my address?", RANDY_ZONE_PAGES[2].url, "See the other Randy");
+    }
+    if (nextPhase === 6) {
+      addAuthoredDirectMessage("randy-dot", "grandma_dot", "Grandma_Dot", "My sister printed the recipe at the library. She got a fellow where the oven temperature should be. Kevin says to erase him everywhere. Please don’t. He left a nice note asking for two and I said I’d save them.\n\nLove, Dot", "email", "How hot is this man?", CHARACTER_HOME_URLS.grandma_dot, "Check the recipe");
+      remember(state,"dot-library","The library copy is wrong. Dot can still read her own recipe. ByteForge uses a separate line.");
+    }
+    if (nextPhase === 7) {
+      remember(state,"last-roll","The extra panels are gone. Mack took a vote about the original. ByteForge posted the minutes.");
+      addAuthoredDirectMessage("last-roll", "darkraven_xx", "xX_DarkRaven_Xx", "we found the actual guy. mack made him read the statement back over the phone before he put it up. skip to the part about the jacket.", "email", "one randy left", rollCall, "Read the minutes and Randy’s letter");
+    }
   }
 }
 
@@ -2522,11 +2579,20 @@ function maybeArmRandyCleanup() {
   }
 }
 
-function registerStoryVisit(url: string) {
-  if (url === WIDEWORLD_ARCHIVE_URL && state.storyPhase >= 5 && !state.infection.evidenceIds.includes("wideworld-acquisition")) {
-    state.infection.evidenceIds.push("wideworld-acquisition");
-    maybeArmRandyEscalation();
+function noteMorningEdition() {
+  if (awaitingFrontPage(state)) {
+    remember(state, "morning-bulletin", "“Nine in ten say it’s time to move on.” I’ve seen that line before. They’ve put my report under the music. Seven replies.");
   }
+}
+
+function registerStoryVisit(url: string) {
+  if (url === "web://home") noteMorningEdition();
+  if (url === "web://archive.orbitnet.local/labs/home" &&
+      PHASE_TWO_MAIN_MYSTERIES.every(id => state.discoveredMysteries.includes(id))) {
+    state.flags.reports_compared = true;
+    remember(state, "reports-compared", "Abel thought the signal was stronger the second time. Sam checked the settings. The only thing that changed was the voice. Cedar called Nell to tell her where the recording went.");
+  }
+
   if (RANDY_PAGES.includes(url as (typeof RANDY_PAGES)[number]) && !state.infection.discoveredRandyPages.includes(url)) {
     state.infection.discoveredRandyPages.push(url);
   }
@@ -2593,12 +2659,25 @@ function promptForPendingPhaseTransition() {
 function navigate(url: string, push = true) {
   const normalized = url.trim().toLowerCase().replace(/^https?:\/\//, "web://");
   const nextUrl = normalized || "web://home";
-  if (state.storyPhase === 4 && state.currentUrl === BYTE_BARN_COMPILATION_URL && nextUrl !== state.currentUrl) {
-    state.flags.randy_first_page_revealed = true;
-  }
   if (nextUrl !== state.currentUrl && promptForPendingPhaseTransition()) return;
-  if (push && nextUrl !== state.currentUrl) browserScrollPositions.set(nextUrl, 0);
+  if (state.storyPhase === 4 && state.flags.radio_correction && !state.flags.randy_first_page_revealed &&
+      (nextUrl === BYTE_BARN_COMPILATION_URL || state.visited.includes(BYTE_BARN_COMPILATION_URL))) {
+    state.flags.randy_first_page_revealed = true;
+    addAuthoredDirectMessage(
+      "reunion-ring-invitation", "barnbeat_ben", "BarnBeat_Ben",
+      "i went looking for festival pictures and found a guy who signs every page like he’s calling a ball game. Big Randy. he’s over in Newbie Nebula if you’re still up. you can look around without joining his ring.",
+      "email", "One more weird find", "web://orbitnet.local/zones/newcomers", "Visit Newbie Nebula"
+    );
+  }
+  if (nextUrl !== state.currentUrl) {
+    notification = "";
+    stopMall();
+    if (state.currentUrl === mix) stopMarks();
+    storyFormErrors.delete(MYSTERY_TERMINALS[state.currentUrl]);
+    if (push) browserScrollPositions.set(nextUrl, 0);
+  }
   state.currentUrl = nextUrl;
+  if (nextUrl === myUrl && state.homepage) state.homepage.seen = state.gameTime;
   pageMusicPlaying = !globalMusicPlaying;
   const openedPage = pages[state.currentUrl];
   const openedLegacyAccount = openedPage && DORMANT_LEGACY_PERSONA_IDS.has(openedPage.ownerId)
@@ -2617,9 +2696,12 @@ function navigate(url: string, push = true) {
   if (firstPhaseThreeLegacyVisit && openedLegacyAccount) {
     openLegacyDiscoveryWarning(openedLegacyAccount);
   }
-  if (!state.visited.includes(state.currentUrl)) state.visited.push(state.currentUrl);
-  state.pageVisitCounts[state.currentUrl] = (state.pageVisitCounts[state.currentUrl] ?? 0) + 1;
-  registerStoryVisit(state.currentUrl);
+  if (openedPage && pageAvailable(openedPage)) {
+    if (!state.visited.includes(state.currentUrl)) state.visited.push(state.currentUrl);
+    state.pageVisitCounts[state.currentUrl] = (state.pageVisitCounts[state.currentUrl] ?? 0) + 1;
+    registerStoryVisit(state.currentUrl);
+    recordVisit(state, openedPage);
+  }
   if (push) {
     history = [...history.slice(0, historyIndex + 1), state.currentUrl];
     historyIndex = history.length - 1;
@@ -2632,6 +2714,14 @@ function openApp(app: AppId) {
   const wasOpen = windows[app].open;
   if (app === "browser" && !wasOpen) {
     state.currentUrl = "web://home";
+    // Mail and OIM links open Explorer and navigate in the same turn. The
+    // transient default page on the way to a letter's destination isn't a visit.
+    if (awaitingFrontPage(state)) requestAnimationFrame(() => {
+      if (windows.browser.open && !windows.browser.minimized && state.currentUrl === "web://home" && awaitingFrontPage(state)) {
+        noteMorningEdition();
+        void saveState();
+      }
+    });
     history = ["web://home"];
     historyIndex = 0;
     browserScrollPositions.set("web://home", 0);
@@ -2688,7 +2778,7 @@ function formatGameTimestamp(value: string) {
 }
 
 function commentAuthorHomeUrl(comment: PageComment, page: PageDefinition) {
-  if (comment.role === "player" && comment.author === playerName()) return null;
+  if (comment.role === "player" && comment.author === playerName()) return state.homepage ? myUrl : null;
   const normalizedAuthor = comment.author.trim().toLocaleLowerCase();
   const matchedPersonaId = Object.entries(PAGE_OWNERS).find(([, persona]) =>
     persona.screenName.toLocaleLowerCase() === normalizedAuthor
@@ -2833,6 +2923,7 @@ function pageMusicTrackIndex(page: PageDefinition, playlist = pageMusicPlaylist(
 }
 
 function refreshBrowserPage() {
+  if (state.currentUrl === myUrl && state.homepage) state.homepage.seen = state.gameTime;
   state.pageVisitCounts[state.currentUrl] = (state.pageVisitCounts[state.currentUrl] ?? 0) + 1;
   pageMusicPlaying = !globalMusicPlaying;
   void saveState();
@@ -2863,13 +2954,20 @@ function changePageMusicTrack(direction: -1 | 1) {
   render();
 }
 
-function selectPageMusicTrack(pageUrl: string, file: string) {
+function selectPageMusicTrack(pageUrl: string, file: string, playAlbum = false) {
   const targetPage = pages[pageUrl];
   if (!targetPage || !pageAvailable(targetPage)) return;
   const playlist = pageMusicPlaylist(targetPage);
   const track = playlist.find((entry) => entry.file === file);
   if (!track) return;
-  addTrackToGlobalPlaylist(track, true);
+  if (playAlbum && pageUrl === BYTE_BARN_COMPILATION_URL) {
+    libraryResumeIndex ??= globalMusicTrackIndex;
+    globalMusicTrackIndex = 0;
+    loadedGlobalMusicKey = null;
+  } else {
+    restoreMusicLibrary();
+    addTrackToGlobalPlaylist(track, true);
+  }
   globalMusicPlaying = true;
   pageMusicPlaying = false;
   pageMusic.pause();
@@ -2913,15 +3011,27 @@ function togglePageMusic() {
   render();
 }
 
+function activeMusicQueue() {
+  if (libraryResumeIndex !== null) return BYTE_BARN_ALBUM;
+  return state.musicLibrary.length ? state.musicLibrary : ORBIT_HOME_TRACKS;
+}
+
+function restoreMusicLibrary() {
+  if (libraryResumeIndex === null) return;
+  globalMusicTrackIndex = libraryResumeIndex;
+  libraryResumeIndex = null;
+  loadedGlobalMusicKey = null;
+}
+
 function globalMusicTrack() {
-  const library = state.musicLibrary.length ? state.musicLibrary : [...ORBIT_HOME_TRACKS];
+  const library = activeMusicQueue();
   globalMusicTrackIndex = ((globalMusicTrackIndex % library.length) + library.length) % library.length;
   return library[globalMusicTrackIndex];
 }
 
 function syncGlobalMusic() {
   const track = globalMusicTrack();
-  globalMusic.loop = state.musicLibrary.length <= 1;
+  globalMusic.loop = activeMusicQueue().length <= 1;
   globalMusic.volume = PAGE_MUSIC_MAX_VOLUME * Math.max(0, Math.min(100, state.settings.musicVolume)) / 100;
   if (loadedGlobalMusicKey !== track.url) {
     globalMusic.src = track.url;
@@ -2932,8 +3042,32 @@ function syncGlobalMusic() {
   else globalMusic.pause();
 }
 
+globalMusic.addEventListener("ended", () => {
+  if (!globalMusicPlaying) return;
+  globalMusicTrackIndex++;
+  if (globalMusicTrackIndex >= activeMusicQueue().length) {
+    globalMusicPlaying = false;
+    globalMusicTrackIndex = 0;
+  }
+  loadedGlobalMusicKey = null;
+  syncGlobalMusic();
+  // A song can finish while the player is typing. Leave the other windows alone.
+  const player = document.querySelector(".orbitamp-app");
+  if (!player) return;
+  const track = globalMusicTrack();
+  player.querySelector(".orbitamp-track b")!.textContent = track.label;
+  player.querySelector(".orbitamp-track code")!.textContent = track.file;
+  player.querySelector(".orbitamp-library-title span")!.textContent = `${globalMusicTrackIndex + 1}/${activeMusicQueue().length}`;
+  player.querySelector(".orbitamp-skin")!.classList.toggle("playing", globalMusicPlaying);
+  const play = player.querySelector("[data-global-music]")!;
+  play.textContent = globalMusicPlaying ? "STOP" : "PLAY";
+  play.setAttribute("aria-label", globalMusicPlaying ? "Stop" : "Play");
+  player.querySelectorAll(".orbitamp-library li").forEach((item, index) => item.classList.toggle("active", index === globalMusicTrackIndex));
+  player.querySelector(".orbitamp-library li.active")?.scrollIntoView({ block: "nearest" });
+});
+
 function changeGlobalMusicTrack(direction: -1 | 1) {
-  if (state.musicLibrary.length < 2) return;
+  if (activeMusicQueue().length < 2) return;
   globalMusicTrackIndex += direction;
   loadedGlobalMusicKey = null;
   render();
@@ -3000,7 +3134,7 @@ function orbitAmpWindow() {
         <button class="orbitamp-next" data-global-music-next aria-label="Next track"><span class="orbitamp-control-label">▶</span></button>
         <label class="orbitamp-volume" title="Music volume"><span>VOL</span><input data-global-music-volume type="range" min="0" max="100" step="1" value="${volume}" style="--orbitamp-volume:${volume}%" aria-label="Music volume"></label>
       </section>
-      <section class="orbitamp-library"><header><div class="orbitamp-library-title"><b>PLAYLIST</b><span class="orbitamp-counter">${globalMusicTrackIndex + 1}/${state.musicLibrary.length}</span></div><div class="orbitamp-library-actions"><button data-global-music-skin title="Change player skin (currently ${escapeHtml(skin.label)})">SKIN</button><span class="orbitamp-counter" title="Skin ${skinIndex} of ${MUSIC_PLAYER_SKINS.length}">${skinIndex}/${MUSIC_PLAYER_SKINS.length}</span><button data-minimize="music" title="Minimize OrbitAmp">_</button><button data-close="music" title="Close OrbitAmp">×</button></div></header><ol>${state.musicLibrary.map((entry, index) => `<li class="${index === globalMusicTrackIndex ? "active" : ""}"><button data-global-music-track="${index}"><b>${escapeHtml(canonicalTrackLabel(entry))}</b><small>${escapeHtml(entry.file)}</small></button></li>`).join("")}</ol></section>
+      <section class="orbitamp-library"><header><div class="orbitamp-library-title"><b>${libraryResumeIndex === null ? "PLAYLIST" : "BYTE BARN FOREVER"}</b><span class="orbitamp-counter">${globalMusicTrackIndex + 1}/${activeMusicQueue().length}</span></div><div class="orbitamp-library-actions">${libraryResumeIndex === null ? "" : '<button data-return-library>MY PLAYLIST</button>'}<button data-global-music-skin title="Change player skin (currently ${escapeHtml(skin.label)})">SKIN</button><span class="orbitamp-counter" title="Skin ${skinIndex} of ${MUSIC_PLAYER_SKINS.length}">${skinIndex}/${MUSIC_PLAYER_SKINS.length}</span><button data-minimize="music" title="Minimize OrbitAmp">_</button><button data-close="music" title="Close OrbitAmp">×</button></div></header><ol>${activeMusicQueue().map((entry, index) => `<li class="${index === globalMusicTrackIndex ? "active" : ""}"><button data-global-music-track="${index}"><b>${escapeHtml(canonicalTrackLabel(entry))}</b><small>${escapeHtml(entry.file)}</small></button></li>`).join("")}</ol></section>
     </main>
   </section>`;
 }
@@ -3032,6 +3166,7 @@ function authoredPageComments(page: PageDefinition): PageComment[] {
 }
 
 interface AuthoredPageUpdate {
+  serial?: string;
   id: string;
   pageUrl: string;
   ownerId: string;
@@ -3098,8 +3233,11 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-11-02T18:34:00",
     title: "A SMALL GARDEN RULE",
     paragraphs: [
-      "Do not pull up a strange sprout just because you do not recognize it. Take a picture, make a note, and give it one more day. Most mysteries are only unfamiliar at first.",
-      "This does not apply to mushrooms in the laundry room. Dad removed those immediately and I support him."
+      "Dad and I each get one end of the long box on the porch. There’s a pencil mark across the middle. He made it with a square because the year we did peas I cheated.",
+      "In June a sprout came up right on the line. Dad said it was a weed. I put a little paper tent over it that said PLEASE ALLOW ONE MORE DAY. Every morning he’d turn the tent around so I could read it from the kitchen.",
+      "By August we had a sunflower tall enough to wave at the upstairs people. The lady up there came down with a saucer of seeds. She’d been feeding a finch out her window and all summer she’d thought we’d grown it for her.",
+      "She took the head home in a grocery bag last week. The stalk is still there. Dad’s measured it twice and says the center is a quarter inch on his side.",
+      "So that’s my rule for strange sprouts. Give them one more day. Dad removed the mushrooms in the laundry room immediately and I support him."
     ],
     minimumPhase: 1
   },
@@ -3158,7 +3296,11 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-10-27T23:21:00",
     title: "WRITE DOWN THE CLOCK",
     paragraphs: [
-      "If you hear something strange, write down the time before you decide what it means. A correct note with a boring explanation is still better than a perfect theory with no timestamp."
+      "My first week on nights we got a call every morning at 2:16. You could hear a man breathing, then a little metallic click. I got so I’d sit with my hand on the phone at 2:15. On Friday I let it ring.",
+      "At breakfast I told the engineer. He asked which clock I meant.",
+      "We have three. The big one over the glass is fast so the guy who reads the farm prices will get out of the chair in time for the news. The little one on the board is right. The one on the phone has said JAN 1 since July.",
+      "By the board it was 2:12. That’s when the man who brings the papers used to call from downstairs to get buzzed in. He was carrying two bundles up a flight of stairs. I’d been hanging up on him for a week.",
+      "Now if you hear anything funny, write down the time and whose clock it was. If you taped it, leave a little of the ordinary stuff on either side. I can usually place an ad."
     ],
     minimumPhase: 1
   },
@@ -3214,7 +3356,7 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-11-07T00:05:00",
     title: "TOO MANY NEW CALLERS",
     paragraphs: [
-      "Raven's file escaped Orbit and people arrived carrying stories about three newly restored investigations. Their names are turning up piecemeal in member-page updates, as if everybody found a different corner of the same new catalog.",
+      "Somebody put the station number on a photocopy. I came in for my shift and there were eleven messages on the machine. Three names keep coming up. I’ve started looking for them in people’s page updates.",
       "One keeps arriving with reports of radio voices over a flooded valley: Glass Lake. The station is logging calls and search changes. Repeated titles may be worth trying in Orbit Search before somebody edits them again."
     ],
     minimumPhase: 2
@@ -3654,7 +3796,7 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-10-28T21:04:00",
     title: "GRAVEYARD SHIFT NIGHT AT DRYER TWELVE",
     paragraphs: [
-      "Two-player Graveyard Shift '99 is still at the Laundro-Land beside dryer twelve. The right attack button occasionally double-registers, which means the skeleton foreman is either easier or much ruder depending on your timing. His second form wears a tiny hard hat. Nobody knows why.",
+      "Two-player Graveyard Shift '99 is still at the Bubble Borough beside dryer twelve. The right attack button occasionally double-registers, which means the skeleton foreman is either easier or much ruder depending on your timing. His second form wears a tiny hard hat. Nobody knows why.",
       "We are meeting Saturday at seven with quarters, clean hands, and a rule against balancing drinks on the cabinet. Dryer twelve already steals socks; it does not need soda in the buttons too."
     ],
     minimumPhase: 1
@@ -3677,7 +3819,7 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-11-07T17:10:00",
     title: "NEW FACES, NEW SCORE SHEETS",
     paragraphs: [
-      "Orbit has enough new people that I ran out of room in the October notebook. Welcome to everyone asking where the cabinets are. I made a clean score sheet for Star Harbor, Galaxy Lanes, and Laundro-Land. A photograph of the score screen beats a paragraph of witnesses every time."
+      "Orbit has enough new people that I ran out of room in the October notebook. Welcome to everyone asking where the cabinets are. I made a clean score sheet for Star Harbor, Galaxy Lanes, and Bubble Borough. A photograph of the score screen beats a paragraph of witnesses every time."
     ],
     minimumPhase: 2
   },
@@ -4050,7 +4192,10 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-10-25T22:07:00",
     title: "THE PARKING DECK SESSION MAP",
     paragraphs: [
-      "The South Bellwater parking deck has one clean ledge, two sketchy rails, and a fluorescent light that makes every photo look like a rave flyer. Security walks through at 10:40, so we session the north side first, then move when the footsteps arrive. Bring a camera and do not block the line."
+      "South Bellwater, second floor. If you rode the elevator up and you can see your mom’s car through the gap you’re on the wrong side. Go around to the north wall. One clean ledge, two sketchy rails, one fluorescent tube that makes every photo look like a rave flyer.",
+      "Leave the white rectangle by the stairs empty. Looks like a perfect spot to put your bag. That’s where you land if you come off the ledge early. Last week I landed on a perfectly good sandwich and the camera that was underneath it.",
+      "Security walks through at 10:40. We do the north side first and pack up when we hear the keys. The guy with the mustache will wait for you to get one more try in if you ask him.",
+      "He asked me for a copy of the shot where I’m going over backwards. I thought he wanted it for the office. Turns out the little kid halfway up the stairs in the red coat is his grandson. Kid’s got both feet in the air too."
     ],
     minimumPhase: 1
   },
@@ -4140,7 +4285,11 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-10-24T13:12:00",
     title: "THE VAN PARKING RULE",
     paragraphs: [
-      "If the van is parked facing the ocean, nobody blocks the side door with a board bag. This is not a strict rule, it is more like a way of keeping the morning from turning into a pile of wet towels and bad attitudes. Troy says he can park anywhere. Troy is not allowed to park anywhere."
+      "Park with the nose toward the ocean. Leave the side door clear. Put the keys in the little dish where the ashtray was. Troy, if you’re printing this out for the van you can stop here.",
+      "The rest of you might like to know how we came to spend Sunday morning taking turns getting dressed in the front seat of a van with a horn you can set off with your hip.",
+      "Troy backed in right up against the rail. Then we stacked six board bags along the sliding door to keep them out of the sand. Tide came in while we were out. By the time we got back the bags weighed about as much as the van.",
+      "First honk, a couple on the pier waved. Second honk, half the pier waved. I got my jeans on without a sound and everybody clapped.",
+      "There’s a picture of us in the window at the bait shop. I went in to ask how much they wanted for it. They gave me a print. I should have been more specific."
     ],
     minimumPhase: 1
   },
@@ -4586,7 +4735,11 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-10-29T19:48:00",
     title: "THE CARDBOARD BOX HAS A NORMAL PURPOSE",
     paragraphs: [
-      "The large box in the dining room is for enrichment and absolutely not for transporting anything. It has two exits, a folded blanket, and a small sign that says QUIET PLEASE. Maple can fit inside with room to spare. Mochi refuses to enter until Maple has inspected the corners. This is called teamwork."
+      "Several people have written to ask why the box in the dining room has a handle. That’s where you put your hand to carry the vacuum cleaner home from the store. It came that way.",
+      "I cut a door at each end, put in a folded blanket and made a small sign that says QUIET PLEASE. Maple inspected the corners. Mochi sat outside until Maple came out, then went in and pushed the entire blanket out the other end.",
+      "We did that three times before it occurred to me to see where the blanket was going.",
+      "There’s a strip of bare floor between the rug and the dining room table. Maple’s back feet go out from under her on the shiny part. With the blanket down she can go all the way around the table and back into the box at a pretty good clip.",
+      "I bought a little runner this afternoon. I’ve left the blanket where it is until they’ve had a chance to look at the runner."
     ],
     minimumPhase: 1
   },
@@ -5070,7 +5223,10 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-11-07T12:44:00",
     title: "IF YOU REMEMBER THIS SHOW, PLEASE WRITE",
     paragraphs: [
-      "Some new people are finding the attic archive, which is lovely. If you watched StarThimble when it was on, tell me what you remember—especially the weather specials, station bumpers, or whether your copy had the blue or yellow tape leader. You do not need to solve a mystery. Sometimes it is enough to learn that someone else remembers Luma's rain boots or the Professor's giant paper moon."
+      "Here’s how much I trust my memory of StarThimble. For years I could have drawn you a picture of the Professor sitting on his giant paper moon with one foot hanging down, tying the laces on Luma’s little yellow rain boots.",
+      "I have the weather special now. He sits on the moon. She holds up a foot. Then we cut to a man in a plaid jacket selling storm windows. When we come back she’s wearing both boots.",
+      "My sister remembers a bow coming undone and the Professor having to start over. She even did the voice for me over the telephone. We watched it in the same room, on the same set. She was four.",
+      "Did your station run the storm windows man? Please write and say what town you were in, and if you’ve got a store copy, whether the tape leader is blue or yellow. I’d also like to hear from anybody who remembers what he said. I’m leaving my sister’s version off here for a week so you get a fair shot."
     ],
     minimumPhase: 2
   },
@@ -5191,7 +5347,12 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-10-24T17:18:00",
     title: "LIFE ADVICE FROM THE OPEN ROAD",
     paragraphs: [
-      "PEOPLE ASK ME RON HOW DO YOU STAY SO CALM. Simple. You respect the machine, you respect the road, and you dont let nobody tell you how to live. Some folks got a problem with a man having hobbies, a vest, and a proper cup holder. Thats there problem. I am not going to name names because I am above that."
+      "PEOPLE ASK ME RON HOW DO YOU STAY SO CALM.",
+      "Last Sunday I pulled in for gas and when I went to get my wallet out it was gone. I had rode 46 miles with my vest pocket wide open. Had to call home collect from the phone by the ice.",
+      "Now when the operator says please state your name you get about three seconds. I said RON AT THE SHELL ON NINE. Then I hung up. Saved a dollar there.",
+      "About twenty minutes later here comes my wife. She gets out of the car and walks right past me and sticks her hand in my other vest pocket. Gets back in the car. Never said ONE WORD.",
+      "We had pie up the road a ways. She took the long way home and I followed her. Been years since we went out on a Sunday just us two.",
+      "Anyhow theres two Shells on Nine. She had already been to the other one."
     ],
     minimumPhase: 1
   },
@@ -5929,7 +6090,11 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-10-21T20:03:00",
     title: "SOUND MAP // SEARCH THE BORING WORDS",
     paragraphs: [
-      "Best accidental music on Orbit this week: Bubble Borough has dryer noise that almost turns into a beat, Cosmic Crust has a space-keyboard loop, Rewind Harbor Video has a late-fee sting, and Molar Meadow's fish-tank page has a tiny melody nobody talks about. Search laundromat, pizza, video rental, or dentist if you think I am making this up. The best tracks are hiding behind businesses."
+      "I made my brother a tape for his car. He’s been driving around for a week trying to work out where he’s heard track four. He called me from a pay phone today and held the receiver up to a washing machine.",
+      "Close. It’s the dryers. Search laundromat and open Bubble Borough. On my speakers there’s a low thump you can barely hear under the metal stuff. Turn the bass up and count eight.",
+      "Search pizza for the little space keyboard at Cosmic Crust. I let that go round twice over the dryers. Had to start the tape again about twelve times to get the first note in the right place. There’s still a click where I let go of PAUSE.",
+      "Video rental gets you the late-fee sting at Rewind Harbor Video. I put that in once. You’ll see why.",
+      "Last one’s dentist. Go to the fish tank at Molar Meadow and give it a second. That tiny tune is what he’s been trying to place. We both got our braces there. I’m giving him till Friday."
     ],
     minimumPhase: 1
   },
@@ -6149,7 +6314,10 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
     publishedAt: "1999-11-13T23:12:00",
     title: "ARCHIVE NOTE // KEEP THE WEIRD PARTS",
     paragraphs: [
-      "The Byte Barn record is making people look at Orbit like it is new. Fine by me. I am saving the banners, the bad buttons, the background loops, and the comments where somebody tells another person about a page they loved. The pages matter. The people pointing at them matter more."
+      "Somebody sent me a copy of the old Orbit front page with the Byte Barn ad on it. BEAUTIFUL copy. Every picture works. I asked if he had the one from the afternoon the pictures didn’t work and he wrote back to ask what was wrong with me.",
+      "See, for about four hours that day the little picture of a mailbox was missing. In its place you got the words GIVE MOM A CALL. Somebody had put that in the box where you type what a picture is supposed to be.",
+      "My mom saw it from the ironing board and thought I’d done it for her. She called my grandma. They’d had a fight over who got to keep the good scissors when they cleaned out my great-aunt’s apartment. I know that sounds like a short phone call. I missed a whole night on here.",
+      "Now the Byte Barn record is out and everybody’s saving the same ten things. Check your old printouts for me, will you? Mom wants to frame the one with the mailbox. We’ve got a place for it right over the phone."
     ],
     minimumPhase: 4
   },
@@ -6313,7 +6481,7 @@ const AUTHORED_PAGE_UPDATES: readonly AuthoredPageUpdate[] = [
 ];
 
 function authoredPageUpdateTimestamp(post: AuthoredPageUpdate) {
-  if (post.minimumPhase === 1) return post.publishedAt;
+  if (post.serial || post.minimumPhase === 1 || post.id.startsWith("personal-")) return post.publishedAt;
   const reachedAt = state.phaseReachedAt[String(post.minimumPhase) as "2" | "3" | "4"];
   if (!reachedAt) return post.publishedAt;
   const templateTime = new Date(post.publishedAt);
@@ -6328,17 +6496,45 @@ function authoredPageUpdateTimestamp(post: AuthoredPageUpdate) {
   return localGameTimeString(dynamicDate);
 }
 
-function authoredPageUpdateFeed(page: PageDefinition) {
+function storyButton(post: NeighborhoodPost | undefined, label: string) {
+  if (!post) return "";
+  const author = PAGE_OWNERS[post.ownerId]?.screenName ?? post.ownerId;
+  return `<button type="button" data-read-post="${escapeHtml(post.id)}">${escapeHtml(label)} ${escapeHtml(author)} &ndash; ${escapeHtml(post.title)}</button>`;
+}
+
+function localBulletin(stories: NeighborhoodPost[]) {
+  const latest = stories.filter((post, index) => stories.findIndex(other => other.serial === post.serial) === index);
+  if (!latest.length) return "";
+  const rows = latest.map(post => storyButton(post, formatGameTimestamp(post.publishedAt)));
+  return `<section class="orbit-bulletin"><b>AROUND ORBIT &nbsp; // &nbsp; From the homepages</b>
+    ${rows.slice(0, 3).join("")}
+    ${rows.length > 3 ? `<details><summary>More from the neighborhood (${rows.length - 3})</summary>${rows.slice(3).join("")}</details>` : ""}
+  </section>`;
+}
+
+// These six pages are already cited in the November 4 case comments.
+const witnessLinks: Record<string, [string, string]> = {
+  lagmaster_99: ["morrow_five", "For Abel • the shipping label"],
+  catnap_carla: ["glass_lake", "For Sam • Mom’s dated envelope"],
+  big_bass_bob: ["quiet_county", "For Cedar • survey from the ladder"]
+};
+const witnessTimes: Record<string, string> = {
+  lagmaster_99: "08:41:00", deckwrecker_dee: "09:38:00", catnap_carla: "08:55:00",
+  juniper_gdn: "07:31:00", big_bass_bob: "09:04:00", blipzo_believer88: "09:23:00"
+};
+
+function authoredPageUpdateFeed(page: PageDefinition, stories: NeighborhoodPost[]) {
   const personalUpdate = state.storyPhase >= 2
     ? phaseTwoPersonalUpdates.find((update) => update.homeUrl === page.url)
     : undefined;
   const posts: AuthoredPageUpdate[] = [
+    ...stories.filter(post => post.pageUrl === page.url).map(post => ({ ...post, minimumPhase: 1 as const })),
     ...AUTHORED_PAGE_UPDATES.filter((update) => update.pageUrl === page.url && state.storyPhase >= update.minimumPhase),
     ...(personalUpdate ? [{
       id: `personal-${personalUpdate.ownerId}`,
       pageUrl: personalUpdate.homeUrl,
       ownerId: personalUpdate.ownerId,
-      publishedAt: "1999-11-04T19:12:00",
+      publishedAt: "1999-11-04T" + (witnessTimes[personalUpdate.ownerId] ?? "09:00:00"),
       title: personalUpdate.title,
       paragraphs: [personalUpdate.teaser],
       minimumPhase: 2 as StoryPhase,
@@ -6354,12 +6550,17 @@ function authoredPageUpdateFeed(page: PageDefinition) {
       const owner = PAGE_OWNERS[post.ownerId];
       const author = owner?.screenName ?? post.ownerId;
       const displayName = owner?.displayName ?? author;
-      return `<article class="page-update-post site-${page.site}">
+      const thread = post.serial ? stories.filter(other => other.serial === post.serial) : [];
+      const index = thread.findIndex(other => other.id === post.id);
+      return `<article class="page-update-post site-${page.site}" data-post-id="${escapeHtml(post.id)}" tabindex="-1">
         <div class="page-update-avatar" aria-hidden="true">${escapeHtml(displayName.slice(0, 1).toUpperCase())}</div>
         <div class="page-update-body">
           <header><b>${escapeHtml(author)}</b><span>${escapeHtml(displayName)}</span><time datetime="${post.publishedAt}">${formatGameTimestamp(post.publishedAt)}</time></header>
           <h2>${escapeHtml(post.title)}</h2>
+          ${calendarLink(post.serial,post.id)}
+          ${printPhoto(post.id, stories, offer("print:"+post.id,state))}
           ${post.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
+          ${thread.length > 1 ? `<nav class="orbit-bulletin">${storyButton(thread[index + 1], "« Earlier by")}${storyButton(thread[index - 1], "Later by")}</nav>` : ""}
           ${post.action ? `<button data-nav="${escapeHtml(post.action.url)}">${escapeHtml(post.action.label)}</button>` : ""}
         </div>
       </article>`;
@@ -6375,7 +6576,7 @@ function cursorDownloadLink(page: PageDefinition) {
     ${downloaded
       ? `<img class="cursor-download-graphic" src="${cursorDownloadGraphicUrl}" alt="Download cursor">`
       : `<button class="cursor-download-graphic" type="button" data-download-cursor="${escapeHtml(cursor.cursor)}" aria-label="Download ${escapeHtml(cursor.label)}"><img src="${cursorDownloadGraphicUrl}" alt="Download cursor"></button>`}
-    <div><b>${escapeHtml(cursor.label)}</b><span>${escapeHtml(cursor.note)}</span>${downloaded ? "<em>Already downloaded</em>" : ""}</div>
+    <div><b>${escapeHtml(cursor.label)}</b><span>${escapeHtml(cursor.note)}</span>${downloaded ? (state.settings.cursor===cursor.cursor?"<em>In use</em>":`<button data-download-cursor="${cursor.cursor}">Downloaded · Use now</button>`) : ""}</div>
   </aside>`;
 }
 
@@ -6418,6 +6619,108 @@ function zoneDownloadLinks(page: PageDefinition) {
   </section>`;
 }
 
+function openCaseNotes() {
+  focusApp("browser");
+  const dialog = document.createElement("dialog");
+  dialog.className = "casebook";
+  dialog.setAttribute("aria-label", "Case Notes");
+  dialog.innerHTML = `<header>Case Notes / Orbit Explorer <button autofocus>Close</button></header>${notes(state)}`;
+  document.body.append(dialog);
+  dialog.onclose = () => dialog.remove();
+  dialog.querySelector("header button")!.addEventListener("click", () => dialog.close());
+  dialog.querySelectorAll<HTMLElement>("[data-trace]").forEach(button => button.onclick = () => {
+    dialog.close();
+    navigate(button.dataset.trace!);
+  });
+  dialog.querySelectorAll<HTMLButtonElement>("[data-deduce]").forEach(button => button.onclick = () => {
+    const id = button.dataset.deduce!;
+    const file = caseFiles[id];
+    const objection = file.options[Number(button.dataset.choice)][1];
+    const field = button.closest("fieldset")!;
+    if (objection) {
+      field.querySelector('[role="status"]')!.textContent = objection;
+      return;
+    }
+    state.flags["reading_" + id] = true;
+    remember(state, "reading-" + id, file.name + " / " + file.note);
+    field.innerHTML = `<legend>Supporting record / copied to Orbit Log</legend><b>${file.witness}</b><p>${file.note}</p>`;
+    field.scrollIntoView({ block: "nearest" });
+    void saveState();
+  });
+  dialog.querySelector<HTMLFormElement>("[data-reconstruct]")?.addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const data = new FormData(form);
+    const status = form.querySelector('[role="status"]')!;
+    if (data.get("part0") !== "q") status.textContent = "Start with the survey. Where did fourteen households give the same name?";
+    else if (data.get("part1") !== "g") status.textContent = "Check the mileage claim. Where was the van testing its spare tape?";
+    else if (data.get("part2") !== "m") status.textContent = "Which crew played the warning over the towers?";
+    else {
+      state.flags.river_road = true;
+      remember(state, "river-road", "Nell gave permission for a sound check. They played her voice over five towers. Thirteen families heard their neighbor ask them to turn on a light, so they did.");
+      void saveState();
+      dialog.close();
+      navigate("web://archive.orbitnet.local/labs/home");
+    }
+  });
+  dialog.querySelector<HTMLFormElement>("[data-radio]")?.addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const picks = new FormData(form).getAll("record");
+    const status = form.querySelector('[role="status"]')!;
+    if (picks.length !== 2 || !picks.includes("script") || !picks.includes("order")) {
+      status.textContent = picks.length !== 2 ? "Mira has time for two extracts." :
+        picks.includes("replies") ? "Seven people replied. That doesn’t tell us how many were asked." :
+        picks.includes("script") ? "That proves where the line came from. What did Orbit put down for polls conducted?" :
+        "A show of hands tells us what happened after the broadcast. I need the line the announcer was given.";
+      return;
+    }
+    if (state.flags.radio_correction) return;
+    state.flags.radio_correction = true;
+    state.flags.broadcast_nell = Boolean(state.flags.nell_called);
+    for (const id of Object.keys(caseFiles)) {
+      if (state.flags["reading_" + id]) state.flags["broadcast_" + id] = true;
+    }
+    remember(state, "radio-correction", "Sent Mira the script and the zero count. She read the correction twice so Frank would hear it. Orbit has to mark messages sent under borrowed names now. I should check my first OIM.");
+    addAuthoredDirectMessage("mira-correction", "mira_917", "Mira_917",
+      "got both. i had to read the zero twice. the first time i said ‘oh’ and it sounded like i’d just figured it out. which i suppose i had.\n\ni put the aircheck on my page. listen to what the caller asks for.",
+      "email", "your two copies", "web://nightsignal.net/home", "Read the aircheck");
+    void saveState();
+    dialog.close();
+    focusApp("browser");
+    navigate(stationUrl);
+    requestAnimationFrame(() => document.querySelector(".aircheck")?.scrollIntoView({block:"start"}));
+  });
+  dialog.querySelector("[data-audit-jump]")?.addEventListener("click", () => { dialog.close(); readPollOrder(); });
+  dialog.showModal();
+}
+
+function readPollOrder() {
+  navigate("web://legacy.orbitos.local/admin/continuity");
+  requestAnimationFrame(() => document.querySelector("[data-order-1121]")?.scrollIntoView({block:"start"}));
+}
+
+function relayDot() {
+  if (state.storyPhase < 3 || state.flags.nell_called) return;
+  state.flags.nell_called = true;
+  remember(state, "fourteenth-porch", "Cedar called Nell. Number eight did turn the light on. The truck had gone by the time Dot’s sister got home.");
+  const start = new Date(state.gameTime);
+  state.gameTime = localGameTimeString(new Date(start.getTime() + 6 * 60_000));
+  addAuthoredDirectMessage("nell-answer", "cedar_wren", "CedarWren",
+    "Nell made me read Dot’s note twice. Then she went to get a pencil. She still has a card by her phone with the houses down one side. Number eight was the only one without a tick.\n\nShe asked me to tell you she’s put it in now. I asked if I could call Dot. She said, ‘Give me her number. I’ll do it myself.’",
+    "email", "A tick beside number eight");
+  const end = new Date(start.getTime() + 15 * 60_000);
+  state.gameTime = localGameTimeString(end);
+  lastGameClockTick = performance.now();
+  queueAmbientPostRolls(crossedAmbientPostIntervals(start, end), state.gameTime);
+  seedSystemRumorHints(crossedGameHourBoundaries(start, end), state.gameTime);
+  addAuthoredDirectMessage("dot-answer", "grandma_dot", "Grandma_Dot",
+    "She rang! I knew it was Nell right away. She said I should ask her something only she would know, just in case. So I asked who dropped the wallpaper brush in the sink. She said I did.\n\nI did.\nLove, Dot",
+    "email", "She called us herself");
+  showNotification("Fifteen minutes later · Two new letters in Orbit Mail.");
+  void saveState();
+}
+
 function bookmarkLinksHtml() {
   const visibleBookmarks = state.bookmarks.slice(0, 4);
   const overflowBookmarks = state.bookmarks.slice(4);
@@ -6430,7 +6733,7 @@ function bookmarkLinksHtml() {
         ${overflowBookmarks.map((url) => `<option value="${escapeHtml(url)}">${escapeHtml(pages[url]?.title ?? url)}</option>`).join("")}
       </select></label>`
     : "";
-  return `<div class="bookmark-row"><span>Links:</span><div class="bookmark-visible-links">${visibleLinks}</div>${overflow}</div>`;
+  return `<div class="bookmark-row"><button data-casebook>▤ Case Notes</button><button data-nav="${myUrl}" data-my-page title="Build a homepage, post entries and read your guestbook">★ My Page${arrivals(state).length ? " ("+arrivals(state).length+")" : ""}</button><span>Links:</span><div class="bookmark-visible-links">${visibleLinks}</div>${overflow}</div>`;
 }
 
 function browserWindow() {
@@ -6438,7 +6741,30 @@ function browserWindow() {
   const bookmarked = state.bookmarks.includes(state.currentUrl);
   const pageCopySaved = state.downloads.some((file) => file.id === evidenceSnapshotId(page.url));
   const hasZoneUserFrame = page.hubId?.startsWith("zone-") ?? false;
-  const pageContents = `${page.render(state)}${authoredPageUpdateFeed(page)}${cursorDownloadLink(page)}${byteBarnCoverUpdate(page)}${page.commentsEnabled ? pageCommentSection(page) : ""}${musicDownloadLink(page)}${zoneDownloadLinks(page)}${randyInjectionLayer(page)}`;
+  const stories = publishedStories(state);
+  const latest = stories.find(post => post.pageUrl === page.url);
+  const feature = state.storyPhase >= 2 && phaseTwoPersonalUpdates.find(update => update.homeUrl === page.url);
+  const witness = feature && witnessLinks[feature.ownerId];
+  const featureLabel = witness && state.visited.includes(caseFiles[witness[0]].board) ? witness[1] : "From my photo album";
+  const jump = latest || feature ? `<div class="orbit-bulletin">
+    ${latest ? storyButton(latest, "Latest post " + formatGameTimestamp(latest.publishedAt)) : ""}
+    ${feature ? `<button data-nav="${feature.url}">${featureLabel} · ${escapeHtml(feature.title)}</button>` : ""}
+  </div>` : "";
+  const body = page.render(state).replace('<div data-local-bulletin></div>', () => calendarBanner(state) + localBulletin(stories.filter(post => !isOccasion(post.serial))));
+  const aircheck = page.url === stationUrl ? correction(state) : "";
+  const debrief = caseDebrief(state, MYSTERY_TERMINALS[page.url]);
+  const action = page.url === RAVEN_CONCLUSION_URL && state.storyPhase === 1 && state.flags.phase_two_transition_pending
+    ? "Decide what to send Mira"
+    : page.url === ADAPTIVE_INDEX_FINDINGS_URL && state.storyPhase === 2 && state.flags.phase_three_transition_pending
+      ? "Share the findings with the investigators"
+      : page.url === "web://legacy.orbitos.local/admin/continuity" && state.storyPhase === 3 && state.flags.phase_four_transition_pending
+        ? "Copy the log for the others" : "";
+  const next = action ? `<aside class="case-slip"><button data-story-continue>${action} &rsaquo;</button> You can review before sending.</aside>` : "";
+  const restoredReply = state.storyPhase === 3 && DORMANT_LEGACY_ACCOUNTS.some(account =>
+    account.recoveryStrip && !state.flags[legacyPageSeenFlag(account.id)] &&
+    state.pageComments.some(reply => reply.pageUrl === page.url && reply.ownerId === account.id && reply.revealAfterVisit <= (state.pageVisitCounts[page.url] ?? 0)));
+  const replyNotice = restoredReply ? '<div class="orbit-bulletin"><button data-case-replies>New comment from an old account • see public replies ↓</button></div>' : "";
+  const pageContents = `${aircheck}${replyNotice}${jump}${playerLink(state,page.url)}${randyInjectionLayer(page)}${ribbon(state,page.ownerId)}${body}${oldCopy(page.url)}${next}${debrief}${offer(page.url,state)}${webmasterCredit(page)}${authoredPageUpdateFeed(page, stories)}${cursorDownloadLink(page)}${byteBarnCoverUpdate(page)}${page.commentsEnabled ? pageCommentSection(page) : ""}${musicDownloadLink(page)}${zoneDownloadLinks(page)}`;
   const framedPageContents = hasZoneUserFrame ? `<div class="user-page-frame">${pageContents}</div>` : pageContents;
   return windowShell("browser", `${page.title} - Orbit Explorer`, "O", `
     <div class="browser-toolbar">
@@ -6446,7 +6772,7 @@ function browserWindow() {
       <button data-browser="forward" ${historyIndex >= history.length - 1 ? "disabled" : ""} title="Forward">▶</button>
       <button data-browser="home" title="Home">⌂</button>
       <button data-browser="refresh" title="Refresh">↻</button>
-      <form class="address-form"><label>Address</label><input value="${state.currentUrl}" spellcheck="false"><button>Go</button></form>
+      <form class="address-form"><label for="orbit-address">Address</label><input id="orbit-address" value="${escapeHtml(state.currentUrl)}" spellcheck="false"><button>Go</button></form>
       <label class="browser-text-size" title="Change webpage text size"><span>Text</span><select data-browser-text-size aria-label="Webpage text size">
         <option value="small" ${state.settings.browserTextSize === "small" ? "selected" : ""}>Small</option>
         <option value="medium" ${state.settings.browserTextSize === "medium" ? "selected" : ""}>Medium</option>
@@ -6457,7 +6783,7 @@ function browserWindow() {
       <button data-download-page="${escapeHtml(page.url)}" class="save-page ${pageCopySaved ? "active" : ""}" title="${pageCopySaved ? "Update saved text copy" : "Save text copy to My Files"}" aria-label="${pageCopySaved ? "Update saved text copy" : "Save text copy to My Files"}"><i class="save-page-glyph" aria-hidden="true"><span></span></i></button>
     </div>
     ${bookmarkLinksHtml()}
-    <div class="browser-viewport site-${page.site}${hasZoneUserFrame ? " user-page-viewport" : ""}">
+    <div data-author="${escapeHtml(page.ownerId)}" class="browser-viewport site-${page.site}${hasZoneUserFrame ? " user-page-viewport" : ""}">
       <svg class="web-era-filter-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
         <filter id="orbit-web-era-raster" color-interpolation-filters="sRGB">
           <feComponentTransfer in="SourceGraphic" result="posterized">
@@ -6479,10 +6805,15 @@ function randyInjectionLayer(page: PageDefinition) {
   const invaded = state.infection.invadedPersonalPages.includes(page.url);
   const level = state.storyPhase === 6 && invaded && !state.infection.cleanupComplete ? state.infection.level : 0;
   const exempt = page.site === "orbitlegacy" || page.site === "revival" || page.url.includes("legacy.orbitos") || page.url.includes("byteforge");
-  if (level < 2 || exempt) return "";
+  const kitchen = page.url === CHARACTER_HOME_URLS.grandma_dot && (level >= 2 || state.storyPhase === 7);
+  const recipe = kitchen ? `<aside class="dot-recipe"><b>DOT’S LEMON SQUARES / print a copy for a friend</b>
+    <p>Prick the shortbread all over. Bake at ${level >= 2 ? "<mark>[P17 / see special offer below]</mark>" : "<b>350°F</b>"} until the edges go pale gold. Pour the lemon mixture on while the crust is hot.</p>
+    <small>R. Bickford · Leave me two? One’s for Mother.</small>
+    ${state.storyPhase === 7 ? "<p>Dot · I cut them big. They’re in the blue tin.</p>" : ""}</aside>` : "";
+  if (level < 2 || exempt) return recipe;
   const recommendations = level >= 3 ? `<nav class="randy-false-nav"><button data-nav="${RANDY_PAGES[1]}">RANDY RECOMMENDS GAMES</button><button data-nav="${RANDY_PAGES[2]}">RANDY RECOMMENDS PETS</button></nav>` : "";
   const obstruction = level >= 4 ? `<aside class="randy-nuisance-window"><button aria-label="Close" data-randy-dismiss>×</button><b>BIG PAGE GUY CHECKING IN!!!</b><p>This community has been accelerated for easier Randy discovery.</p></aside>` : "";
-  return `<section class="randy-injection level-${level}" aria-label="Unwanted WideWorld page injection"><header><b>R</b><span>BIG ${escapeHtml(page.title.toUpperCase())} GUY CHECKING IN!!!</span><button data-randy-signature>WHY AM I SEEING THIS?</button></header>${recommendations}${obstruction}</section>`;
+  return `${recipe}<section class="randy-injection level-${level}" aria-label="Unwanted WideWorld page injection"><header>${memberPhoto(page.ownerId,page.url)}<span>BIG ${escapeHtml(page.title.toUpperCase())} GUY CHECKING IN!!!</span><button data-randy-signature>WHY AM I SEEING THIS?</button><button data-randy-dismiss aria-label="Hide this panel">×</button></header>${recommendations}${obstruction}</section>`;
 }
 
 function bbsWindow() {
@@ -6583,22 +6914,71 @@ function businessCollectibleLayout(id?: BusinessCollectibleId) {
   </section>`;
 }
 
+// Retain the original correspondence and its unread status. A filing stamp
+// distinguishes an old request from work the player can still do.
+function filedMessage(id: string): string {
+  const { flags, storyPhase } = state;
+  switch (id) {
+    case "phase2-mira-investigation": return storyPhase >= 3 ? "Three reports compared" : "";
+    case "phase3-orbit-continuity-email":
+    case "ghostline-phase3": return storyPhase >= 4 ? "Operator log recovered" : "";
+    case "river-road-dot": return flags.nell_called ? "Nell got the message" : "";
+    case "mira-records": return flags.radio_correction ? "Correction aired" : "";
+    case "reunion-ring-invitation": return storyPhase >= 5 ? "Reunion ring joined" : "";
+    case "randy-dog":
+    case "phase5-raven-wideworld": return storyPhase >= 6 ? "Nine returns compared" : "";
+    case "randy-dot":
+    case "phase6-attack": return storyPhase >= 7 ? "Recipe restored" : "";
+    case "last-roll": return flags.shift_started ? "Club minutes read" : "";
+    case "spare-response": return flags.shift_aligned || flags.shift_closed ? "Side A identified" : "";
+    case "desk-drawing": return flags.es_order_seen ? "School order found" : "";
+    default: return "";
+  }
+}
+
 function mailWindow() {
+  const messages: Record<string, string> = {
+    welcome: `<h3>Welcome to Orbit!</h3><p>Orbit is a neighborhood of member-made pages arranged into community zones. Open <b>Orbit Explorer</b> to browse the directory or search for a topic, then use Orbit Mail and OIM to contact people who share their details.</p><p>Have fun, be kind, and never share your password.<br>—The OrbitNet Team</p>`,
+    receipt: `<h3>Your file is ready</h3><p><b>SIGNAL_NOTE.TXT</b> was saved successfully.</p><p>Open <b>My Files</b> from Home to read it.</p>`
+  };
+
+  const systemRow = (id: string, sender: string, subject: string, date: string) => {
+    const unread = !state.flags[`mail_read_${id}`];
+    return `<button class="mail-row ${unread ? "unread" : ""} ${selectedMailMessageId === id ? "selected" : ""}" data-mail="${id}"><b>${unread ? "● " : ""}${sender}</b><span>${subject}</span><time>${date}</time></button>`;
+  };
   const receivedEmails = state.directMessages.filter((message) =>
     message.channel === "email" &&
     message.role === "owner" &&
     deliveryIsAvailable(message.availableAt, state.gameTime)
   );
+  const sentEmails = state.directMessages.filter(message => message.channel === "email" && message.role === "player");
+  // The audit was mailed to the whole board. Rebuild the copy from the journal
+  // so existing players can find it too, without adding a fictional pen pal.
+  const posted = state.journal.find(entry => entry.id === "report");
+  if (posted && state.storyPhase >= 4) {
+    sentEmails.push({
+      id: "sent-audit", ownerId: "community-board", role: "player", channel: "email",
+      author: playerName(), createdAt: posted.at, subject: "Continuity audit confirms account impersonation",
+      text: reportText, linkUrl: reportUrl, linkLabel: "Read the seven replies"
+    });
+    sentEmails.sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
+  }
+  const sent = mailFolder === "sent";
+  const messagesInFolder = sent ? sentEmails : receivedEmails;
+  const correspondent = (message: DirectMessage) => sent
+    ? message.id === "sent-audit" ? "Community Board" : CHARACTER_CONTACTS[message.ownerId]?.screenName ?? message.ownerId
+    : message.author;
   const selectedEmail = selectedMailMessageId
-    ? receivedEmails.find((message) => message.id === selectedMailMessageId) ?? null
+    ? messagesInFolder.find((message) => message.id === selectedMailMessageId) ?? null
     : null;
   const receipt = state.flags.signal_note_downloaded
-    ? `<button class="mail-row unread" data-mail="receipt"><b>● OrbitNet Downloads</b><span>Your file is ready</span><time>Now</time></button>`
+    ? systemRow("receipt", "OrbitNet Downloads", "Your file is ready", "Saved")
     : "";
-  const dynamicRows = receivedEmails.slice().reverse().map((message) => {
-    const unread = !state.readDirectMessageIds.includes(message.id);
+  const dynamicRows = messagesInFolder.slice().reverse().map((message) => {
+    const unread = !sent && !state.readDirectMessageIds.includes(message.id);
     const selected = selectedMailMessageId === message.id;
-    return `<button class="mail-row ${unread ? "unread" : ""} ${selected ? "selected" : ""}" data-direct-mail="${message.id}"><b>${unread ? "● " : ""}${escapeHtml(message.author)}</b><span>${escapeHtml(message.subject ?? "Re: Hello")}</span><time>${new Intl.DateTimeFormat([], { month: "numeric", day: "numeric" }).format(new Date(message.createdAt))}</time></button>`;
+    const filed = filedMessage(message.id);
+    return `<button class="mail-row ${unread ? "unread" : ""} ${selected ? "selected" : ""}" data-direct-mail="${escapeHtml(message.id)}"><b>${unread ? "● " : ""}${escapeHtml(correspondent(message))}</b><span>${filed ? `<small class="filed-stamp" title="${filed}">FILED</small> ` : ""}${escapeHtml(message.subject ?? "Re: Hello")}</span><time>${new Intl.DateTimeFormat([], { month: "numeric", day: "numeric" }).format(new Date(message.createdAt))}</time></button>`;
   }).join("");
 
   if (mailComposeOwnerId) {
@@ -6618,6 +6998,15 @@ function mailWindow() {
   }
 
   const selectedContact = selectedEmail ? CHARACTER_CONTACTS[selectedEmail.ownerId] : null;
+  const filed = selectedEmail && filedMessage(selectedEmail.id);
+  const fromMira = selectedEmail?.id === "mira-records";
+  const morningLink = fromMira && awaitingFrontPage(state);
+  const linkUrl = morningLink ? "web://home" : selectedEmail?.linkUrl;
+  const linkLabel = morningLink ? "Read this morning’s front page"
+    : fromMira && state.flags.radio_correction ? "Read the correction on 91.7"
+    : filed && selectedEmail?.id === "spare-response" ? "Revisit Side A"
+    : filed ? "Reopen linked page"
+    : selectedEmail?.linkLabel ?? "Open linked page in Orbit Explorer";
   const selectedMailArt = businessCollectibleArt(selectedEmail?.artId);
   const selectedAttachment = selectedEmail?.attachmentId && Object.prototype.hasOwnProperty.call(BUSINESS_COLLECTIBLES, selectedEmail.attachmentId)
     ? BUSINESS_COLLECTIBLES[selectedEmail.attachmentId as BusinessCollectibleId]
@@ -6627,27 +7016,97 @@ function mailWindow() {
     : false;
   const selectedLayout = selectedEmail?.attachmentId ? businessCollectibleLayout(selectedEmail.attachmentId as BusinessCollectibleId) : "";
   const preview = selectedEmail
-    ? `<h3>${escapeHtml(selectedEmail.subject ?? "Message")}</h3><p><b>From:</b> ${escapeHtml(selectedEmail.author)}</p>
+    ? `<h3>${escapeHtml(selectedEmail.subject ?? "Message")}</h3>${filed ? `<span class="filed-stamp">FILED • ${filed}</span>` : ""}<p><b>${sent ? "To" : "From"}:</b> ${escapeHtml(correspondent(selectedEmail))}</p>
       ${selectedLayout || (selectedMailArt && selectedAttachment ? `<figure class="mail-illustration" data-art-id="${escapeHtml(selectedEmail?.attachmentId ?? "")}"><img src="${selectedMailArt}" alt="${escapeHtml(selectedAttachment.alt)}"><figcaption>${escapeHtml(selectedAttachment.title)}</figcaption></figure>` : "")}
       <p>${escapeHtml(selectedEmail.text).replaceAll("\n", "<br>")}</p>
       ${selectedAttachment && selectedEmail.attachmentId ? `<button class="mail-attachment" data-business-attachment="${escapeHtml(selectedEmail.attachmentId)}">${selectedAttachmentSaved ? "Open saved attachment" : `Save attachment: ${escapeHtml(selectedAttachment.filename)}`}</button>` : ""}
-      ${selectedEmail.linkUrl ? `<button class="mail-page-link" data-mail-page="${escapeHtml(selectedEmail.linkUrl)}">${escapeHtml(selectedEmail.linkLabel ?? "Open linked page in Orbit Explorer")}</button>` : ""}
-      ${selectedContact?.email ? `<button class="mail-reply-button" data-email-owner="${escapeHtml(selectedEmail.ownerId)}">Reply to ${escapeHtml(selectedContact.displayName)}</button>` : ""}`
-    : `<p>Select a message to read it.</p>`;
+      ${selectedEmail.id === "river-road-dot" ? porchAction(state) : ""}
+      ${linkUrl ? `<button class="mail-page-link" data-mail-page="${escapeHtml(linkUrl)}">${escapeHtml(linkLabel)}</button>` : ""}
+      ${!sent && selectedContact?.email ? `<button class="mail-reply-button" data-email-owner="${escapeHtml(selectedEmail.ownerId)}">Reply to ${escapeHtml(selectedContact.displayName)}</button>` : ""}`
+    : sent && !sentEmails.length ? "<p>No sent mail yet.</p>"
+    : messages[selectedMailMessageId ?? ""] ?? `<p>Select a message to read it.</p>`;
   return windowShell("mail", "Orbit Mail", "@", `
     <div class="mail-toolbar">${state.visited.includes(CHARACTER_HOME_URLS.juniper_gdn) ? `<button data-email-owner="juniper_gdn">New Message to Juniper</button>` : ""}</div>
-    <div class="mail-layout"><aside><b>Folders</b><span class="selected">📥 Inbox (${1 + receivedEmails.length}${state.flags.signal_note_downloaded ? "+1" : ""})</span></aside>
-    <main class="inbox"><div class="mail-columns"><b>From</b><b>Subject</b><b>Received</b></div>
-      <div class="mail-message-list">
-      ${receipt}
+    <div class="mail-layout"><aside><b>Folders</b>
+      <button data-mail-folder="inbox" aria-pressed="${!sent}" class="${sent ? "" : "selected"}">📥 Inbox (${1 + receivedEmails.length + Number(Boolean(state.flags.signal_note_downloaded))})</button>
+      <button data-mail-folder="sent" aria-pressed="${sent}" class="${sent ? "selected" : ""}">📤 Sent Mail (${sentEmails.length})</button>
+    </aside>
+    <main class="inbox"><div class="mail-columns"><b>${sent ? "To" : "From"}</b><b>Subject</b><b>${sent ? "Sent" : "Received"}</b></div>
+      <div class="mail-message-list" data-folder="${mailFolder}">
+      ${sent ? "" : receipt}
       ${dynamicRows}
-      <button class="mail-row unread" data-mail="welcome"><b>● OrbitNet Team</b><span>Welcome to Orbit!</span><time>11/03</time></button>
+      ${sent ? "" : systemRow("welcome", "OrbitNet Team", "Welcome to Orbit!", "11/03")}
       </div>
-      <article class="mail-preview" id="mail-preview">${preview}</article>
+      <article class="mail-preview" id="mail-preview" data-message="${escapeHtml(selectedMailMessageId ?? "")}">${preview}</article>
     </main></div>`);
 }
 
+let logOpen = false;
+let logDay = "";
+let logQuery = "";
+
+function logContents() {
+  const { day, previous, next, visible, searching } = journalView(state.journal, logDay, logQuery);
+  const date = (value: string) => new Date(value + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  return `<header>
+    <button data-log-day="${previous ?? ""}" ${!previous || searching ? "disabled" : ""}>◄ Prev Day</button>
+    <b aria-live="polite">${searching ? visible.length + (visible.length === 1 ? " match" : " matches") : day ? date(day) : "Orbit Log"}</b>
+    <button data-log-day="${next ?? ""}" ${!next || searching ? "disabled" : ""}>Next Day ►</button>
+  </header>
+  <div class="log-paper" tabindex="0" aria-label="Journal entries">
+    ${visible.map(entry => `<article><time>${searching ? entry.at.slice(5, 10).replace("-", "/") + "<br>" : ""}${entry.at.slice(11, 16)}</time><p>${escapeHtml(entry.text)}</p></article>`).join("") ||
+      `<p>${searching ? "Nothing turned up. Try another word." : "Your first entry will appear here as you explore Orbit."}</p>`}
+  </div>`;
+}
+
+function logWindow() {
+  return windowShell("files", "Orbit Log — My Files", "▤", `
+    <form class="files-toolbar log-tools">
+      <button type="button" data-log-close>◄ My Files</button>
+      <label>Find <input type="search" maxlength="80" placeholder="Search all days" value="${escapeHtml(logQuery)}"></label>
+      <button type="button" data-log-clear>Clear</button>
+    </form>
+    <section class="orbit-log">${logContents()}</section>
+    <footer class="log-status">ORBIT LOG &nbsp; / &nbsp; ${state.journal.length} ${state.journal.length === 1 ? "ENTRY" : "ENTRIES"} &nbsp; / &nbsp; AUTOMATIC RECORD</footer>`);
+}
+
+function bindLog() {
+  document.querySelector("[data-log-open]")?.addEventListener("click", () => {
+    logOpen = true;
+    logQuery = logDay = "";
+    render();
+    const paper = document.querySelector(".log-paper");
+    if (paper) paper.scrollTop = paper.scrollHeight;
+  });
+  document.querySelector("[data-log-close]")?.addEventListener("click", () => {
+    logOpen = false;
+    render();
+  });
+  const log = document.querySelector<HTMLElement>(".orbit-log");
+  const search = document.querySelector<HTMLInputElement>(".log-tools input");
+  if (!log || !search) return;
+  const update = () => {
+    logQuery = search.value;
+    log.innerHTML = logContents();
+  };
+  search.form?.addEventListener("submit", event => event.preventDefault());
+  search.addEventListener("input", update);
+  document.querySelector("[data-log-clear]")?.addEventListener("click", () => {
+    search.value = "";
+    update();
+    search.focus();
+  });
+  log.addEventListener("click", event => {
+    const target = (event.target as HTMLElement).closest<HTMLElement>("[data-log-day]");
+    if (!target?.dataset.logDay) return;
+    logDay = target.dataset.logDay;
+    update();
+    log.querySelector<HTMLElement>(".log-paper")?.focus();
+  });
+}
+
 function filesWindow() {
+  if (logOpen) return logWindow();
   const downloads = state.downloads.length
     ? state.downloads.map((file) => {
       const art = businessCollectibleArt(file.artId);
@@ -6656,47 +7115,58 @@ function filesWindow() {
     }).join("")
     : `<p class="empty-folder">This folder is empty.<br>Files downloaded from Orbit Explorer will appear here.</p>`;
   return windowShell("files", "C:\\My Files", "▣", `
-    <div class="files-toolbar"><span>Address: C:\\My Files</span></div>
-    <div class="files-layout"><aside><h3>My Files</h3><p>Personal files and internet downloads.</p><hr><b>${state.downloads.length} object${state.downloads.length === 1 ? "" : "s"}</b></aside><main class="file-grid">${downloads}</main></div>`);
+    <div class="files-toolbar"><span>Address: C:\\My Files</span><button data-log-open>▤ Orbit Log (${state.journal.length})</button></div>
+    <div class="files-layout"><aside><h3>My Files</h3><p>Click a file to read it.</p><p>Orbit Log keeps a journal as you explore.</p><hr><b>${state.downloads.length} object${state.downloads.length === 1 ? "" : "s"}</b></aside><main class="file-grid">${downloads}</main></div>`);
 }
 
 function settingsWindow() {
-  const settingOption = (group: "theme" | "wallpaper" | "cursor", value: string, title: string, description: string) => `
+  const owned = treats.filter(t=>hasTreat(state,t));
+  const sectionLinks = [["theme","Colors"],["wallpaper","Wallpaper"],["charm","Desktop pals"],["cursor","Pointers"]]
+    .filter(([kind])=>kind!=="charm" || owned.some(item=>item.kind==="charm"))
+    .map(([kind,label])=>`<button data-jump-setting="${kind}">${label} »</button>`).join("");
+  const memberOptions = (kind: "theme"|"wallpaper"|"cursor"|"charm") => owned.filter(t=>t.kind===kind)
+    .map(t=>settingOption(kind,t.id,t.title,t.note,swatch(t))).join("");
+  const settingOption = (group: "theme" | "wallpaper" | "cursor" | "charm", value: string, title: string, description: string, art = "<i></i>") => `
     <label class="setting-option ${state.settings[group] === value ? "selected" : ""}">
       <input type="radio" name="${group}" value="${value}" data-setting="${group}" ${state.settings[group] === value ? "checked" : ""}>
-      <span class="setting-preview preview-${group}-${value}"><i></i></span>
+      <span class="setting-preview preview-${group}-${value}">${art}</span>
       <span><b>${title}</b><small>${description}</small></span>
     </label>`;
 
   return windowShell("settings", "Desktop Settings", "⚙", `
     <div class="settings-layout">
-      <aside><h2>Appearance</h2><p>Personalize this OrbitOS profile.</p><span>Some styles may become unlockable as you explore.</span></aside>
+      <aside><h2>Appearance</h2><nav class="setting-jumps">${sectionLinks}</nav><span>Look for downloads on personal pages, inside photos and at the end of games.</span></aside>
       <main>
+        <label class="compact-setting"><input type="checkbox" data-compact ${(state.settings.compact??state.settings.wallpaper.startsWith("club-"))?"checked":""}> Compact launcher · show more wallpaper</label>
         <fieldset><legend>Color theme</legend>
-          ${settingOption("theme", "classic", "Orbit Classic", "Gray windows and blue title bars")}
-          ${settingOption("theme", "plum", "After Hours", "Plum windows with amber highlights")}
+          ${memberOptions("theme")}
+          ${settingOption("theme", "classic", "Orbit Classic", "Ivory shell, sea-glass controls")}
+          ${settingOption("theme", "plum", "After Hours", "Plum accents, softly molded controls")}
           ${Object.values(ZONE_DOWNLOAD_SOURCES).filter((zone) => state.flags[`theme_${zone.id}_downloaded`]).map((zone) =>
             settingOption("theme", `zone-${zone.id}`, `${zone.title} Theme`, "A color theme collected from this zone")
           ).join("")}
         </fieldset>
         <fieldset><legend>Wallpaper</legend>
+          ${memberOptions("wallpaper")}
           ${settingOption("wallpaper", "teal", "Orbit Teal", "The familiar OrbitOS desktop")}
           ${settingOption("wallpaper", "clouds", "Evening Clouds", "A dreamy violet sky at dusk")}
           ${Object.values(ZONE_DOWNLOAD_SOURCES).filter((zone) => state.flags[`wallpaper_${zone.id}_downloaded`]).map((zone) =>
             settingOption("wallpaper", `zone-${zone.id}`, `${zone.title} Download`, "A desktop wallpaper collected from this zone")
           ).join("")}
         </fieldset>
+        ${owned.some(t=>t.kind==="charm")?`<fieldset><legend>Desktop pal</legend>${settingOption("charm","none","No pal","Leave the desktop quiet")}${memberOptions("charm")}</fieldset>`:""}
         <fieldset><legend>Mouse pointer</legend>
           ${settingOption("cursor", "arrow", "System Arrow", "Standard precise pointer")}
-          ${settingOption("cursor", "star", "Star Pointer", "A playful unlockable-style cursor")}
+          ${settingOption("cursor", "star", "Star Pointer", "A little starlight for your desktop")}
           <div class="cursor-setting-grid">
+            ${memberOptions("cursor")}
             ${[
               ["cursor-01", "Chrome Arrow", "Clean silver system pointer"], ["cursor-02", "Knight's Gauntlet", "A chivalrous pointing glove"], ["cursor-03", "Wizard's Staff", "For selecting enchanted files"], ["cursor-04", "Quest Blade", "A fantasy-game sword pointer"], ["cursor-05", "Flame Trail", "Fast enough for a racing page"],
               ["cursor-06", "Arcade Stick", "One button, many opinions"], ["cursor-07", "Scanline Arrow", "A very CRT way to click"], ["cursor-08", "Pet Paw", "Approved by Pet Planet"], ["cursor-09", "Ray Blaster", "For suspicious alien links"], ["cursor-10", "VHS Ghost", "Haunted tape navigation"],
               ["cursor-11", "Breakbeat Bolt", "SoundWave after dark"], ["cursor-12", "Safety Pin", "Punk but functional"], ["cursor-13", "Pacific Wave", "A totally radical selector"], ["cursor-14", "Moto Tire", "Dirt, speed, and hyperlinks"], ["cursor-15", "Garden Trowel", "Cozy Commons edition"],
               ["cursor-16", "Raven Claw", "Backchannel-adjacent"], ["cursor-17", "Watcher Eye", "It sees the link before you do"], ["cursor-18", "Floppy Arrow", "Saved to disk"], ["cursor-19", "Pizza Slice", "Cosmic Crust delivery"], ["cursor-20", "Toy Robot", "Tiny mechanical helper"],
               ["cursor-21", "Tape Pointer", "Rewind before clicking"], ["cursor-22", "Crystal Blade", "Gemwell expedition gear"], ["cursor-23", "Star Fighter", "Game Grid launch mode"], ["cursor-24", "Office Glove", "Corporate web approved"], ["cursor-25", "Orbit Planet", "Officially unofficial OrbitOS"],
-            ].map(([value, title, description]) => settingOption("cursor", value, title, description)).join("")}
+            ].filter(([value])=>state.flags[value+"_downloaded"]).map(([value, title, description]) => settingOption("cursor", value, title, description)).join("")}
           </div>
         </fieldset>
       </main>
@@ -6756,37 +7226,48 @@ function chatWindow() {
   const pendingKey = `aim:${activeAimOwnerId}`;
   const pending = pendingDirectReplies.has(pendingKey);
   const modelStarting = aiStatus.phase === "loading" || aiStatus.phase === "warming";
-  const statusLabel = aiStatus.phase === "error"
+  const statusLabel = !aiStatus.modelAvailable || aiStatus.phase === "error"
     ? "OIM service unavailable"
     : modelStarting
-      ? "Connecting to OIM service…"
+      ? "Starting chat on this computer…"
       : pending
         ? "Sending message…"
         : "Connected to Orbit Messaging";
 
   const messageHtml = conversation.map((message) => {
+    const filed = filedMessage(message.id);
     return `<article class="chat-message ${message.role === "owner" ? "character" : "player"}">
       <header><b>${message.role === "player" ? "You" : escapeHtml(message.author || persona.screenName)}</b><time>${new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time></header>
+      ${filed ? `<span class="filed-stamp">FILED • ${filed}</span>` : ""}
+      ${message.id === "mira-welcome-1999" && state.flags.radio_correction
+        ? '<p data-borrowed-name><b>OIM • CORRECTED SENDER</b><br>Sent by C9 under Mira’s name. She was signed out. Entry 1041 covers this greeting only. The log can’t vouch for the rest of the conversation.</p>' : ""}
       <p>${escapeHtml(message.text)}</p>
+      ${message.linkUrl && pages[message.linkUrl] && pageAvailable(pages[message.linkUrl])
+        ? `<button class="mail-page-link" data-message-page="${escapeHtml(message.linkUrl)}">${escapeHtml(filed ? "Reopen linked page" : message.linkLabel ?? "Open in Orbit Explorer")}</button>`
+        : ""}
     </article>`;
   }).join("");
 
   const pendingHtml = pending
-    ? `<div class="typing-indicator"><i></i><i></i><i></i><span>${modelStarting ? "Connecting…" : "Sending…"}</span></div>`
+    ? `<div class="typing-indicator"><i></i><i></i><i></i><span>${modelStarting ? "Starting local chat…" : "Sending…"}</span></div>`
     : "";
   const empty = !messageHtml && !pending
-    ? `<div class="chat-empty"><b>${escapeHtml(persona.screenName)} is ${activeNow ? "online" : "away"}.</b><span>${activeNow ? "Messages should be answered quickly while they are online." : `Usually online ${escapeHtml(activeHours)}.`}</span><span>${modelStarting ? "Connecting to Orbit Messaging…" : "Type below to start chatting."}</span></div>`
+    ? `<div class="chat-empty"><b>${escapeHtml(persona.screenName)} is ${activeNow ? "online" : "away"}.</b><span>${activeNow ? "Messages should be answered quickly while they are online." : `Usually online ${escapeHtml(activeHours)}.`}</span><span>${modelStarting ? "You can read messages while chat starts." : "Type below to start chatting."}</span></div>`
     : "";
+  const arrived = new Set<string>();
+  const contacted = new Set<string>();
+  for (const message of state.directMessages) {
+    if (message.channel !== "aim") continue;
+    if (message.role === "player") contacted.add(message.ownerId);
+    else if (deliveryIsAvailable(message.availableAt, state.gameTime)) arrived.add(message.ownerId);
+  }
   const availableContacts = Object.entries(CHARACTER_CONTACTS)
-    .filter(([ownerId, contact]) => (contact.aim || ownerId === activeAimOwnerId || state.directMessages.some((message) =>
-      message.ownerId === ownerId && message.channel === "aim"
-    )) && (
-      ownerId === "mira_917" ||
-      (ownerId === "ghostline" && state.storyPhase >= 2) ||
-      ownerId === activeAimOwnerId ||
-      state.directMessages.some((message) => message.ownerId === ownerId && message.channel === "aim" && message.role === "owner") ||
-      state.visited.includes(CHARACTER_HOME_URLS[ownerId])
-    ));
+    .filter(([ownerId, contact]) => ownerId === activeAimOwnerId || arrived.has(ownerId) ||
+      ownerId === "mira_917" || (ownerId === "ghostline" && state.storyPhase >= 2) ||
+      ((contact.aim || contacted.has(ownerId)) && state.visited.includes(CHARACTER_HOME_URLS[ownerId])));
+  // A message can be several screens down the More list. Keep the tabs stable
+  // and offer a direct route to the next conversation with an unread message.
+  const nextUnread = unreadDirectMessages("aim").find(message => CHARACTER_CONTACTS[message.ownerId]);
   let visibleContacts = availableContacts.slice(0, 4);
   const activeContact = availableContacts.find(([ownerId]) => ownerId === activeAimOwnerId);
   if (activeContact && !visibleContacts.some(([ownerId]) => ownerId === activeAimOwnerId)) {
@@ -6811,16 +7292,19 @@ function chatWindow() {
     : "";
 
   return windowShell("chat", `${persona.screenName} - OIM`, "◎", `
-    <div class="aim-menu"><button data-ai-reset>Clear Chat</button></div>
+    <div class="aim-menu">
+      <button data-ai-reset>Clear Chat</button>
+      ${nextUnread ? `<button data-next-unread data-aim-contact="${escapeHtml(nextUnread.ownerId)}">Next unread » ${escapeHtml(CHARACTER_CONTACTS[nextUnread.ownerId].screenName)}</button>` : ""}
+    </div>
     <nav class="aim-buddy-tabs">${contactButtons}${contactOverflow}</nav>
     <div class="aim-contact">
       <div class="aim-avatar">${escapeHtml(persona.displayName.slice(0, 1))}</div><div><b>${escapeHtml(persona.screenName)}</b><span class="${activeNow ? "" : "away"}"><i></i> ${activeNow ? "Online" : `Away — usually online ${escapeHtml(activeHours)}`}</span><small>“${escapeHtml(persona.statusMessage)}”</small></div>
       <aside><b>PRIVATE CHAT</b><span>ORBIT MESSAGING</span></aside>
     </div>
-    <div class="chat-transcript" id="chat-transcript">${empty}${messageHtml}${pendingHtml}</div>
+    <div class="chat-transcript" id="chat-transcript" ${conversation.length === 1 && conversation[0].id === "mira-welcome-1999" ? "data-welcome" : ""}>${empty}${messageHtml}${pendingHtml}</div>
     ${chatError ? `<div class="chat-error">${escapeHtml(chatError)}</div>` : ""}
     <form class="chat-form">
-      <textarea name="message" maxlength="500" rows="2" placeholder="${modelStarting ? "Connecting…" : "Type an instant message…"}" ${pending || modelStarting || !aiStatus.modelAvailable ? "disabled" : ""}></textarea>
+      <textarea name="message" maxlength="500" rows="2" placeholder="${modelStarting ? "Starting local chat…" : !aiStatus.modelAvailable ? "Messaging unavailable" : "Type an instant message…"}" ${pending || modelStarting || !aiStatus.modelAvailable ? "disabled" : ""}></textarea>
       <button ${pending || modelStarting || !aiStatus.modelAvailable ? "disabled" : ""}>${pending ? "Sending…" : modelStarting ? "Loading…" : "Send"}</button>
     </form>
     <footer class="ai-statusbar"><span data-ai-phase>${escapeHtml(statusLabel)}</span><span data-ai-elapsed>${pending ? "Sending…" : activeNow ? "Online" : "Away"}</span></footer>`);
@@ -6840,7 +7324,7 @@ function helperWindow() {
     : `<div class="helper-welcome"><b>Hi! I’m Orbit Pal!</b><p>Ask me how to use OrbitOS or explore OrbitNet. I can offer general hints, but I won’t spoil puzzles.</p></div>`;
   const discoveryTips = `<details class="helper-did-you-know" ${messages.length ? "" : "open"}>
     <summary>DID YOU KNOW? Orbit keeps moving while you’re away.</summary>
-    <span>☾ Sleep from the Start menu to pass time. Replies, comments, and page activity can appear while you’re away.</span>
+    <span>☾ Sleep from the Orbit menu to pass time. Replies, comments, and page activity can appear while you’re away.</span>
     <span>☏ Orbit’s people know different things. Ask about names, dates, records, rumors, or details on their pages.</span>
     <span>⌕ A puzzle can be a group project. Page owners may offer one piece even when nobody has the whole answer.</span>
   </details>`;
@@ -6878,10 +7362,10 @@ function startupScreen() {
     return `<main class="startup-screen desk-stage ${startupStage}">
       <div class="desk-camera" style="--monitor-origin-x:${bootMonitorZoom.originX}px;--monitor-origin-y:${bootMonitorZoom.originY}px;--monitor-pan-x:${bootMonitorZoom.panX}px;--monitor-pan-y:${bootMonitorZoom.panY}px">
         <div class="desk-artboard">
-          <img class="startup-desk-art" src="${titleArtworkUrl}" alt="A powered-off beige computer on a desk at night">
+          <img class="startup-desk-art" src="${titleArtworkUrl}" alt="A rounded ivory and sea-glass Orbit internet appliance on a desk at night">
           <div class="desk-vignette"></div>
           <div class="screen-flicker" aria-hidden="true"></div>
-          <button class="computer-power" data-power aria-label="Turn on the computer"><i></i><span>POWER ON</span></button>
+          <button class="computer-power" data-power aria-label="Turn on the Orbit appliance"><i></i><span>WAKE ORBIT</span></button>
         </div>
       </div>
       <div class="game-title"><small>AN ORBIT NETWORK EXPERIENCE</small><h1>SURFIN' THE NET</h1><p>Some pages were never meant to be found.</p></div>
@@ -6892,16 +7376,16 @@ function startupScreen() {
   if (startupStage === "bios") {
     return `<main class="startup-screen bios-stage">
       <section class="bios-copy">
-        <header>ORBIT SYSTEMS POST BIOS v2.04 &nbsp; Copyright (C) 1999</header>
-        <p style="--line:0">CopperPeak Summit II Compatible CPU at 350 MHz</p>
-        <p style="--line:1">Memory Test: 65536K OK</p>
-        <p style="--line:2">Primary Master: QUANTUM FIREBALL 4.3GB</p>
-        <p style="--line:3">Primary Slave: ORBIT CD-ROM 24X</p>
-        <p style="--line:4">Keyboard... Detected &nbsp;&nbsp; Mouse... Detected</p>
-        <p style="--line:5">Initializing Plug and Play Cards...</p>
-        <p style="--line:6">OrbitLink 56K Voice/Data/Fax Modem........ OK</p>
-        <p style="--line:7">Booting from C:\\</p>
-        <footer>Press DEL to enter SETUP</footer>
+        <header>ORBIT / PERSONAL NETWORK APPLIANCE</header>
+        <p style="--line:0">Waking your little corner of the network...</p>
+        <p style="--line:1">OrbitOS embedded system 2.04 / 1999</p>
+        <p style="--line:2">Local memory........................ READY</p>
+        <p style="--line:3">Personal archive.................... READY</p>
+        <p style="--line:4">Keyboard and pointer................ READY</p>
+        <p style="--line:5">App channels........................ READY</p>
+        <p style="--line:6">OrbitLink 56K modem.................. READY</p>
+        <p style="--line:7">Opening OrbitOS...</p>
+        <footer>YOUR WORLD. A LITTLE MORE CONNECTED.</footer>
       </section>
       ${scanlines}
     </main>`;
@@ -6911,7 +7395,7 @@ function startupScreen() {
     return `<main class="startup-screen splash-stage">
       <section class="orbitos-splash">
         <div class="orbit-mark"><span>O</span></div>
-        <div><small>Orbit Systems presents</small><h1><b>ORBIT</b>OS <em>98</em></h1><p>Where do you want to go tonight?</p></div>
+        <div><small>Orbit personal network appliance</small><h1><b>ORBIT</b>OS</h1><p>Where do you want to go tonight?</p></div>
       </section>
       <div class="os-load-track"><i></i><i></i><i></i><i></i><i></i></div>
       ${scanlines}
@@ -6934,7 +7418,7 @@ function startupScreen() {
         </form>`;
     return `<main class="startup-screen login-stage">
       <div class="login-clouds"></div>
-      <header class="login-logo"><b>ORBIT</b><span>OS</span><em>98</em></header>
+      <header class="login-logo"><b>ORBIT</b><span>OS</span></header>
       <section class="login-panel">
         <h1>Welcome to OrbitOS</h1>
         <p>${localName ? "Select a user to begin." : "Choose a name for this new game."}</p>
@@ -6947,7 +7431,7 @@ function startupScreen() {
 
   return `<main class="startup-screen dialup-stage">
     <div class="dialup-wallpaper">
-      <div class="wallpaper-logo"><span>ORBIT</span><b>OS</b><small>98</small></div>
+      <div class="wallpaper-logo"><span>ORBIT</span><b>OS</b></div>
     </div>
     <section class="dialup-dialog">
       <header>Connect to OrbitNet</header>
@@ -7017,6 +7501,11 @@ function beginAiPreload() {
 }
 
 function prepareFreshDesktopSession() {
+  logOpen = false;
+  logQuery = logDay = "";
+  storyFormErrors.clear();
+  caseDrafts.clear();
+  pageDraft = undefined;
   if (sleepTransitionTimer !== null) {
     window.clearTimeout(sleepTransitionTimer);
     sleepTransitionTimer = null;
@@ -7047,6 +7536,8 @@ function prepareFreshDesktopSession() {
   chatError = "";
   activeAimOwnerId = "mira_917";
   mailComposeOwnerId = null;
+  mailFolder = "inbox";
+  mailScroll.inbox = mailScroll.sent = 0;
   selectedMailMessageId = null;
   helperPanelOpen = false;
   state.currentUrl = "web://home";
@@ -7249,6 +7740,7 @@ function bindStartupEvents() {
       return;
     }
     state.playerName = name;
+    remember(state, "login", "Got the old machine working. I picked a screen name and it let me right in.");
     loginNameError = "";
     await saveState();
     await loginUser(true);
@@ -7258,17 +7750,35 @@ function bindStartupEvents() {
 function sleepDialog() {
   if (!sleepDialogOpen) return "";
   const gameDate = new Date(state.gameTime);
-  const timeLabel = new Intl.DateTimeFormat([], { weekday: "long", hour: "numeric", minute: "2-digit" }).format(gameDate);
+  const tomorrow = new Date(gameDate);
+  tomorrow.setDate(tomorrow.getDate()+1);
+  tomorrow.setHours(7, 0, 0, 0);
+  const morning = new Date(gameDate);
+  morning.setHours(7, 0, 0, 0);
+  const forecast = (target: Date | number) => {
+    const until = typeof target === "number" ? new Date(gameDate.getTime() + target * 3600000) : target;
+    const count = publishedStories({ ...state, gameTime: localGameTimeString(until) })
+      .filter(post => post.publishedAt > state.gameTime).length;
+    const hints = [];
+    if (count) hints.push(count + (count === 1 ? " new post" : " new posts"));
+    if (arrivals(state,state.gameTime,localGameTimeString(until)).length) hints.push("My Page activity");
+    if (returnsDue(state,localGameTimeString(until))) hints.push("Northbridge receipt");
+    else if (scheduledDeliveryNotice(gameDate, until)) hints.push("Message due");
+    return hints.length ? '<strong>' + hints.join(" · ") + '</strong>' : "";
+  };
+  const dayLabel = tomorrow.toLocaleDateString("en-US",{weekday:"short", month:"short",day:"numeric"});
+  const timeLabel = new Intl.DateTimeFormat([], { weekday: "long", month:"short", day:"numeric", hour: "numeric", minute: "2-digit" }).format(gameDate);
   return `<div class="system-dialog-backdrop">
     <section class="sleep-dialog">
       <header>Sleep Mode <button data-sleep-cancel aria-label="Close">&times;</button></header>
       <main><div class="sleep-moon">☾</div><div><h2>How long should ${escapeHtml(playerName())} sleep?</h2><p>Current time: <b>${escapeHtml(timeLabel)}</b></p></div></main>
       <div class="sleep-options">
-        <button data-sleep-hours="1"><b>Take a nap</b><span>Advance 1 hour</span></button>
-        <button data-sleep-hours="3"><b>Sleep a while</b><span>Advance 3 hours</span></button>
-        <button data-sleep-hours="morning"><b>Until morning</b><span>Wake at 7:00 AM</span></button>
+        <button data-sleep-hours="1"><b>Take a nap</b><span>Advance 1 hour</span>${forecast(1)}</button>
+        <button data-sleep-hours="3"><b>Sleep a while</b><span>Advance 3 hours</span>${forecast(3)}</button>
+        <button data-sleep-hours="morning"><b>Until tomorrow</b><span>${dayLabel} • 7 AM</span>${forecast(tomorrow)}</button>
       </div>
-      <footer>Orbit keeps moving while you sleep. Replies may arrive, comments may change, and people may post elsewhere on the network.</footer>
+      ${gameDate < morning ? `<button class="early-wake" data-sleep-hours="today">Wake today at 7 AM ${forecast(morning)}</button>` : ""}
+      ${sleepPreview(state)}
     </section>
   </div>`;
 }
@@ -7297,55 +7807,94 @@ function phaseTransitionScreen() {
     <div class="phase-transition-card">
       <div class="phase-transition-moon">☾</div>
       <small>ORBITOS SESSION SUSPENDED</small>
-      <h1>${phaseTwo ? "FOUR DAYS LATER, ORBIT FEELS DIFFERENT" : phaseThree ? "TRAFFIC SURGED WHILE YOU WERE AWAY" : phaseFive ? "BIG RANDY HAS BEEN BUSY" : phaseSix ? "THE WEB STOPS LOOKING LIKE ITSELF" : phaseSeven ? "THE CLEAN INDEX HOLDS" : "EVERYBODY HEARD SOMETHING LOUDER"}</h1>
+      <h1>${phaseTwo ? "FOUR DAYS LATER, ORBIT FEELS DIFFERENT" : phaseThree ? "TRAFFIC SURGED WHILE YOU WERE AWAY" : phaseFive ? "BIG RANDY HAS BEEN BUSY" : phaseSix ? "THE WEB STOPS LOOKING LIKE ITSELF" : phaseSeven ? "THE CLEAN INDEX HOLDS" : "THE MORNING EDITION"}</h1>
       <p>${phaseTwo
-        ? "You passed around DarkRaven's ridiculous Dream Eater theory because the evidence underneath it refused to go away. Friends told friends: come prove this kid wrong. Printed URLs reached schools, record shops, and regular-web message boards. By the time you dial back in, fresh accounts are comparing theories, old members are posting again, and Orbit has added a zone for the arrivals. Some came to solve the mystery and stayed for strange pages, music, jokes, and people who answered back. A second little crowd is forming around Byte Barn's forgotten television jingle: some remember it instantly, some have never heard it, and local musicians are already trading covers."
+        ? state.flags.raven_notes_only
+          ? "You kept Raven’s file to yourself. For three nights you took calls on paper beside the unplugged modem. Your list of dates and call signs went much further. Someone pinned a copy to a record shop bulletin board. Now the station phone won’t stop ringing, and Orbit has a whole new neighborhood. Half the new callers want to compare tapes. The other half want to know who remembers the Byte Barn jingle."
+          : "You spent three nights taking calls on paper beside the unplugged modem. By the second night someone had printed Raven’s Dream Eater theory and taped it to a record shop window. Underneath, in red marker, someone wrote PROVE IT. Now Orbit has a whole new neighborhood. People came to argue about the evidence. A few stayed to record their own versions of the Byte Barn jingle."
         : phaseThree
-          ? "The recovered archive brought more explorers, more rumors, and more strain. Meanwhile, the community's Byte Barn covers spread beyond Orbit. While you were away, a paid countdown appeared above the directory: the member-made playlist is still playing, but ten unknown signals are answering it. Old identities are posting faster, and the system is beginning to lose track of who is speaking."
+          ? "Your report was at the top of the directory last night. This morning there’s a countdown in its place. Three people who left Orbit years ago are posting again. Their old pages hold pieces of the password for the computer downstairs. Check Case Notes to trace their replies."
           : phaseFive
-            ? "Two days after following Big Randy's harmless first post, copies of him have appeared in unrelated zones. For now they are only pages: loud, repetitive, and implausibly enthusiastic. WideWorld's Reunion Directory calls the spread improved discovery. ByteForge users call it suspicious."
+            ? "Two days pass. Carla sends you a link to a man in Pet Planet. Same smile as the fellow on the picnic notice. Same exclamation marks. She wants you to read the bit about the van."
             : phaseSix
-              ? "The same Randy panel is now arriving inside unrelated public pages. False navigation, repeated slogans, and nuisance windows make the regular web difficult to use, but no original page was changed. ByteForge stays clean on its separate connection, and its old SilverDial notes finally explain what is happening."
+              ? "At 2 AM you hear pins falling behind a man’s voice. “Sorry. Had to put the shoes away. I paid for ONE page. They say if I want the others down I have to ask the owners.” Now Dot has a picture of him on her own page. She swears she can’t see it at home. Check her mail against the copy at the library."
               : phaseSeven
-                ? "The evidence report spread before WideWorld could bury it, and ORBITFIX.PAK propagated through the clean index. The foreign objects are gone. Pristine pages, mail, music, comments, and saved files return exactly as they were."
-              : "You found the system behind the people and tried to put the evidence into circulation. Before the report could travel, Byte Barn Forever dropped with ten major artists and a one-night festival. The truth is online. Almost everybody is talking about the jingle."}</p>
+                ? "Dot is back in the library. The recipe fits on one sheet again. WideWorld has shut the gateway off “pending review.” At the bottom of the statement somebody has written a phone number in blue pencil. Mack wants you to see what the club decided about the original page."
+              : "By seven your report has seven replies. The countdown on Orbit’s front page has run out. There’s a note in your mailbox from Mira at 91.7."}</p>
       <div class="phase-transition-clock"><span>${new Intl.DateTimeFormat([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(sleptFrom)}</span><b>→</b><span>${new Intl.DateTimeFormat([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(wokeAt)}</span></div>
-      <button data-phase-wake>${phaseTwo ? "DIAL BACK IN // SEE WHAT GREW" : phaseThree ? "WAKE UP // FOLLOW THE SIGNAL" : phaseFive ? "WAKE UP // COUNT THE RANDYS" : phaseSix ? "WAKE UP // TRACE THE BRIDGE" : phaseSeven ? "WAKE UP // VERIFY THE CLEANUP" : "WAKE UP // SEE WHAT BURIED THE STORY"}</button>
+      <button data-phase-wake>${phaseTwo ? "DIAL BACK IN // SEE WHAT GREW" : phaseThree ? "WAKE UP // FOLLOW THE SIGNAL" : phaseFive ? "WAKE UP // COUNT THE RANDYS" : phaseSix ? "WAKE UP // TRACE THE BRIDGE" : phaseSeven ? "WAKE UP // VERIFY THE CLEANUP" : "WAKE UP // CHECK THE FRONT PAGE"}</button>
     </div>
   </section>`;
 }
 
 function phaseTransitionPromptScreen() {
   if (!phaseTransitionPrompt) return "";
+  if (phaseTransitionPrompt === 6) return compareZoneReturns(selectedZoneReturn, pages);
   const phaseTwo = phaseTransitionPrompt === 2;
   const phaseThree = phaseTransitionPrompt === 3;
   const phaseFive = phaseTransitionPrompt === 5;
-  const phaseSix = phaseTransitionPrompt === 6;
   const phaseSeven = phaseTransitionPrompt === 7;
   return `<section class="phase-transition-overlay phase-transition-prompt">
     <div class="phase-transition-card">
       <div class="phase-transition-moon">☾</div>
-      <small>${phaseTwo ? "BEFORE YOU STEP AWAY FOR A FEW DAYS..." : "BEFORE YOU STEP AWAY FOR A DAY..."}</small>
-      <h1>${phaseTwo ? "YOU TELL A FEW FRIENDS WHAT YOU FOUND" : phaseThree ? "YOU SEND THE FINDINGS TO THE OTHER INVESTIGATORS" : phaseFive ? "YOU FOLLOW BIG RANDY'S FIRST POST" : phaseSix ? "YOU FOLLOW THE WIDEWORLD TRACE" : phaseSeven ? "YOU DISTRIBUTE THE CLEANUP PATCH" : "YOU COPY THE CONTINUITY RECORD"}</h1>
+      <small>${phaseTwo ? "BEFORE YOU STEP AWAY FOR A FEW DAYS..." : phaseFive ? "BEFORE YOU STEP AWAY FOR TWO DAYS..." : "BEFORE YOU STEP AWAY FOR A DAY..."}</small>
+      <h1>${phaseTwo ? "WHAT DO YOU SEND MIRA?" : phaseThree ? "YOU SEND THE FINDINGS TO THE OTHER INVESTIGATORS" : phaseFive ? "YOU FOLLOW BIG RANDY'S FIRST POST" : phaseSeven ? "YOU DISTRIBUTE THE CLEANUP PATCH" : "YOU COPY THE CONTINUITY RECORD"}</h1>
       <p>${phaseTwo
-        ? "DarkRaven's evil dream-alien invasion is obviously homemade hacker theater. The number groups, Glass Lake paperwork, autonomous traffic, and recovered OrbitOS address beneath it are not so easy to dismiss. Raven found something real and gave it the least satisfying explanation possible. You pass the file to a few people who might enjoy proving him wrong, then leave the dusty network alone long enough for word to travel."
+        ? "“give me four days,” Mira writes. “i’ll put a call out on the night shift. leave the phone free in case somebody rings you back.” Your notes have the dates, the missing numbers and the Glass Lake reference. The full file includes Raven’s name and his private theory."
         : phaseThree
-          ? "The Adaptive Index findings are real enough to matter and incomplete enough to be dangerous. You send copies and your notes to the people following the three cases, then give OrbitNet a full day to react before returning the following morning."
+          ? "Eleven people wanted to speak. A made-up radio poll convinced ten of them to stay quiet. Orbit bought that script. You send the study to the others with one question. “Who’s been choosing what we see on the front page?”"
           : phaseFive
-            ? "The page is silly and harmless: one loud man, one minivan, and more exclamation marks than information. You add it to the public reunion ring and step away for two days."
-            : phaseSix
-              ? "The page signatures, the 1996 ByteForge thread, and WideWorld's archive all point to the same inherited bridge object. You leave the web alone long enough for the next wave to reveal itself, then plan to work from the terminal."
-              : phaseSeven
-                ? "The evidence report is public and ORBITFIX.PAK is moving through the old dial-up network. You disconnect long enough for every community index to rebuild from its pristine copy."
-              : "The continuity record explains the impersonated accounts, synthetic traffic, and planted mysteries. You save a copy and send it to the people still comparing notes, then give Orbit a full day to react before returning the following morning."}</p>
-      <button data-phase-sleep>${phaseTwo ? "STEP AWAY // COME BACK IN FOUR DAYS" : "STEP AWAY // RETURN THE FOLLOWING MORNING"}</button>
+            ? "One man, one minivan, and enough exclamation marks for the entire directory. You add Randy to your reunion ring and step away for two days."
+            : phaseSeven
+              ? "Mack checks the last return. “Library printer, page one. Lemon squares. Three hundred and fifty degrees. Two for Mother.” He lets the printer run. Your report is going up in the window of every shop WideWorld tried to bill. The club votes on page 441 in the morning."
+              : "Orbit kept copies of people’s letters and used them to write new ones. You attach the log to a message. “Check your sent mail. Did you write everything in there?” You’ll dial back in tomorrow morning to see who answers."}</p>
+      ${phaseTwo ? `<button data-phase-sleep data-share="notes">SEND MY NOTES ONLY</button>
+        <button data-phase-sleep data-share="file">SEND RAVEN’S FULL FILE</button>
+        <button data-phase-reread>KEEP READING</button>` :
+        `<button data-phase-sleep>${phaseFive ? "STEP AWAY // COME BACK IN TWO DAYS" : "STEP AWAY // RETURN THE FOLLOWING MORNING"}</button>${phaseThree || phaseTransitionPrompt === 4 || phaseSeven ? "<button data-phase-reread>KEEP READING</button>" : ""}`}
     </div>
   </section>`;
 }
 
+const puzzleInputs = "[data-line-test] input, [data-case-unlock] input:not([type=checkbox]):not([type=radio]), [data-darkraven-vault] input, [data-darkraven-conclusion] input, [data-continuity-login] input";
+
 function render() {
+  const activeEditorField = document.activeElement?.closest("[data-build-home]") ? document.activeElement as HTMLInputElement : null;
+  const editorIndex = activeEditorField ? Array.from(activeEditorField.form!.elements).indexOf(activeEditorField) : -1;
+  const caret = activeEditorField?.selectionStart;
+  const logScroll = document.querySelector<HTMLElement>(".log-paper")?.scrollTop;
+  // The shell replaces the whole desktop on each selection. Keep the list
+  // steady, but start new letters and new terminal threads at the top.
+  const previousList = document.querySelector<HTMLElement>(".mail-message-list");
+  if (previousList) mailScroll[previousList.dataset.folder as MailFolder] = previousList.scrollTop;
+  const preview = document.querySelector<HTMLElement>("#mail-preview");
+  const letterTop = preview?.dataset.message === selectedMailMessageId ? preview?.scrollTop : 0;
+  const threadKey = JSON.stringify([state.bbs.connected, state.bbs.selectedBoardId, state.bbs.selectedThreadId]);
+  const terminal = document.querySelector<HTMLElement>(".bbs-terminal");
+  const threadTop = terminal?.dataset.thread === threadKey ? terminal.scrollTop : 0;
+  const logCursor = document.activeElement instanceof HTMLInputElement && document.activeElement.matches(".log-tools input")
+    ? document.activeElement.selectionStart : null;
+  // Keep partial answers through retries and background activity on this page.
+  // A player may leave a terminal several times to check sources.
+  document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-case-unlock] input, [data-case-unlock] select, [data-line-test] input").forEach(input => {
+    const value = input instanceof HTMLInputElement && input.matches("[type=checkbox], [type=radio]") ? (input.checked ? input.value : "") : input.value;
+    if (input.type !== "radio" || value) caseDrafts.set(renderedBrowserUrl + "#" + input.name, value);
+  });
+  const answers = renderedBrowserUrl === state.currentUrl
+    ? Array.from(document.querySelectorAll<HTMLInputElement>(puzzleInputs), input => ({
+        form: input.form?.getAttributeNames().find(name => name.startsWith("data-")),
+        name: input.name, value: input.value, focused: input === document.activeElement,
+        start: input.selectionStart, end: input.selectionEnd
+      }))
+    : [];
   const existingViewport = document.querySelector<HTMLElement>(".browser-viewport");
-  if (existingViewport) browserScrollPositions.set(renderedBrowserUrl, existingViewport.scrollTop);
+  if (existingViewport) {
+    const caseId = existingViewport.querySelector<HTMLElement>("[data-case-unlock]")?.dataset.caseUnlock;
+    const opened = (caseId && state.flags[MYSTERY_UNLOCK_FLAGS[caseId]]) ||
+      (state.flags.continuity_console_unlocked && existingViewport.querySelector("[data-continuity-login]")) ||
+      (state.flags.darkraven_vault_unlocked && existingViewport.querySelector("[data-darkraven-vault]"));
+    browserScrollPositions.set(renderedBrowserUrl, opened ? 0 : existingViewport.scrollTop);
+  }
   const existingSettingsScroller = document.querySelector<HTMLElement>(".settings-window .settings-layout > main");
   if (existingSettingsScroller) settingsScrollTop = existingSettingsScroller.scrollTop;
   const existingChatTranscript = document.querySelector<HTMLElement>("#chat-transcript");
@@ -7365,52 +7914,97 @@ function render() {
     return;
   }
 
-  const unreadMailCount = unreadDirectMessages("email").length;
+  const unreadMailCount = unreadDirectMessages("email").length
+    + Number(!state.flags.mail_read_welcome)
+    + Number(Boolean(state.flags.signal_note_downloaded && !state.flags.mail_read_receipt));
   const unreadAimCount = unreadDirectMessages("aim").length;
   root.innerHTML = `<main class="desktop story-phase-${state.storyPhase} infection-level-${state.infection.level} theme-${state.settings.theme} wallpaper-${state.settings.wallpaper} cursor-${state.settings.cursor}">
-    <div class="wallpaper-logo"><span>ORBIT</span><b>OS</b><small>98</small></div>
-    <div class="desktop-icons">
+    <header class="appliance-brand"><b>ORBIT</b><span>personal network appliance</span></header>
+    <section class="appliance-home" aria-label="OrbitOS home">
+    <div class="appliance-hub"><small>YOUR ORBIT</small><b>Orbit<span>OS</span></b><span>${escapeHtml(playerName())}</span><small>CHOOSE A CHANNEL</small></div>
+    <nav class="desktop-icons" aria-label="App channels">
       <button data-open="browser"><span class="desktop-icon globe"><img src="${DESKTOP_ICON_URLS.browser}" alt=""></span><b>Orbit Explorer</b></button>
       <button data-open="music"><span class="desktop-icon music"><img src="${DESKTOP_ICON_URLS.music}" alt=""></span><b>OrbitAmp</b></button>
       <button data-open="mail"><span class="desktop-icon mail"><img src="${DESKTOP_ICON_URLS.mail}" alt=""></span>${directMessageBadge(unreadMailCount, "unread emails")}<b>Orbit Mail</b></button>
       <button data-open="files"><span class="desktop-icon folder"><img src="${DESKTOP_ICON_URLS.files}" alt=""></span><b>My Files</b></button>
       <button data-open="chat"><span class="desktop-icon chat"><img src="${DESKTOP_ICON_URLS.chat}" alt=""></span>${directMessageBadge(unreadAimCount, "unread OIM replies")}<b>OIM</b></button>
-      <button data-open="bbs"><span class="desktop-icon terminal"><img src="${DESKTOP_ICON_URLS.bbs}" alt=""></span><b>Orbit Terminal</b></button>
+      <button data-open="bbs"><span class="desktop-icon terminal"><span class="appliance-terminal-glyph" aria-hidden="true">&gt;_</span></span><b>Orbit Terminal</b></button>
       <button data-open="settings"><span class="desktop-icon settings"><img src="${DESKTOP_ICON_URLS.settings}" alt=""></span><b>Settings</b></button>
       ${state.flags.orbit_pal_installed ? `<button data-open="helper"><span class="desktop-icon helper"><img src="${DESKTOP_ICON_URLS.helper}" alt=""></span><b>Orbit Pal</b></button>` : ""}
-    </div>
-    <aside class="sticky-note"><b>THINGS TO TRY</b><span>• Ask people about their pages</span><span>• Sleep to let Orbit update</span><span>• ${state.flags.orbit_pal_installed ? "Ask Orbit Pal for a nudge" : "Download Orbit Pal"}</span></aside>
+    </nav>
+    </section>
+    ${deskPal(state)}
+    <aside class="sticky-note"><b>THINGS TO TRY</b><span>• Ask people about their pages</span><span>• Sleep to let Orbit update</span><span>• Find Orbit Log in My Files</span><span>• ${state.flags.orbit_pal_installed ? "Ask Orbit Pal for a nudge" : "Download Orbit Pal"}</span></aside>
     ${windows.helper.open ? `<button class="desktop-helper" data-helper-talk aria-label="Talk to Orbit Pal"><span class="orbit-pal-body"></span><strong>Orbit Pal</strong><small>Click to talk</small></button>` : ""}
     ${browserWindow()}${mailWindow()}${filesWindow()}${chatWindow()}${bbsWindow()}${orbitAmpWindow()}${settingsWindow()}${helperWindow()}${diagnosticsWindow()}
-    ${state.storyPhase === 6 && state.infection.level >= 3 ? `<aside class="randy-os-nuisance"><b>BIG DESKTOP GUY CHECKING IN!!!</b><span>WideWorld suggests adding Randy to Mail and OIM.</span><button data-randy-dismiss>NOT NOW</button></aside>` : ""}
-    ${notification ? `<div class="toast" role="status"><span>${escapeHtml(notification)}</span><button class="toast-dismiss" data-dismiss-notification aria-label="Dismiss notification">&times;</button></div>` : ""}
-    ${startOpen ? `<div class="start-menu"><header><b>OrbitOS</b><span>98</span></header><button data-open="browser">🌐 Orbit Explorer</button><button data-open="chat">💬 OIM — Orbit Instant Messenger</button><button data-open="mail">✉ Orbit Mail</button><button data-open="files">📁 My Files</button><button data-open="bbs">&gt;_ Orbit Terminal</button><button data-open="settings">⚙ Desktop Settings</button>${state.flags.orbit_pal_installed ? `<button data-open="helper">❔ Orbit Pal</button>` : ""}<button data-open="diagnostics">▤ System Diagnostics</button><hr><button data-session="sleep">☾ Sleep...</button><button data-session="logoff">⇥ Log Off ${escapeHtml(playerName())}</button><button data-session="shutdown">◉ Shut Down</button><hr><button data-reset>↻ New Game</button></div>` : ""}
-    <footer class="taskbar"><button class="start-button ${startOpen ? "pressed" : ""}" data-start><span>◈</span> Start</button><div class="task-buttons">${(Object.keys(windows) as AppId[]).filter((app) => windows[app].open).map((app) => {
+    ${state.storyPhase === 6 && state.infection.level >= 3 && !state.flags.randy_desktop_dismissed ? `<aside class="randy-os-nuisance"><b>BIG DESKTOP GUY CHECKING IN!!!</b><span>WideWorld suggests adding Randy to Mail and OIM.</span><button data-randy-dismiss>NOT NOW</button></aside>` : ""}
+    ${notification ? `<div class="toast" role="status"><span>${escapeHtml(notification)}</span>${notification === wakeNotice ? wakeLinks : ""}<button class="toast-dismiss" data-dismiss-notification aria-label="Dismiss notification">&times;</button></div>` : ""}
+    ${startOpen ? `<div class="start-menu"><header><b>OrbitOS</b><span> / channels</span></header><button data-open="browser">🌐 Orbit Explorer</button><button data-open="chat">💬 OIM — Orbit Instant Messenger</button><button data-open="mail">✉ Orbit Mail</button><button data-open="files">📁 My Files</button><button data-open="bbs">&gt;_ Orbit Terminal</button><button data-open="settings">⚙ Desktop Settings</button>${state.flags.orbit_pal_installed ? `<button data-open="helper">❔ Orbit Pal</button>` : ""}<button data-open="diagnostics">▤ System Diagnostics</button><hr><button data-session="sleep">☾ Sleep...</button><button data-session="logoff">⇥ Log Off ${escapeHtml(playerName())}</button><button data-session="shutdown">◉ Shut Down</button><hr><button data-reset>↻ New Game</button></div>` : ""}
+    <footer class="taskbar"><button class="appliance-home-button" data-appliance-home title="Return to the app channels" aria-label="Return to OrbitOS home">⌂ Home</button><button class="start-button ${startOpen ? "pressed" : ""}" data-start><span>◈</span> Orbit</button><div class="task-buttons">${(Object.keys(windows) as AppId[]).filter((app) => windows[app].open).map((app) => {
       const unread = app === "mail" ? unreadMailCount : app === "chat" ? unreadAimCount : 0;
       return `<button data-task="${app}" class="${!windows[app].minimized && windows[app].z === topZ ? "active" : ""}">${APP_META[app].icon} ${APP_META[app].title}${directMessageBadge(unread)}</button>`;
-    }).join("")}</div><time id="clock"></time></footer>
+    }).join("")}</div><button class="nap-key" data-session="sleep" title="Skip ahead for new posts and replies">☾ Sleep</button><time id="clock"></time></footer>
     ${sleepDialog()}
     ${sleepTransitionScreen()}
     ${phaseTransitionPromptScreen()}
     ${phaseTransitionScreen()}
   </main>`;
+  document.querySelectorAll<HTMLInputElement>(puzzleInputs).forEach(input => {
+    const answer = answers.find(item => item.name === input.name && item.form && input.form?.hasAttribute(item.form));
+    if (!answer) {
+      if (input.form?.matches("[data-case-unlock], [data-line-test]")) input.value = caseDrafts.get(state.currentUrl + "#" + input.name) ?? "";
+      return;
+    }
+    input.value = answer.value;
+    if (answer.focused) {
+      input.focus({ preventScroll: true });
+      input.setSelectionRange(answer.start, answer.end);
+    }
+  });
+  document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-case-unlock] select, [data-case-unlock] input[type=checkbox], [data-case-unlock] input[type=radio]").forEach(input => {
+    const value = caseDrafts.get(state.currentUrl + "#" + input.name);
+    if (input instanceof HTMLInputElement) input.checked = value === input.value;
+    else input.value = value ?? "";
+  });
   storyFormErrors.forEach((message, key) => {
     const error = document.querySelector<HTMLElement>(`[data-story-error="${key}"]`);
     if (error) error.textContent = message;
   });
   decorateUnreadCommentEntrypoints();
+  dressDesktop(root,state);
   bindEvents();
+  const field = document.querySelector<HTMLFormElement>("[data-build-home]")?.elements[editorIndex] as HTMLInputElement | undefined;
+  if (field && !sleepDialogOpen) {
+    field.focus({preventScroll:true});
+    if (caret != null) field.setSelectionRange(caret,caret);
+  }
+  const paper = document.querySelector<HTMLElement>(".log-paper");
+  if (paper && logScroll !== undefined) paper.scrollTop = logScroll;
+  if (logCursor !== null) {
+    const search = document.querySelector<HTMLInputElement>(".log-tools input");
+    search?.focus({ preventScroll: true });
+    search?.setSelectionRange(logCursor, logCursor);
+  }
   syncBrowserViewportBackground();
   syncPageMusic();
   syncGlobalMusic();
   updateClock();
+  const list = document.querySelector(".mail-message-list");
+  if (list) list.scrollTop = mailScroll[mailFolder];
+  const letter = document.querySelector("#mail-preview");
+  if (letter && letterTop) letter.scrollTop = letterTop;
+  const restoredTerminal = document.querySelector<HTMLElement>(".bbs-terminal");
+  if (restoredTerminal) {
+    restoredTerminal.dataset.thread = threadKey;
+    restoredTerminal.scrollTop = threadTop;
+  }
   renderedBrowserUrl = state.currentUrl;
   const savedScrollTop = browserScrollPositions.get(state.currentUrl) ?? 0;
   const restoredViewport = document.querySelector<HTMLElement>(".browser-viewport");
   if (restoredViewport) restoredViewport.scrollTop = savedScrollTop;
   const restoredChatTranscript = document.querySelector<HTMLElement>("#chat-transcript");
   if (restoredChatTranscript) {
-    restoredChatTranscript.scrollTop = chatTranscriptPinnedToBottom
+    restoredChatTranscript.scrollTop = chatTranscriptPinnedToBottom && !restoredChatTranscript.hasAttribute("data-welcome")
       ? restoredChatTranscript.scrollHeight
       : chatTranscriptScrollTop;
   }
@@ -7434,8 +8028,9 @@ function showNotification(message: string, duration = 2600) {
   notification = message;
   render();
   window.setTimeout(() => {
+    if (notification !== message) return;
     notification = "";
-    render();
+    document.querySelector(".toast")?.remove();
   }, duration);
 }
 
@@ -7448,6 +8043,7 @@ function downloadSignalNote() {
     downloadedAt: new Date().toISOString()
   });
   state.flags.signal_note_downloaded = true;
+  remember(state, "signal", "Saved SIGNAL_NOTE.TXT from Night Signal. It’s in My Files.");
   void saveState();
   showNotification("Download complete: SIGNAL_NOTE.TXT");
 }
@@ -7459,10 +8055,11 @@ function downloadOrbitPal() {
   state.downloads.push({
     id: "orbit-pal",
     name: "ORBITPAL.EXE",
-    contents: "ORBIT PAL 1.0\n\nYour friendly OrbitNet help assistant.\nInstalled to C:\\Program Files\\Orbit Pal\\\n\nDouble-click the desktop helper whenever you need general guidance.",
+    contents: "ORBIT PAL 1.0\n\nYour friendly OrbitNet help assistant.\nInstalled to C:\\Program Files\\Orbit Pal\\\n\nOpen Orbit Pal from Home, then click the little guy to ask a question.",
     downloadedAt: new Date().toISOString()
   });
   state.flags.orbit_pal_installed = true;
+  remember(state, "pal", "Installed Orbit Pal. Now there’s somebody here even when everyone else is asleep.");
   windows.helper.open = false;
   windows.helper.minimized = false;
   helperPanelOpen = false;
@@ -7470,7 +8067,29 @@ function downloadOrbitPal() {
   showNotification("Orbit Pal installed! Open the new helper on your desktop.");
 }
 
+function collectDeskware(id: string) {
+  const item=treats.find(t=>t.id===id);
+  if(!item)return;
+  const have=hasTreat(state,item);
+  if(have)state.settings={...state.settings,[item.kind]:item.id};
+  else state.flags[id+"_downloaded"]=true;
+  void saveState();
+  showNotification(have?item.title+" applied. Use Home to see your desktop.":item.title+" added to Desktop Settings.",4000);
+  if(item.where.startsWith("print:")){
+    const photo=document.querySelector<HTMLDetailsElement>('[data-item="'+id+'"]')?.closest("details");
+    if(photo)photo.open=true;
+  }
+}
+
 function downloadCursor(cursorId: string) {
+  const source=Object.values(CURSOR_DOWNLOAD_SOURCES).find(item=>item.cursor===cursorId);
+  if(!source)return;
+  if(state.flags[cursorId+"_downloaded"]){
+    state.settings.cursor=source.cursor as GameState["settings"]["cursor"];
+    void saveState();
+    showNotification("Pointer applied.");
+    return;
+  }
   state.flags[`${cursorId}_downloaded`] = true;
   void saveState();
   showNotification("Cursor file added to your Settings collection.");
@@ -7504,7 +8123,7 @@ function downloadMusicSkin(skinId: string) {
 function scrollChatToBottom() {
   const transcript = document.querySelector<HTMLElement>("#chat-transcript");
   if (transcript) {
-    transcript.scrollTop = transcript.scrollHeight;
+    transcript.scrollTop = transcript.hasAttribute("data-welcome") ? 0 : transcript.scrollHeight;
     chatTranscriptScrollTop = transcript.scrollTop;
     chatTranscriptPinnedToBottom = true;
   }
@@ -7524,24 +8143,90 @@ async function refreshAiProgress() {
     const elapsed = document.querySelector<HTMLElement>("[data-ai-elapsed]");
     if (phase) {
       phase.textContent = aiStatus.phase === "loading" || aiStatus.phase === "warming"
-        ? "Connecting to OIM service…"
+        ? "Starting chat on this computer…"
         : aiStatus.phase === "generating" || aiStatus.phase === "reviewing"
           ? "Sending message…"
-          : aiStatus.phase === "error"
+          : !aiStatus.modelAvailable || aiStatus.phase === "error"
             ? "OIM service unavailable"
             : "Connected to Orbit Messaging";
     }
     if (elapsed) {
-      elapsed.textContent = aiStatus.phase === "generating" || aiStatus.phase === "reviewing" ? "Sending…" : "Ready";
+      elapsed.textContent = aiStatus.phase === "generating" || aiStatus.phase === "reviewing" ? "Sending…" : aiStatus.phase === "loading" || aiStatus.phase === "warming" ? "Please wait" : "Ready";
     }
   } catch {
     // A failed status poll should not replace the actual generation error.
   }
 }
 
+function caseProgress() {
+  return {
+    solved: state.discoveredMysteries,
+    compared: Boolean(state.flags.reports_compared || state.storyPhase >= 3),
+    consoleOpen: Boolean(state.flags.continuity_console_unlocked || state.storyPhase >= 4),
+    shared: state.storyPhase >= 2,
+    notesOnly: Boolean(state.flags.raven_notes_only),
+    campaign: state.storyPhase >= 4,
+    correctionAired: Boolean(state.flags.radio_correction),
+    calledNell: Boolean(state.flags.nell_called)
+  };
+}
+
 function phaseAwareCharacterHintContext(ownerId: string) {
   if (state.storyPhase < 2) return [];
   const sharedRule = "You never know the complete puzzle solution. Give one observation or one person/page to ask next; never assemble a password, hidden address, recovery phrase, or full sequence.";
+  const witnesses: Record<string, [string, string, string]> = {
+    static_abel: ["morrow_five", "Your tape has two porch lights for the county voice and thirteen for Nell. You suspect they boosted the transmitter. You lack the settings.", "Sam showed you the power was unchanged. You wrote better reception on the box in ink and feel foolish about it."],
+    skywatch_sam: ["glass_lake", "Your van switched to a tape of Nell. The power stayed the same on both November passes. You assumed she was a paid reader.", "Cedar told you Nell was a volunteer who never agreed to the broadcast. You only knew how the switch worked."],
+    cedar_wren: ["quiet_county", "All fourteen households trusted Nell Dwyer. Her permission covered a sound check. You think the recording stayed in the van.", "Abel had proof the towers played Nell's voice. You called her and had to admit you had no idea how many heard her."]
+  };
+  const witness = witnesses[ownerId];
+  if (witness && state.discoveredMysteries.includes(witness[0])) {
+    const compared = state.flags.reports_compared;
+    return [sharedRule, "Only when asked about your investigation: " + witness[compared || state.storyPhase >= 3 ? 2 : 1]];
+  }
+  if (state.storyPhase >= 3) {
+    const phase = state.storyPhase;
+    if (phase === 7) {
+      const aftermath: Record<string,string> = {
+        grandma_dot: "Randy’s original note was real. You saved him two lemon squares in a blue tin. The library can print the recipe again.",
+        darkraven_xx: state.flags.shift_answered ? "The boy described your dream before the play aired. You remember the desk answering your name. Let the evidence guide what you admit." : state.flags.shift_started
+          ? "Your private dream has a desk answering roll call in your place. Mira aired a play like it. You are embarrassed that you may have remembered it. The player is comparing call dates with the writer’s paper trail. Don’t claim an alien explanation."
+          : "You traced the page signature to WideWorld. Mack spoke to the real Randy. He only meant to invite his family. You sent the player the ByteForge vote.",
+        mira_917: state.flags.shift_answered ? "You work at the station. The boy was live in 1987. Keep the original reel separate from yesterday’s dub." : state.flags.shift_started
+          ? "You have three dusty school calls and a radio play. The dated call slips are better evidence than the reused carton. Don’t guess who the voices are."
+          : "ByteForge held the public vote in a laundromat. You lent them some school tapes to test a deck.",
+        faxmoth_13: "You can date a play by its production receipts, even when a souvenir program is dated years earlier."
+      };
+      return [sharedRule, "WideWorld’s gateway is disconnected. Page 441 and Dot’s real comments were preserved. No repairs remain.", aftermath[ownerId] ?? "Mack posted the reunion minutes on ByteForge.",
+        ...(state.flags.shift_answered && (ownerId === "mira_917" || ownerId === "darkraven_xx") ? [state.flags.shift_closed ? "The test box can respond to noise. The other Here may be crossed wires. The drawing exercise dates back at least to 1964. Keep Darren’s mother’s drawing private. No proof of aliens." :
+          state.flags.shift_routed ? "A home teaching speaker connected a hospital pupil to a school desk. Mack is testing the pair." :
+          state.flags.shift_aligned ? "An open mic caught Mack and Darren in 1999. The old reel has a school ring. Check the dates on the flood repair slips." :
+          "The school call predates the play. The voice sounds like adult Darren. Mira put a booth monitor recording on Side B. Compare the sounds."] : [])];
+    }
+    const currentEvents = phase === 3
+      ? "The three reports revealed a drill using Nell’s voice without permission. A federal lab followed it with a false radio poll. Orbit bought the scripts. Old accounts have started posting again."
+      : phase === 4
+        ? "C9 recycled the fake nine-in-ten poll from federal trial 12C to bury the report under Byte Barn Forever. The music and festival are real."
+        : phase === 5
+          ? "Big Randy has joined the reunion ring. WideWorld's Community Accelerator is copying his page across Orbit."
+          : "Randy panels are covering personal pages. The originals are intact and ByteForge has a working Patch Bay.";
+    const leads: Record<string, string> = {
+      mira_917: phase === 3 ? "Compare the voices in new comments with the old names signing them. Suggest following one unfamiliar name."
+        : phase === 4 ? (state.flags.radio_correction
+          ? "You corrected the poll on air. A caller asked you to read it again for Frank. The replay is on your station page."
+          : "You repeated the fake poll on air. Ask for the script and a record of how many people were asked. They can send both from Case Notes.")
+        : phase === 5 ? "Ask whether they checked the signature on Randy's own page." : "Computer Help on ByteForge is still reachable through Orbit Terminal.",
+      darkraven_xx: phase === 3 ? "You saved an old OrbitOS bookmark. The Findings page has a path without a host. Mention just one of those leads."
+        : phase === 4 ? "Seeing that poll made you erase your own post about the impersonations. After talking to FaxMoth you decided to type it again."
+        : phase === 5 ? "You remember the SilverDial discussion on the Orbit Old-Timers board." : "Mack's Patch Bay thread is in Files and Shareware.",
+      juniper_gdn: phase === 3 ? "Old pages can still be reached by clicking names under comments. You notice little scraps of writing on those pages."
+        : phase === 4 ? "You found letters sent in your name while your computer was packed away. You phoned Ruth to clear things up."
+        : "Stick to what an ordinary page owner would see. You care about preserving people's pages and messages.",
+      rhymetape_rico: phase === 4 ? "You taped the DJ saying the same line about nine in ten as the Orbit headline. You still love the song." : "You follow the music scene and can talk about the covers. Leave the technical investigation to other people."
+    };
+    if (!leads[ownerId]) return [];
+    return [sharedRule, currentEvents, `Only if asked about the current investigation or what to try next: ${leads[ownerId]}`];
+  }
   const hints: Record<string, string> = {
     mira_917: "You are fascinated that all five cold-reserve Morrow emergency towers reportedly lit during the final Lantern broadcast, but you suspect the resurfaced Orbit copy is using that real event to sell a newer story. If asked for investigation help, suggest comparing what the voice announces with what the transcript actually contains, or asking StaticAbel which parts of his tape share the same recording noise.",
     darkraven_xx: "You think Folded Wire and Index Null are more useful than spectacular rumor pages because they compare documents and dead links. If asked for help, mention that the three conclusion pages end in similar-looking damaged output and suggest comparing the bold pieces without explaining how they combine.",
@@ -7555,6 +8240,11 @@ function phaseAwareCharacterHintContext(ownerId: string) {
 
 function directMessageTopicContext(ownerId: string, playerMessage: string) {
   const normalized = playerMessage.toLowerCase();
+  if (state.storyPhase >= 2 && (ownerId === "darkraven_xx" || ownerId === "mira_917") && /\b(shared?|sent|send|private|trust|file|notes|sorry|aliens?)\b/.test(normalized)) {
+    return [state.flags.raven_notes_only
+      ? "The player sent Mira anonymous technical notes only. Raven appreciates that the player kept his private theory to themselves. Do not blame them for leaking it."
+      : "The player sent Mira Raven's full private file. It circulated beyond Orbit. Raven was embarrassed, and Mira helped spread it. Speak only for yourself."];
+  }
   if (ownerId !== "darkraven_xx") return [];
   if (/\blower rooms?\b/.test(normalized)) {
     return [
@@ -7563,10 +8253,18 @@ function directMessageTopicContext(ownerId: string, playerMessage: string) {
   }
   if (/\b(?:what|which).{0,24}\bnight signal\b.{0,24}\blost\b|\bwhat (?:did|does) (?:mira|night signal) lose\b/.test(normalized)) {
     return [
-      "The player asked what Night Signal lost. Point them toward Mira's 23:17 Operator Field Log and the LOST caller_unknown.wav entry. You may mention that the connection carried the words 'lower room,' but do not state the final password."
+      "The player asked what Night Signal lost. Point them toward entry 042 in Mira’s Operator Field Log for the timing and caller_unknown.wav in her Recording Archive for the words. You may mention that the connection carried the words 'lower room,' but do not state the final password."
     ];
   }
   return [];
+}
+
+// Include queued replies for repeat prevention only. Keep unseen text out of model history.
+function usedDialogueLines(ownerId: string) {
+  return [
+    ...state.directMessages.filter(row => row.ownerId === ownerId && row.role === "owner"),
+    ...state.pageComments.filter(row => row.ownerId === ownerId && row.role === "owner")
+  ].map(row => row.text);
 }
 
 async function sendDirectMessage(ownerId: string, channel: DirectChannel, message: string, subject?: string) {
@@ -7618,6 +8316,9 @@ async function sendDirectMessage(ownerId: string, channel: DirectChannel, messag
     };
     adjustRelationship(ownerId, safeMessage, channel);
     state.directMessages.push(playerEntry);
+    if (channel !== "helper") remember(state, channel + ":" + ownerId,
+      channel === "aim" ? "Sent my first OIM to " + contact.screenName + "." : "Wrote to " + contact.screenName + " by email.");
+    if (conversationQuest.completesLagFavor) remember(state, "favor", "Told LagMaster what Velvet likes to play. Market research, he says.");
     await saveState();
     playerMessageSent = true;
     pendingDirectReplies.delete(key);
@@ -7634,6 +8335,11 @@ async function sendDirectMessage(ownerId: string, channel: DirectChannel, messag
       ownerId,
       channel,
       playerMessage: safeMessage,
+      recoveredSlip: Boolean(state.flags.line_test),
+      caseProgress: caseProgress(),
+      usedLines: usedDialogueLines(ownerId),
+      communityExcerpt: channel === "helper" ? undefined : communityExcerpt(pages, state, ownerId, safeMessage),
+      questReplyDue: conversationQuest.lagHintDue || conversationQuest.markVelvetAsked,
       subject,
       relationshipScore: state.relationships[ownerId] ?? 0,
       recentMessages,
@@ -7647,7 +8353,18 @@ async function sendDirectMessage(ownerId: string, channel: DirectChannel, messag
         visitedUrls: state.visited,
         discoveredMysteries: state.discoveredMysteries,
         darkRavenVaultUnlocked: Boolean(state.flags.darkraven_vault_unlocked),
-        continuityConsoleUnlocked: Boolean(state.flags.continuity_console_unlocked)
+        continuityConsoleUnlocked: Boolean(state.flags.continuity_console_unlocked),
+        revival: state.storyPhase >= 4 ? {
+          correctionAired: Boolean(state.flags.radio_correction),
+          spareDesk: state.flags.shift_closed ? "side B completed" : state.flags.shift_routed ? "bedtime test" : state.flags.shift_aligned ? "routing the school line" : state.flags.shift_answered ? "side A completed, compare booth marks" : state.flags.shift_started ? "investigating the school tapes" : "unopened",
+          newcomerVisible: Boolean(state.flags.randy_first_page_revealed),
+          followingRandy: Boolean(state.flags.phase_five_transition_pending),
+          evidence: state.infection.evidenceIds,
+          parts: state.infection.patchComponents,
+          built: state.infection.patchBuilt,
+          published: state.infection.exposureReportPublished,
+          distributed: state.infection.patchDistributed
+        } : undefined
       } : undefined,
       authoredConversationContext: [
         ...directMessageTopicContext(ownerId, safeMessage),
@@ -7656,7 +8373,7 @@ async function sendDirectMessage(ownerId: string, channel: DirectChannel, messag
       ]
     });
     const availableAt = scheduleReplyAt(ownerId, channel, sentAt);
-    const finalReplyText = finalizeConversationQuestReply(conversationQuest, result.text);
+    const finalReplyText = finalizeConversationQuestReply(conversationQuest, mallReply(state, ownerId, safeMessage) ?? result.text);
     const ownerReply: DirectMessage = {
       id: crypto.randomUUID(),
       ownerId,
@@ -7708,6 +8425,7 @@ function adjustRelationship(ownerId: string, message: string, channel: "public" 
   if (/\b(stupid|idiot|hate|shut up|loser|liar)\b/.test(normalized)) delta -= 4;
   const current = state.relationships[ownerId] ?? 0;
   state.relationships[ownerId] = Math.max(-100, Math.min(100, current + delta));
+  if (channel === "public" && delta >= 0) returnVisit(state,ownerId);
 }
 
 async function submitPageComment(pageUrl: string, message: string) {
@@ -7739,6 +8457,7 @@ async function submitPageComment(pageUrl: string, message: string) {
     };
     adjustRelationship(page.ownerId, safeMessage, "public");
     state.pageComments.push(playerComment);
+    remember(state, "comment:" + pageUrl, "Left a comment on “" + page.title + "”.");
     await saveState();
     playerCommentPosted = true;
     pendingPageComments.delete(pageUrl);
@@ -7756,6 +8475,10 @@ async function submitPageComment(pageUrl: string, message: string) {
       pageTitle: page.title,
       pageSummary: page.summary,
       playerComment: safeMessage,
+      communityExcerpt: communityExcerpt(pages, state, page.ownerId, safeMessage),
+      recoveredSlip: Boolean(state.flags.line_test),
+      caseProgress: caseProgress(),
+      usedLines: usedDialogueLines(page.ownerId),
       recentComments,
       relationshipScore: state.relationships[page.ownerId] ?? 0
     });
@@ -7841,14 +8564,30 @@ function showPassiveNotification(message: string) {
 function advanceGameTime(option: string) {
   const before = new Date(state.gameTime);
   const date = new Date(before);
-  if (option === "morning") {
-    if (date.getHours() >= 7) date.setDate(date.getDate() + 1);
+  if (option.startsWith("calendar:")) {
+    const stop = nextStop(state.gameTime);
+    if (state.storyPhase !== 7 || !stop || option !== "calendar:" + stop[0]) { render(); return; }
+    date.setTime(new Date(stop[0]).getTime());
+  } else if (option === "today") {
+    if (date.getHours() >= 7) { render(); return; }
+    date.setHours(7, 0, 0, 0);
+  } else if (option === "morning") {
+    date.setDate(date.getDate() + 1);
     date.setHours(7, 0, 0, 0);
   } else {
     date.setHours(date.getHours() + Number(option));
   }
   const deliveryNotice = scheduledDeliveryNotice(before, date);
-  state.gameTime = localGameTimeString(date);
+  state.lastSleep = { from: state.gameTime, to: localGameTimeString(date) };
+  state.gameTime = state.lastSleep.to;
+  const count = wakePosts(state,publishedStories(state)).length;
+  const visits = arrivals(state,state.lastSleep.from);
+  const news = [
+    count ? count + " new homepage post" + (count === 1 ? "" : "s") + " while you slept." : "",
+    visits.length ? "Activity on your page (" + visits.length + ")." : ""
+  ].filter(Boolean).join(" ");
+  wakeLinks = (count ? '<button data-calendar-open="wake">Read posts ›</button>' : "") +
+    (visits.length ? '<button data-open-mine>My Page ›</button>' : "");
   const hoursElapsed = crossedGameHourBoundaries(before, date);
   rollRandySpread(before, date);
   queueAmbientPostRolls(crossedAmbientPostIntervals(before, date), state.gameTime);
@@ -7860,17 +8599,15 @@ function advanceGameTime(option: string) {
   const wakeSummary = firstSleep
     ? "The network did not pause with you. Check OIM, Mail, and pages you have visited—people may have replied or posted while you were away."
     : deliveryNotice || "Orbit kept moving. Revisit conversations and pages when you want to see what changed.";
-  sleepTransition = { wokeAt: state.gameTime, summary: wakeSummary };
+  sleepTransition = { wokeAt: state.gameTime, summary: news || wakeSummary };
   void saveState();
   render();
   if (sleepTransitionTimer !== null) window.clearTimeout(sleepTransitionTimer);
   sleepTransitionTimer = window.setTimeout(() => {
     sleepTransitionTimer = null;
     sleepTransition = null;
-    showNotification(
-      deliveryNotice || "Time passed on OrbitNet. New comments and page activity may be waiting when you revisit.",
-      5200
-    );
+    wakeNotice = news ? [news,deliveryNotice].filter(Boolean).join(" ") : "";
+    showNotification(wakeNotice || deliveryNotice || "No new homepage posts this time. Check OIM and Mail for replies.", news ? 9000 : 5200);
   }, 1500);
 }
 
@@ -8165,7 +8902,110 @@ function bindMaximartDepartments() {
 }
 
 function bindEvents() {
+  bindCabinet();
+  bindHomebrew();
+  bindMemberToys();
+  bindCurbDepot();
+  bindNightMail();
+  bindRingToy(() => state.settings.musicVolume);
+  bindPorchRadio(() => state.settings.musicVolume);
+  bindSpool(state, saveState, render);
+  bindMall(state, saveState, render, navigate);
+  bindStreet(state,saveState,render,windows.browser.open && !windows.browser.minimized && !sleepDialogOpen);
+  bindRoomcam(state,saveState,render);
+  document.querySelectorAll<HTMLElement>("[data-six-find]").forEach(button => button.addEventListener("click", () => {
+    const time = button.dataset.logTime;
+    const hint = time && depotHint(time);
+    if (hint) {
+      document.querySelector(".six-log output")!.textContent = hint;
+      return;
+    }
+    const stop = takeTime(state, Number(button.dataset.sixFind));
+    if (!stop) return;
+    remember(state,stop.flag,`The last Six called at ${stop.name} at ${stop.time}. Kit’s old timetable still works.`);
+    void saveState();
+    render();
+    document.querySelector(".six-find")?.scrollIntoView({block:"center"});
+  }));
+  document.querySelector<HTMLFormElement>("[data-six-route]")?.addEventListener("submit", event => {
+    event.preventDefault();
+    if (state.currentUrl !== busOffice) return;
+    const form = event.currentTarget as HTMLFormElement;
+    const problem = checkRoute(state,new FormData(form).getAll("stop").map(String));
+    if (problem) { form.querySelector("output")!.textContent=problem; return; }
+    remember(state,"six_ride","Got Kit’s bus moving again. Her mother arranged a good luck sign four stops long.");
+    navigate(busRide);
+  });
+  document.querySelector("[data-six-send]")?.addEventListener("click", () => {
+    writeLenny(state);
+    void saveState();
+    render();
+  });
+  document.querySelector("[data-open-mine]")?.addEventListener("click", () => {
+    notification = "";
+    openApp("browser");
+    navigate(myUrl);
+  });
+  document.querySelectorAll<HTMLElement>("[data-home-jump]").forEach(button => button.addEventListener("click", () => {
+    document.querySelector(`[data-home-part="${button.dataset.homeJump}"]`)?.scrollIntoView({block:"start"});
+  }));
+  document.querySelectorAll<HTMLElement>("[data-thanks]").forEach(button => button.addEventListener("click", () => {
+    thankVisitor(state,button.dataset.thanks!);
+    void saveState();
+    render();
+  }));
+  const maker = document.querySelector<HTMLFormElement>("[data-build-home]");
+  if (maker) {
+    const fields = Array.from(maker.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input,select,textarea"));
+    if (pageDraft) fields.forEach((field,i) => field.value = pageDraft![i]);
+    maker.addEventListener("input", () => { pageDraft = fields.map(field => field.value); });
+    maker.querySelector("[data-nav]")?.addEventListener("click", () => { pageDraft = undefined; });
+    maker.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!publish(state,new FormData(maker))) return;
+      pageDraft = undefined;
+      remember(state,"my-home","I put my own page up on OrbitNet. Now I keep checking the counter.");
+      navigate(myUrl);
+    });
+  }
+  document.querySelectorAll("[data-relay-dot]").forEach(button => button.addEventListener("click", relayDot));
+  document.querySelector("[data-copy-order]")?.addEventListener("click", () => {
+    if (!state.flags.poll_order_copied) {
+      state.flags.poll_order_copied = true;
+      remember(state, "poll-order", "Copied the campaign order. The label sent the songs. Orbit added the headline and used the code from the East Trestle test.");
+      void saveState();
+    }
+    openCaseNotes();
+  });
+  document.querySelectorAll("[data-check-welcome]").forEach(button => button.addEventListener("click", () => {
+    activeAimOwnerId = "mira_917";
+    chatError = "";
+    openApp("chat");
+    const transcript = document.querySelector<HTMLElement>("#chat-transcript");
+    if (transcript) {
+      transcript.scrollTop = chatTranscriptScrollTop = 0;
+      chatTranscriptPinnedToBottom = false;
+    }
+  }));
+  document.querySelector("[data-c9-jump]")?.addEventListener("click", () => {
+    navigate("web://legacy.orbitos.local/admin/continuity");
+    requestAnimationFrame(() => document.querySelector("[data-c9-outcome]")?.scrollIntoView({block:"start"}));
+  });
+  document.querySelectorAll("[data-audit-jump]").forEach(button => button.addEventListener("click", readPollOrder));
+  document.querySelectorAll<HTMLElement>("[data-case-replies], [data-case-jump]").forEach(button => button.onclick = () => {
+    const target = document.querySelector<HTMLElement>(".browser-viewport " + (button.dataset.caseJump || ".page-comments"));
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  });
+  document.querySelectorAll("[data-casebook]").forEach(button => button.addEventListener("click", openCaseNotes));
+  bindLog();
   const browserViewport = document.querySelector<HTMLElement>(".browser-viewport");
+  const movieOwner = browserViewport?.dataset.author;
+  if (movieOwner && CHARACTER_HOME_URLS[movieOwner] === state.currentUrl)
+    mountMovie(browserViewport, movieOwner, () => state.settings.musicVolume,
+      () => offer("win:"+movieOwner,state), collectDeskware);
   document.querySelector<HTMLElement>("[data-scroll-gemwell-top]")?.addEventListener("click", () => {
     browserViewport?.scrollTo({ top: 0, behavior: "smooth" });
   });
@@ -8177,14 +9017,43 @@ function bindEvents() {
     notification = "";
     render();
   });
-  document.querySelector<HTMLElement>("[data-phase-sleep]")?.addEventListener("click", async () => {
+  document.querySelector("[data-story-continue]")?.addEventListener("click", () => promptForPendingPhaseTransition());
+  document.querySelectorAll<HTMLButtonElement>("[data-zone-return]").forEach(button => button.addEventListener("click", () => {
+    const index = Number(button.dataset.zoneReturn);
+    if (phaseTransitionPrompt !== 6 || !RANDY_ZONE_PAGES[index]) return;
+    selectedZoneReturn = index;
+    render();
+    document.querySelector<HTMLButtonElement>(`[data-zone-return="${index}"]`)?.focus({ preventScroll: true });
+  }));
+  document.querySelector<HTMLElement>("[data-phase-reread]")?.addEventListener("click", () => {
+    if (phaseTransitionPrompt === 6) {
+      // Let the player visit the source pages without reopening the comparison.
+      state.flags.phase_six_transition_pending = false;
+      selectedZoneReturn = null;
+      void saveState();
+    }
+    phaseTransitionPrompt = null;
+    render();
+  });
+  document.querySelectorAll<HTMLElement>("[data-phase-sleep]").forEach(button => button.addEventListener("click", async () => {
     const nextPhase = phaseTransitionPrompt;
     phaseTransitionPrompt = null;
     if (!nextPhase) return;
+    if (nextPhase === 2) {
+      state.flags.raven_notes_only = button.dataset.share === "notes";
+      remember(state, "sharing", state.flags.raven_notes_only
+        ? "Sent Mira my notes. Kept Raven’s name and the dream stuff out of it."
+        : "Sent Mira the whole Black File. I hope Raven understands why.");
+    }
+    if (nextPhase === 6) {
+      selectedZoneReturn = null;
+      remember(state, "randy-returns", "Mack’s nine returns for order 441. Eight replies would have gone to WideWorld Sales. The picnic notice was the only one that rang the bowling alley.");
+    }
+    if (nextPhase === 4) remember(state, "report", "Sent the continuity record to the others. I want them to see it for themselves.");
     activateStoryPhase(nextPhase);
     await saveState();
     render();
-  });
+  }));
   document.querySelector<HTMLElement>("[data-phase-wake]")?.addEventListener("click", () => {
     const completedPhase = phaseTransition?.phase;
     phaseTransition = null;
@@ -8193,24 +9062,112 @@ function bindEvents() {
       void saveState();
     }
     prepareFreshDesktopSession();
+    if (completedPhase === 7) {
+      openApp("browser");
+      navigate(rollCall);
+      return;
+    }
     notification = completedPhase === 2
-      ? "Friends told friends: Newbie Nebula is online, FanVerse has a Byte Barn Beat Exchange, and fresh covers are appearing across Orbit."
+      ? "Three stories surfaced after you shared the evidence. Check the Backchannel in Case Notes. Newbie Nebula and the Beat Exchange are online."
       : completedPhase === 3
-        ? "Orbit's Byte Barn covers are front-page news. A paid SoundWave countdown says outside attention is rising while old accounts appear in discussions."
+        ? "The covers made the front page. Three retired accounts just posted replies. Check Case Notes for the C9 recovery strips."
         : completedPhase === 4
-          ? "Byte Barn Forever is live. Your continuity report is online, but the album and festival own the front page."
+          ? "Mira sent a note from 91.7. Check the front page in Orbit Explorer."
           : completedPhase === 5
-            ? "Big Randy now has pages in several zones. Raven found a WideWorld trace in the page marks; ByteForge remains clean on the separate dial-up route."
+            ? "Carla’s spotted Randy over in Pet Planet. Is that the same man who invited you to the picnic?"
             : completedPhase === 6
-              ? "Big Randy panels are now interrupting public pages. ByteForge is still clean, and its old bridge notes match the symptoms."
-              : completedPhase === 7
-                ? "ORBITFIX.PAK removed the WideWorld injection layer. A volunteer maintenance program is now online."
+              ? "Dot’s recipe looks different at the library. She sent you the address."
               : "Orbit is online.";
     render();
   });
   document.querySelectorAll<HTMLElement>("[data-open]").forEach((el) => el.addEventListener("click", () => openApp(el.dataset.open as AppId)));
+  bindDeck(state, () => {
+    if (!sideBOpen(state,mix) || state.flags.shift_aligned) return;
+    state.flags.shift_aligned = true;
+    remember(state, "school-line", "The studio mic was open. Mack and Raven were talking about Randy. The original call still has two long rings and a short one.");
+    void saveState();
+    render();
+    requestAnimationFrame(() => document.querySelector(".mix-result")?.scrollIntoView({block:"start"}));
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-jack]").forEach(button => button.onclick = () => {
+    const error = checkJack(state,button.dataset.jack!);
+    if (error) {
+      const status = button.closest(".jack-panel")!.querySelector('[role="status"]')!;
+      status.textContent = error;
+      status.scrollIntoView({block:"nearest"});
+      return;
+    }
+    if (!state.flags.shift_aligned) return;
+    state.flags.shift_routed = true;
+    remember(state, "bed-school", "During flood repairs the school line reached a hospital bed. A pupil on the other end could answer roll call through the speaker under the desk.");
+    navigate(ledger);
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-bedtime]").forEach(button => button.onclick = () => {
+    if (!sideBOpen(state,ledger) || state.flags.shift_closed) return;
+    state.flags.shift_closed = true;
+    state.flags.shift_spoke = button.dataset.bedtime === "answer";
+    remember(state,"bed-test",(state.flags.shift_spoke ? "I said here. The machine asked me to wait for the other one." : "I kept quiet. The machine said it could wait.") + " Then somebody answered on my end. Mack suspects crossed wires.");
+    addAuthoredDirectMessage("desk-drawing","darkraven_xx","xX_DarkRaven_Xx",
+      (state.flags.shift_spoke ? "i keep thinking about the word OTHER. did the voice come out of your speaker or did you feel it in your teeth?" : "thank you for keeping still. i needed someone besides me to hear what it does when nobody answers.") +
+      "\n\nmom says there was a school supply catalogue. the teacher ordered a whole packet of those exercises every fall. she’s going to ask around.\n\nplease don’t put her drawing up anywhere.",
+      "email","the other end of the string",ledger,"Read the test slip");
+    void saveState();
+    render();
+    requestAnimationFrame(() => document.querySelector(".night-return")?.scrollIntoView({block:"start"}));
+  });
+  document.querySelector("[data-start-shift]")?.addEventListener("click", () => {
+    if (state.storyPhase !== 7 || state.flags.shift_started) return;
+    state.flags.shift_started = true;
+    remember(state, "spare-desk", "Raven dreams about an empty desk that answers to his name. Mira once aired a play with that scene. I want the first dated account.");
+    navigate(desk);
+  });
+  document.querySelector<HTMLFormElement>("[data-shift-proof]")?.addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const error = checkCall(new FormData(form));
+    if (error) {
+      form.querySelector('[role="status"]')!.textContent = error;
+      return;
+    }
+    if (!state.flags.shift_started || state.flags.shift_answered) return;
+    state.flags.shift_answered = true;
+    remember(state, "spare-call", "A call in October 1987 described the empty desk. The play came later. The writer worked the weather shift. Mira heard a second voice under that call.");
+    addAuthoredDirectMessage("spare-response","mira_917","Mira_917","i made a copy of those eleven seconds for raven. he asked me why i’d taped him at the station yesterday. he says he recognizes the sound of his chair.","email","The sound under the weather",desk,"Read Side A");
+    void saveState();
+    render();
+    requestAnimationFrame(() => document.querySelector(".desk-copy article")?.scrollIntoView({block:"start"}));
+  });
+  document.querySelectorAll("[data-wave]").forEach(button => button.addEventListener("click", () => {
+    // Operators check every outstanding destination while the player is on the line.
+    if (state.storyPhase === 5 && BBS_EVIDENCE_IDS.every(id => state.infection.evidenceIds.includes(id))) {
+      state.infection.discoveredRandyPages = RANDY_ZONE_PAGES.map(row => row.url);
+      state.flags.randy_zone_spread_complete = true;
+      maybeArmRandyEscalation();
+    } else if (state.storyPhase === 6 && state.infection.patchDistributed) {
+      state.infection.invadedPersonalPages = randyPersonalPageTargets().map(page => page.url);
+      updateRandyPersonalSpreadLevel();
+      maybeArmRandyCleanup();
+    } else return;
+    void saveState();
+    promptForPendingPhaseTransition();
+  }));
+  document.querySelectorAll<HTMLElement>("[data-test-layer]").forEach(button => button.addEventListener("click", () => {
+    const choice = button.dataset.testLayer;
+    if (choice !== "layer") {
+      button.closest(".rb-test")!.querySelector('[role="status"]')!.textContent = choice === "name"
+        ? "Lost R4. Randy left a real reply on both copies. Compare the IDs."
+        : "D8 matches on both copies. Restoring it leaves the extra panel in place.";
+      return;
+    }
+    state.flags.randy_tested = true;
+    remember(state,"dry-run","The extra object was P17. Deleting Randy by name would have lost his real comment too.");
+    void saveState();
+    render();
+    document.querySelector(".bbs-patch-bay")?.scrollIntoView({block:"nearest"});
+  }));
   document.querySelector<HTMLElement>("[data-randy-join]")?.addEventListener("click", () => {
     state.flags.phase_five_transition_pending = true;
+    remember(state, "ring", "Added Big Randy to my reunion ring. I think that makes two of us.");
     showNotification("Big Randy was added to the public reunion ring. Leave the page when you're ready to step away.");
     void saveState();
     render();
@@ -8218,16 +9175,21 @@ function bindEvents() {
   document.querySelectorAll<HTMLElement>("[data-randy-signature]").forEach((button) => button.addEventListener("click", () => {
     if (!state.infection.evidenceIds.includes("accelerator-signature")) state.infection.evidenceIds.push("accelerator-signature");
     maybeArmRandyEscalation();
-    showNotification("Page signature archived: WideWorld Community Accelerator WW-22.6");
+    remember(state,"randy-mark","WW-22.6. The extra object is stamped by WideWorld. There’s no signature from Randy authorizing the placements.");
+    showNotification("WideWorld WW-22.6 · P17 is supplied by the bridge. The page owner can’t edit it.", 5000);
     void saveState();
     render();
   }));
-  document.querySelectorAll<HTMLElement>("[data-randy-dismiss]").forEach((button) => button.addEventListener("click", () => button.closest(".randy-nuisance-window, .randy-injection, .randy-os-nuisance")?.remove()));
+  document.querySelectorAll<HTMLElement>("[data-randy-dismiss]").forEach((button) => button.addEventListener("click", () => {
+    if (button.closest(".randy-os-nuisance")) { state.flags.randy_desktop_dismissed = true; void saveState(); }
+    button.closest(".randy-nuisance-window, .randy-injection, .randy-os-nuisance")?.remove();
+  }));
   document.querySelectorAll<HTMLElement>("[data-revival-evidence]").forEach((button) => button.addEventListener("click", () => {
     const id = button.dataset.revivalEvidence!;
     if (!state.infection.evidenceIds.includes(id)) state.infection.evidenceIds.push(id);
     maybeArmRandyEscalation();
-    showNotification("Corporate archive evidence saved.");
+    remember(state,"wideworld","WideWorld bought SilverDial’s bridge and now charges the owner of each page to get rid of an ad.");
+    showNotification("Corporate record filed. Compare the other records in Case Notes.");
     void saveState();
     render();
   }));
@@ -8241,6 +9203,9 @@ function bindEvents() {
   document.querySelectorAll<HTMLElement>("[data-bbs-thread]").forEach((button) => button.addEventListener("click", () => {
     const id = button.dataset.bbsThread!;
     state.bbs.selectedThreadId = id;
+    if (id === "classified-modem") remember(state, "modem-sale", "Somebody on ByteForge is selling a modem for two blank tapes. Tempting.");
+    if (id === "silver-bridge-1996") remember(state, "silver", "Paula and Neil saw pages changing back in 1996. The originals were still there.");
+    if (id === "aftercare") remember(state, "aftercare", "Mack put up the maintenance notice. There are people looking after Orbit now.");
     if (!state.bbs.readThreadIds.includes(id)) state.bbs.readThreadIds.push(id);
     void saveState(); render();
   }));
@@ -8275,30 +9240,61 @@ function bindEvents() {
     void saveState(); render();
   }));
   document.querySelector<HTMLElement>("[data-bbs-build]")?.addEventListener("click", () => {
-    if (!PATCH_COMPONENTS.every((part) => state.infection.patchComponents.includes(part))) return;
+    if (!state.flags.randy_tested || !PATCH_COMPONENTS.every((part) => state.infection.patchComponents.includes(part))) return;
     state.infection.patchBuilt = true;
     if (!state.downloads.some((file) => file.id === "bbs:ORBITFIX.PAK")) state.downloads.push({ id: "bbs:ORBITFIX.PAK", name: "ORBITFIX.PAK", contents: "Reversible bridge cleanup package assembled by the ByteForge Patch Bay.", downloadedAt: state.gameTime, sourceTitle: "ByteForge BBS" });
     void saveState(); render();
+    document.querySelector(state.infection.exposureReportPublished ? "[data-bbs-distribute]" : "[data-bbs-publish]")?.scrollIntoView({ block: "nearest" });
   });
   document.querySelector<HTMLElement>("[data-bbs-publish]")?.addEventListener("click", () => {
     if (!BBS_EVIDENCE_IDS.every((id) => state.infection.evidenceIds.includes(id))) return;
     state.infection.exposureReportPublished = true;
+    remember(state,"billing","We published the matching signatures and the charge for removing the extra panels. The public record stays up even if WideWorld pulls its page.");
     void saveState(); render();
+    document.querySelector(state.infection.patchBuilt ? "[data-bbs-distribute]" : "[data-bbs-build]")?.scrollIntoView({ block: "nearest" });
   });
   document.querySelector<HTMLElement>("[data-bbs-distribute]")?.addEventListener("click", () => {
     if (!state.infection.patchBuilt || !state.infection.exposureReportPublished) return;
     state.infection.patchDistributed = true;
+    remember(state, "patch", "Sent ORBITFIX.PAK over ByteForge. Mack wants me to check the last library return.");
     maybeArmRandyCleanup();
-    showNotification(state.flags.phase_seven_transition_pending
-      ? "ORBITFIX.PAK distributed. Leave the terminal and sleep to let clean indexes propagate."
-      : "ORBITFIX.PAK distributed. The live bridge is still spawning Randy posts; ByteForge is monitoring the remaining pages.");
-    void saveState(); render();
+    void saveState();
+    showNotification("Package sent. Check the last return at the top of ByteForge.");
+    document.querySelector("[data-wave]")?.scrollIntoView({block:"nearest"});
   });
   document.querySelector<HTMLElement>("[data-diagnostics-refresh]")?.addEventListener("click", async () => {
     if (window.aiAPI) aiStatus = await window.aiAPI.status();
     render();
   });
   document.querySelectorAll<HTMLElement>("[data-nav]").forEach((el) => el.addEventListener("click", () => navigate(el.dataset.nav!)));
+  document.querySelectorAll<HTMLElement>("[data-calendar-open]").forEach(el => el.addEventListener("click", () => {
+    sleepDialogOpen = false;
+    notification = "";
+    openApp("browser");
+    navigate(calendarUrl + (el.dataset.calendarOpen ? "/" + el.dataset.calendarOpen : ""));
+  }));
+  document.querySelectorAll<HTMLElement>("[data-ballot]").forEach(el => el.addEventListener("click", () => {
+    const choice = el.dataset.ballot!;
+    const note = castVote(state,choice);
+    if (note) {
+      remember(state,"calendar-"+choice,note);
+      void saveState();
+    }
+    render();
+  }));
+  document.querySelectorAll<HTMLElement>("[data-read-post]").forEach(el => el.addEventListener("click", () => {
+    const post = publishedStories(state).find(entry => entry.id === el.dataset.readPost);
+    if (!post) return;
+    if (state.currentUrl !== post.pageUrl) navigate(post.pageUrl);
+    requestAnimationFrame(() => {
+      if (state.currentUrl !== post.pageUrl) return;
+      const article = document.querySelector<HTMLElement>(`[data-post-id="${post.id}"]`);
+      const photo = el.hasAttribute("data-open-print") && article?.querySelector<HTMLDetailsElement>(".member-print");
+      if (photo) photo.open = true;
+      (photo || article)?.scrollIntoView({ block: "start", behavior: "instant" });
+      article?.focus({ preventScroll: true });
+    });
+  }));
   document.querySelector<HTMLElement>("[data-home-guide]")?.addEventListener("click", () => {
     document.querySelector<HTMLElement>(".zone-directory-intro")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -8428,7 +9424,7 @@ function bindEvents() {
     document.querySelector<HTMLElement>(`.tech-kestrel [data-kestrel-line="${restoredKestrel.slice("kestrel:".length)}"]`)?.click();
   }
   document.querySelectorAll<HTMLElement>("[data-song-nav]").forEach((el) => el.addEventListener("click", () => {
-    selectPageMusicTrack(el.dataset.songNav!, el.dataset.songFile!);
+    selectPageMusicTrack(el.dataset.songNav!, el.dataset.songFile!, el.hasAttribute("data-play-album"));
   }));
   document.querySelectorAll<HTMLElement>("[data-download-music]").forEach((el) => el.addEventListener("click", () => {
     const pageUrl = el.dataset.downloadMusic;
@@ -8482,6 +9478,17 @@ function bindEvents() {
     downloadCurrentPageCopy(el.dataset.downloadPage ?? state.currentUrl);
   }));
   document.querySelectorAll<HTMLElement>("[data-download-helper]").forEach((el) => el.addEventListener("click", downloadOrbitPal));
+  document.querySelectorAll<HTMLElement>("[data-jump-setting]").forEach(button=>button.addEventListener("click",()=>{
+    const option = document.querySelector<HTMLInputElement>(`[data-setting="${button.dataset.jumpSetting}"]`);
+    option?.closest("fieldset")?.scrollIntoView({block:"start"});
+    option?.focus({preventScroll:true});
+  }));
+  document.querySelector<HTMLInputElement>("[data-compact]")?.addEventListener("change",e=>{
+    state.settings.compact=(e.currentTarget as HTMLInputElement).checked;
+    void saveState();
+    render();
+  });
+  document.querySelectorAll<HTMLElement>("[data-deskware]").forEach(el=>el.addEventListener("click",()=>collectDeskware(el.dataset.deskware!)));
   document.querySelectorAll<HTMLElement>("[data-download-cursor]").forEach((el) => el.addEventListener("click", () => {
     const cursorId = el.dataset.downloadCursor;
     if (cursorId) downloadCursor(cursorId);
@@ -8492,6 +9499,11 @@ function bindEvents() {
   document.querySelector<HTMLElement>("[data-global-music]")?.addEventListener("click", toggleGlobalMusic);
   document.querySelector<HTMLElement>("[data-global-music-prev]")?.addEventListener("click", () => changeGlobalMusicTrack(-1));
   document.querySelector<HTMLElement>("[data-global-music-next]")?.addEventListener("click", () => changeGlobalMusicTrack(1));
+  document.querySelector<HTMLElement>("[data-return-library]")?.addEventListener("click", () => {
+    globalMusicPlaying = false;
+    restoreMusicLibrary();
+    render();
+  });
   document.querySelector<HTMLElement>("[data-global-music-skin]")?.addEventListener("click", () => {
     const currentIndex = MUSIC_PLAYER_SKINS.findIndex((skin) => skin.id === state.musicSkin);
     state.musicSkin = MUSIC_PLAYER_SKINS[(currentIndex + 1) % MUSIC_PLAYER_SKINS.length].id;
@@ -8500,7 +9512,7 @@ function bindEvents() {
   });
   document.querySelectorAll<HTMLElement>("[data-global-music-track]").forEach((entry) => entry.addEventListener("click", () => {
     const index = Number(entry.dataset.globalMusicTrack);
-    if (!Number.isInteger(index) || index < 0 || index >= state.musicLibrary.length) return;
+    if (!Number.isInteger(index) || index < 0 || index >= activeMusicQueue().length) return;
     globalMusicTrackIndex = index;
     loadedGlobalMusicKey = null;
     globalMusicPlaying = true;
@@ -8547,6 +9559,10 @@ function bindEvents() {
       });
     }
     const open = target.classList.toggle("open");
+    if (open && target.id.startsWith("star-drawer-")) {
+      remember(state, "drawer", "Opened a drawer in the Weather Cabinet on Tess’s page. Of course I had to try the others.");
+      void saveState();
+    }
     button.classList.toggle("active", open);
     button.setAttribute("aria-expanded", String(open));
   }));
@@ -8581,8 +9597,9 @@ function bindEvents() {
   document.querySelectorAll<HTMLElement>("[data-window]").forEach((el) => el.addEventListener("pointerdown", () => { focusApp(el.dataset.window as AppId); el.style.zIndex = String(topZ); }));
   document.querySelectorAll<HTMLElement>("[data-close]").forEach((el) => el.addEventListener("click", () => {
     const app = el.dataset.close as AppId;
-    if (app === "browser" && promptForPendingPhaseTransition()) return;
+    if ((app === "browser" || (app === "bbs" && state.storyPhase >= 5)) && promptForPendingPhaseTransition()) return;
     windows[app].open = false;
+    if (app === "files") logOpen = false;
     if (app === "helper") helperPanelOpen = false;
     render();
   }));
@@ -8611,8 +9628,15 @@ function bindEvents() {
     render();
   }));
   document.querySelector<HTMLElement>("[data-start]")?.addEventListener("click", () => { startOpen = !startOpen; render(); });
+  document.querySelector<HTMLElement>("[data-appliance-home]")?.addEventListener("click", () => {
+    for (const app of Object.keys(windows) as AppId[]) {
+      if (windows[app].open) windows[app].minimized = true;
+    }
+    startOpen = false;
+    render();
+  });
   document.querySelectorAll<HTMLInputElement>("[data-setting]").forEach((input) => input.addEventListener("change", () => {
-    const group = input.dataset.setting as "theme" | "wallpaper" | "cursor";
+    const group = input.dataset.setting as "theme" | "wallpaper" | "cursor" | "charm";
     state.settings = { ...state.settings, [group]: input.value };
     void saveState();
     render();
@@ -8643,6 +9667,7 @@ function bindEvents() {
       ];
       if (guestbookId === "rainbow") adjustRelationship("juniper_gdn", safeMessage, "public");
       state.flags[`${guestbookId}_guestbook_signed`] = true;
+      if (guestbookId === "rainbow") remember(state, "guestbook", "Signed Juniper’s guestbook. You get one shot at that. I checked.");
       void saveState();
       render();
     } catch {
@@ -8692,10 +9717,16 @@ function bindEvents() {
     }
     sleepTransition = null;
     await saveStateQueue.catch(() => undefined);
+    pageDraft = undefined;
+    restoreMusicLibrary();
+    globalMusicPlaying = false;
+    globalMusicTrackIndex = 0;
+    loadedGlobalMusicKey = null;
     state = normalizeState(window.gameAPI ? await window.gameAPI.reset() : structuredClone(DEFAULT_STATE));
     if (!window.gameAPI) localStorage.removeItem("surfin-save");
     history = [state.currentUrl]; historyIndex = 0; startOpen = false;
     phaseTransitionPrompt = null;
+    selectedZoneReturn = null;
     phaseTransition = null;
     windows.helper.open = false;
     helperPanelOpen = false;
@@ -8730,6 +9761,7 @@ function bindEvents() {
     chatError = "";
     markAimConversationRead(activeAimOwnerId);
     render();
+    scrollChatToBottom();
   }));
   document.querySelector<HTMLSelectElement>("[data-aim-contact-select]")?.addEventListener("change", (event) => {
     const ownerId = (event.currentTarget as HTMLSelectElement).value;
@@ -8738,6 +9770,7 @@ function bindEvents() {
     chatError = "";
     markAimConversationRead(activeAimOwnerId);
     render();
+    scrollChatToBottom();
   });
   document.querySelectorAll<HTMLElement>("[data-aim-owner]").forEach((button) => button.addEventListener("click", () => {
     const ownerId = button.dataset.aimOwner ?? "mira_917";
@@ -8763,18 +9796,28 @@ function bindEvents() {
     const message = data.get("message")?.toString().trim() ?? "";
     if (ownerId && message) void sendDirectMessage(ownerId, "email", message, subject);
   });
-  document.querySelectorAll<HTMLElement>("[data-direct-mail]").forEach((button) => button.addEventListener("click", () => {
-    selectedMailMessageId = button.dataset.directMail ?? null;
-    const selected = state.directMessages.find((message) => message.id === selectedMailMessageId);
-    if (selected) markDirectMessagesRead([selected]);
+  document.querySelectorAll<HTMLElement>("[data-mail-folder]").forEach(button => button.addEventListener("click", () => {
+    const folder = button.dataset.mailFolder === "sent" ? "sent" : "inbox";
+    if (mailFolder === folder) return;
+    mailFolder = folder;
+    selectedMailMessageId = null;
     render();
   }));
-  document.querySelector<HTMLElement>("[data-mail-page]")?.addEventListener("click", (event) => {
-    const targetUrl = (event.currentTarget as HTMLElement).dataset.mailPage;
+  document.querySelectorAll<HTMLElement>("[data-direct-mail]").forEach((button) => button.addEventListener("click", () => {
+    if (!button.closest(".mail-message-list")) mailFolder = "inbox";
+    selectedMailMessageId = button.dataset.directMail ?? null;
+    const selected = state.directMessages.find((message) => message.id === selectedMailMessageId);
+    if (selected?.role === "owner") markDirectMessagesRead([selected]);
+    mailComposeOwnerId = null;
+    openApp("mail");
+    if (!button.closest(".mail-message-list")) document.querySelector(".mail-row.selected")?.scrollIntoView({ block: "nearest" });
+  }));
+  document.querySelectorAll<HTMLElement>("[data-mail-page], [data-message-page]").forEach(link => link.addEventListener("click", () => {
+    const targetUrl = link.dataset.mailPage ?? link.dataset.messagePage;
     if (!targetUrl) return;
     openApp("browser");
     navigate(targetUrl);
-  });
+  }));
   document.querySelectorAll<HTMLElement>("[data-business-attachment]").forEach((button) => button.addEventListener("click", () => {
     const id = button.dataset.businessAttachment;
     if (id && Object.prototype.hasOwnProperty.call(BUSINESS_COLLECTIBLES, id)) saveBusinessCollectible(id as BusinessCollectibleId);
@@ -8789,23 +9832,39 @@ function bindEvents() {
     const url = (event.currentTarget as HTMLSelectElement).value;
     if (url) navigate(url);
   });
-  document.querySelector<HTMLFormElement>(".orbit-search-form")?.addEventListener("submit", (event) => {
+  document.querySelector<HTMLFormElement>(".orbit-search-form, .case-title-search")?.addEventListener("submit", (event) => {
     event.preventDefault();
     const form = event.currentTarget as HTMLFormElement;
     const query = new FormData(form).get("query")?.toString().trim() ?? "";
     if (query) submitOrbitSearch(query);
+  });
+  document.querySelector<HTMLFormElement>("[data-line-test]")?.addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const seconds = String(new FormData(form).get("seconds") ?? "").trim();
+    if (!/^0?7$/.test(seconds)) {
+      storyFormErrors.set("line", seconds === "11" ? "Host clock matches. Apply the station’s clock slip." :
+        "Check entry 042. Start at :00, add elapsed seconds, then account for the hands slipping back.");
+    } else {
+      storyFormErrors.delete("line");
+      state.flags.line_test = true;
+      remember(state, "line-test", "Matched Mira’s stopwatch to the station clock. The call that rang Juniper’s phone ended with an order to reuse somebody’s greeting.");
+      void saveState();
+    }
+    render();
   });
   document.querySelector<HTMLFormElement>("[data-darkraven-vault]")?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget as HTMLFormElement;
     const password = String(new FormData(form).get("password") ?? "").replace(/\D/g, "");
     if (password !== "0614") {
-      storyFormErrors.set("raven", "ACCESS DENIED // memory is social engineering");
+      storyFormErrors.set("raven", `ACCESS DENIED // ${password === "1117" || password === "2317" ? "That’s the call time. I need a date." : "Month, then day. Two digits each."} Try the guestbook at Rainbow Garden.`);
       render();
       return;
     }
     storyFormErrors.delete("raven");
     state.flags.darkraven_vault_unlocked = true;
+    remember(state, "vault", "Got into the Black File. There’s an old OrbitOS address in there and one more lock.");
     if (!state.bookmarks.includes(LEGACY_ORBIT_HOME_URL)) state.bookmarks.push(LEGACY_ORBIT_HOME_URL);
     await saveState();
     notification = "ACCESS GRANTED // Evidence index decrypted.";
@@ -8816,34 +9875,21 @@ function bindEvents() {
     const form = event.currentTarget as HTMLFormElement;
     const password = String(new FormData(form).get("password") ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
     if (password !== "continuityhost") {
-      storyFormErrors.set("raven-conclusion", "FINAL FILE LOCKED // You skimmed. Read the evidence and follow the trail.");
+      storyFormErrors.set("raven-conclusion", "FINAL FILE LOCKED // Read the room in entry 042. Find that label under a photo on the old Technology page. I want the machine’s name.");
       render();
       return;
     }
     storyFormErrors.delete("raven-conclusion");
     state.flags.darkraven_conclusion_unlocked = true;
     await saveState();
-    notification = "FINAL FILE DECRYPTED // Raven's complete theory loaded.";
     navigate(RAVEN_CONCLUSION_URL);
   });
   document.querySelectorAll<HTMLFormElement>("[data-case-unlock]").forEach((form) => form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const caseId = form.dataset.caseUnlock ?? "";
-    const normalizeCaseAnswer = (value: FormDataEntryValue | null) =>
-      String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    const formData = new FormData(form);
-    const answer = [
-      normalizeCaseAnswer(formData.get("answer")),
-      normalizeCaseAnswer(formData.get("answer2")),
-      normalizeCaseAnswer(formData.get("answer3"))
-    ].filter(Boolean).join("|");
-    if (!MYSTERY_CASE_ANSWERS[caseId] || answer !== MYSTERY_CASE_ANSWERS[caseId]) {
-      const errorMessages: Record<string, string> = {
-        morrow_five: "SEQUENCE REJECTED // both the repeated group and missing position must match",
-        glass_lake: "CROSS-CHECK FAILED // the witness-envelope date and paper reference must both match",
-        quiet_county: "INDEX MISS // the copied error, project name, and legitimate study reference must all match"
-      };
-      storyFormErrors.set(caseId, errorMessages[caseId] ?? "CASE CHECK FAILED");
+    const mistakes = checkInvestigation(caseId, new FormData(form), state);
+    if (mistakes) {
+      storyFormErrors.set(caseId, mistakes);
       render();
       return;
     }
@@ -8851,29 +9897,40 @@ function bindEvents() {
     if (!unlockFlag) return;
     storyFormErrors.delete(caseId);
     state.flags[unlockFlag] = true;
+    recordCase(state, caseId);
     registerStoryVisit(state.currentUrl);
     await saveState();
-    notification = "CASE RESOLVED // conclusion file opened.";
-    render();
+    showNotification("Report opened. Case Notes has a copy of the damaged address.", 4500);
   }));
   document.querySelector<HTMLFormElement>("[data-continuity-login]")?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget as HTMLFormElement;
     const password = String(new FormData(form).get("password") ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
     if (password !== "stayonline") {
-      storyFormErrors.set("continuity", "PHRASE REJECTED // three recovery fragments required");
+      storyFormErrors.set("continuity", "PHRASE REJECTED // Check the stamped words in Case Notes. Join all three in strip order without the numbers.");
       render();
       return;
     }
     storyFormErrors.delete("continuity");
     state.flags.continuity_console_unlocked = true;
+    remember(state, "console", "Event 1041. “hey, you made it!” C9 put my welcome together under Mira’s name. Orbit got two visits out of me signing in.");
     state.flags.phase_four_transition_pending = true;
     await saveState();
     showNotification("NODE C9 ARCHIVE UNLOCKED // continuity record loaded.");
     render();
   });
   const address = document.querySelector<HTMLInputElement>(".address-form input");
-  if (address) address.name = "address";
+  if (address) {
+    address.name = "address";
+    // First click replaces the address. Subsequent clicks place the caret.
+    address.addEventListener("mousedown", event => {
+      if (event.button === 0 && document.activeElement !== address) {
+        event.preventDefault();
+        address.focus();
+        address.select();
+      }
+    });
+  }
 
   document.querySelector<HTMLElement>("[data-browser='back']")?.addEventListener("click", () => { if (historyIndex > 0) { historyIndex -= 1; navigate(history[historyIndex], false); } });
   document.querySelector<HTMLElement>("[data-browser='forward']")?.addEventListener("click", () => { if (historyIndex < history.length - 1) { historyIndex += 1; navigate(history[historyIndex], false); } });
@@ -8892,16 +9949,14 @@ function bindEvents() {
   });
 
   document.querySelectorAll<HTMLElement>("[data-mail]").forEach((el) => el.addEventListener("click", () => {
-    const preview = document.querySelector<HTMLElement>("#mail-preview");
-    if (!preview) return;
-    const messages: Record<string, string> = {
-      welcome: `<h3>Welcome to Orbit!</h3><p>Orbit is a neighborhood of member-made pages arranged into community zones. Open <b>Orbit Explorer</b> to browse the directory or search for a topic, then use Orbit Mail and OIM to contact people who share their details.</p><p>Have fun, be kind, and never share your password.<br>—The OrbitNet Team</p>`,
-      receipt: `<h3>Your file is ready</h3><p><b>SIGNAL_NOTE.TXT</b> was saved successfully.</p><p>Open <b>My Files</b> from the desktop or Start menu to read it.</p>`
-    };
-    preview.innerHTML = messages[el.dataset.mail!] ?? "";
-    document.querySelectorAll(".mail-row").forEach((row) => row.classList.remove("selected")); el.classList.add("selected");
+    const id = el.dataset.mail!;
+    selectedMailMessageId = id;
+    state.flags[`mail_read_${id}`] = true;
+    void saveState();
+    render();
   }));
-  document.querySelectorAll<HTMLElement>("[data-file]").forEach((el) => el.addEventListener("dblclick", () => {
+  document.querySelectorAll<HTMLElement>("[data-file]").forEach((el) => el.addEventListener("click", () => {
+    if (document.querySelector(".file-viewer")) return;
     const file = state.downloads.find((item) => item.id === el.dataset.file);
     if (!file) return;
     const viewer = document.createElement("div");
@@ -9010,6 +10065,11 @@ function updateClock() {
       gameDate.setMilliseconds(gameDate.getMilliseconds() + elapsed * GAME_TIME_SCALE);
       deliveryNotice = scheduledDeliveryNotice(before, gameDate);
       state.gameTime = localGameTimeString(gameDate);
+      if (state.homepage && arrivals(state,localGameTimeString(before)).length) {
+        const badge = document.querySelector("[data-my-page]");
+        if (badge) badge.textContent = "★ My Page (" + arrivals(state).length + ")";
+        deliveryNotice ||= "A visitor stopped by. Check My Page in Orbit Explorer.";
+      }
       const hoursElapsed = crossedGameHourBoundaries(before, gameDate);
       rollRandySpread(before, gameDate);
       queueAmbientPostRolls(crossedAmbientPostIntervals(before, gameDate), state.gameTime);

@@ -1,0 +1,270 @@
+.casebook {
+  width: min(520px, 84vw);
+  max-height: 73vh;
+  padding: 0 9px 10px;
+  border: 3px outset #ded8bf;
+  color: #222d46;
+  background: #fffbe4;
+  box-shadow: 4px 6px #15122160;
+  font: 14px/1.42 Georgia, serif;
+}
+.casebook::backdrop { background: #14122b55; }
+.casebook header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #18386a;
+  color: white;
+  margin: 0 -9px;
+  padding: 4px 9px;
+  font: bold 14px Arial, sans-serif;
+}
+.casebook section { padding: 6px; border-bottom: 1px dashed #82704c; }
+.casebook h3 { margin: 4px 0; color: #79351f; font: bold 15px 'Courier New', monospace; }
+.casebook p { margin: 6px 0; }
+.casebook button {
+  color: #101e40;
+  background: #e7e3d3;
+  border: 2px outset #faf8ee;
+  padding: 3px 7px;
+  margin: 2px;
+  font: 13px Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.casebook button:active { border-style: inset; }
+.casebook [data-trace] { color: #000080; text-decoration: underline; }
+.casebook summary { cursor: pointer; color: #78431c; font-style: italic; }
+.casebook details { margin: 5px; }
+.casebook fieldset, .casebook blockquote {
+  margin: 8px 0 4px;
+  padding: 8px;
+  border: 1px solid #a19173;
+  background: #fffef6;
+}
+.casebook legend, .casebook code { font: bold 14px 'Courier New', monospace; }
+.casebook [data-deduce], .casebook label { display: block; }
+.casebook [role=status] { color: #892919; }
+.browser-viewport .aircheck {
+  max-width: 68ch;
+  margin: 10px auto;
+  padding: 14px;
+  border: 3px double #c5d9ca;
+  background: #101818;
+  color: #c7fbdc;
+  font: 14px/1.45 'Courier New', monospace;
+}
+.browser-viewport .aircheck p { color: inherit; font: inherit; }
+.browser-viewport .aircheck b { color: #ffbf77; }
+
+
+.browser-viewport aside.case-slip {
+  margin: 14px auto;
+  max-width: 68ch;
+  padding: 12px 16px;
+  border: 1px solid #665a42;
+  border-left: 5px double #ad6058;
+  background: #fff9df;
+  color: #232444;
+  font: 14px/1.5 Georgia, serif;
+  text-align: left;
+}
+.browser-viewport aside.case-slip p { margin: 7px 0; color: inherit; font: inherit; }
+.browser-viewport aside.case-slip button, .sync-test button {
+  color: navy;
+  background: #eee9da;
+  border: 2px outset white;
+  padding: 4px 8px;
+  cursor: pointer;
+  font: 13px Arial, sans-serif;
+}
+.sync-test input { width: 4ch; color: black; background: white; }
+.sync-test pre { white-space: pre-wrap; }
+
+.browser-viewport .case-lock-page .evidence-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  max-width: 620px;
+  margin: 14px auto;
+  background: #f4edd4;
+  color: #252238;
+  border: 3px ridge #b19e76;
+  padding: 14px;
+  text-align: left;
+  font: 14px/1.4 Arial, sans-serif;
+}
+.case-lock-page .evidence-desk fieldset { min-width: 0; border: 1px solid #847850; padding: 8px; }
+.case-lock-page .evidence-desk legend { color: #722b22; font: bold 14px 'Courier New', monospace; }
+.browser-viewport .case-lock-page .evidence-desk :is(p,label) {
+  font: 14px/1.45 Arial, sans-serif;
+  color: #29233c;
+  margin: 4px 0;
+  text-shadow: none;
+  display: block;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: default;
+}
+.browser-viewport .case-lock-page .evidence-desk select { background: white; color: navy; padding: 4px; }
+.browser-viewport .case-lock-page .evidence-desk input:is([type="radio"],[type="checkbox"]) {
+  width: 16px; height: 16px; appearance: auto; vertical-align: middle; accent-color: #8c2523; margin: 0 4px 0 0;
+}
+.case-lock-page .evidence-desk .reel-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(122px,1fr)); gap: 2px; }
+.browser-viewport .glasslake-page .evidence-desk { background: #e5eff3; border-color: #516981; }
+.browser-viewport .morrow-page .evidence-desk { background: #171d18; border-color: #728172; }
+.browser-viewport .morrow-page .evidence-desk :is(legend,label) { color: #d8ffbf; font: bold 14px 'Courier New', monospace; }
+.browser-viewport .case-lock-page .evidence-desk label:has(input[type=radio],input[type=checkbox]) { padding: 5px; cursor: pointer; }
+.browser-viewport .morrow-page .reel-grid label { border: 1px dashed #739168; }
+.browser-viewport .morrow-page .reel-grid small { color: #fbd770; }
+.browser-viewport .morrow-page .reel-grid label:has(:checked) { background: #264d2f; border-style: solid; }
+.browser-viewport .quietcounty-page .evidence-desk label:has(:checked) { background: #ffde91; }
+.browser-viewport .glasslake-page .evidence-desk { background:#e7eff0; border-color:#48607a; }
+.browser-viewport .audit-thread {
+  background:#ffffed; color:#171c28; max-width:760px; padding:14px; margin:10px auto;
+  font:14px/1.45 Arial,sans-serif; border:3px ridge #827760;
+}
+.audit-thread > header,.audit-thread h2 { background:#183366;color:#fff; margin:8px 0; padding:5px; font:bold 14px Verdana,sans-serif; }
+.audit-thread h1 { color:#182779; font:bold 21px Georgia,serif; }
+.audit-thread article { padding:10px; border-bottom:1px solid #9898b4; }
+.audit-thread article:nth-of-type(odd) { background:#e8edf6; }
+.audit-thread article p { margin:4px 0; }
+.audit-thread button,.tape-end button,.browser-viewport .case-lock-page .evidence-desk button {
+  background:#ebe9d8; border:2px outset white; color:#102764; padding:6px 9px;
+  cursor:pointer; font:bold 13px Arial,sans-serif; margin:3px;
+}
+.tape-end { border-top:1px dashed #daca8a; padding:24px 0; margin-top:28px; text-align:center; }
+.tape-end strong { color:#ffda87; font:bold 32px 'Courier New',monospace; letter-spacing:.18em; }
+
+/* Clues from the site owners sit above the optional desktop toys. */
+.browser-viewport .garden-call {
+  margin: 8px 2%;
+  padding: 8px 14px;
+  border: 2px dashed #8b6382;
+  background: #fff7c5;
+  color: #4b2342;
+  text-align: left;
+  font: 15px/1.35 "Comic Sans MS", sans-serif;
+}
+.browser-viewport .raven-tip {
+  background: #160520;
+  color: #ffe1ff;
+  border: 3px double #d085ef;
+  padding: 9px;
+  text-align: center;
+  margin: 7px 0;
+  font: bold 14px/1.4 "Courier New", monospace;
+}
+.browser-viewport :is(.raven-tip,.garden-call) button {
+  color: #27056b;
+  font: bold 14px Arial;
+  cursor: pointer;
+  background: #ffeb9a;
+  border: 2px outset #fff9ac;
+  text-decoration: underline;
+}
+.browser-viewport .raven-vault-lock form { margin-top: 14px; gap: 8px; }
+.browser-viewport .raven-vault-lock form p { margin: 0; }
+.browser-viewport .raven-vault-lock summary { cursor: pointer; text-decoration: underline; }
+.browser-viewport .continuity-lock-page > div { margin: 24px auto; }
+.browser-viewport .continuity-lock-page form { margin-top: 14px; }
+.browser-viewport :is(.journal-index, .glasslake-page nav) { display:flex; flex-wrap:wrap; gap:6px; }
+.browser-viewport .legacy-recovery-strip p { grid-column: 1/-1; margin: 0; color: #ddd; }
+.browser-viewport :is(.journal-index,.legacy-recovery-strip,.continuity-lock-page) button {
+  background: #241708;
+  border: 2px outset #d89541;
+  color: #ffe4a0;
+  padding: 5px 8px;
+  cursor: pointer;
+  font: bold 13px "Courier New",monospace;
+}
+.browser-viewport :is(.continuity-log article,.raven-final-lock,.page-comments)[tabindex="-1"]:focus {
+  outline: 2px dotted currentColor;
+  outline-offset: -2px;
+}
+.browser-viewport .case-title-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px;
+  margin: 10px 0;
+  background: #e3e0cf;
+  color: #171c32;
+  border: 2px outset #fff;
+  font: bold 14px Arial;
+}
+.browser-viewport .case-title-search input {
+  background: white;
+  color: black;
+  border: 2px inset #aaa;
+  padding: 4px;
+  font: 14px "Courier New";
+  width: 16ch;
+  max-width: 100%;
+}
+.browser-viewport .backchannel-new-traffic {font: bold 13px/1.35 "Courier New"; color: #ffe3ab;}
+.browser-viewport .page.raven-vault-lock > header { padding: 9px; }
+.browser-viewport .page.raven-vault-lock h1 { margin: 4px auto; font-size: 26px; }
+.browser-viewport .page.raven-vault-lock form {
+  width: min(560px, 92%);
+  padding: 12px;
+  font: 15px/1.35 "Courier New", monospace;
+  color: #f2caff;
+}
+.browser-viewport .page.raven-vault-lock form input { width: 8ch; }
+.browser-viewport .page.raven-vault-lock form > b { color: #ffe77d; }
+.browser-viewport .raven-vault-files article > b,
+.browser-viewport .raven-vault-files em,
+.browser-viewport .raven-final-lock label { color: #d89fdb; font-size: 13px; }
+.browser-viewport .page .case-objective > small { font-size: 13px; }
+.browser-viewport .page .case-objective button { margin-top: 5px; }
+.browser-viewport .morrow-page .case-objective:not(.case-complete) {
+  background: #f3e4af;
+  border-left: 7px solid #d15c2a;
+}
+.browser-viewport .glasslake-page .case-objective:not(.case-complete) {
+  background: #e8f2fe;
+  border: 3px double #1c3d61;
+}
+.browser-viewport .quietcounty-page .case-objective:not(.case-complete) {
+  background: #fffdf1;
+  border: 1px solid #825d33;
+  border-top: 3px dashed #9c3641;
+}
+.browser-viewport .quietcounty-page > header :is(h1,p) { margin: 4px; }
+.browser-viewport .page.quietcounty-page > header { margin-bottom: 8px; }
+.browser-viewport .legacy-recovery-strip { font-size: 13px; }
+.browser-viewport .tribute-cue {
+  background: #fff0bd;
+  color: #3a1430;
+  border-block: 3px double #641638;
+  padding: 8px;
+  text-align: center;
+  font: bold 14px/1.5 "Courier New",monospace;
+}
+.browser-viewport .tribute-cue button, .browser-viewport .tribute-impact button {
+  cursor:pointer;
+  font: bold 13px Arial;
+  background:#341438;
+  border:2px outset #f693bc;
+  color:#fff8d3;
+  padding:4px 7px;
+}
+
+/* Restored OrbitOS files need room for the captions and the typed address. */
+.browser-viewport .page.legacy-tech-page > table { float: none; width: 100%; margin: 10px 0; }
+.legacy-tech-page .generated-archive-strip { clear: both; }
+.legacy-tech-page .generated-archive-strip figcaption { font: bold 13px/1.35 "Courier New", monospace; }
+.browser-viewport .algorithm-archive-page footer.operator-route {
+  display: block; padding: 10px; height: auto; overflow-wrap: anywhere;
+  font: bold 14px/1.5 "Courier New", monospace; letter-spacing: normal;
+}
+.algorithm-archive-page footer.operator-route small { font: inherit; }
+.algorithm-archive-page footer.operator-route .story-url-chunk {
+  display: inline-block; padding: 1px 5px; color: #111; background: #fff1a2;
+  font-size: 16px; user-select: text;
+}

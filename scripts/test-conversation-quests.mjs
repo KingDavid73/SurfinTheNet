@@ -22,6 +22,10 @@ const velvetQuestion = phaseOneConversationQuest({
 assert.equal(velvetQuestion.markVelvetAsked, true);
 assert.match(velvetQuestion.authoredContext.join(" "), new RegExp(VELVET_FAVORITE_GAME));
 
+for (const playerMessage of ["Which Axiom title do you like the most?", "fav game?", "Which games do you love most?"]) {
+  assert.equal(phaseOneConversationQuest({ ...baseInput, ownerId: "velvet_mage", playerMessage }).markVelvetAsked, true);
+}
+
 const prematureGuess = phaseOneConversationQuest({
   ...baseInput,
   ownerId: "lagmaster_99",

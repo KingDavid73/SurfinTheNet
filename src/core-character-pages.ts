@@ -21,14 +21,14 @@ export const coreCharacterPages: Record<string, PageDefinition> = {
     title: "Night Signal / Mira's Desk",
     site: "signal",
     ownerId: "mira_917",
-    summary: "Mira's personal radio desk page has tape labels, college-radio notes, a shift schedule, and small glimpses of her ordinary life beyond the mystery.",
+    summary: "Mira keeps her college radio schedule, tape labels and notes from the night shift here.",
     listed: false,
     render: () => `
       <main class="page signal-page core-mira-page">
         <header class="signal-subhead"><span>DESK TWO</span><small>MIRA'S HALF OF THE STUDIO</small></header>
         <section class="core-photo-pair">${art("mira-desk", "A cluttered late-night college radio desk")}${art("mira-tapes", "Hand-labeled cassette tapes beside a radio log")}</section>
         <div class="mira-desk-notes">
-          <article><h2>ON THE CONSOLE</h2><p>Two ginger candies, one astronomy textbook I am pretending to read, Juniper's rain mix, and a mug the station manager wants back.</p></article>
+          <article><h2>ON THE CONSOLE</h2><p data-life>Two ginger candies, one overdue astronomy book and <button type="button" class="pen-link" data-nav="web://rainbow.gdn/scrapbook">Juniper’s rain tape</button>. About halfway through, her dad opens the back door and asks how long he has to stay outside. I played it on the air once. He called in and requested it.</p></article>
           <article><h2>GOOD TRANSMISSIONS</h2><p>Callers dedicating songs to people they are afraid to call directly. Baseball games from three states away. Somebody practicing trumpet very badly.</p></article>
           <article><h2>BAD TRANSMISSIONS</h2><p>Chain-store ads at twice the volume. People who whisper coordinates. The emergency-tone test at 2 AM.</p></article>
         </div>
@@ -41,7 +41,7 @@ export const coreCharacterPages: Record<string, PageDefinition> = {
     title: "Juniper's Pressed-Flower Scrapbook",
     site: "rainbow",
     ownerId: "juniper_gdn",
-    summary: "Juniper's handmade scrapbook contains pressed flowers, cat photographs, tiny observations, and clues that she notices people more carefully than they realize.",
+    summary: "Juniper presses flowers, takes pictures of her cat and keeps a scrapbook of things most of us walk past.",
     listed: false,
     render: () => `
       <main class="page rainbow-page core-juniper-page">
@@ -51,7 +51,7 @@ export const coreCharacterPages: Record<string, PageDefinition> = {
           <figure>${art("juniper-modem", "Orange cat named Modem sitting beside flower pots")}<figcaption>site administrator / destructive editor</figcaption></figure>
           <article><h2>things worth saving</h2><p>movie ticket with Mira<br>the blue thread from Darren's jacket<br>Dad's first tomato label<br>a note I have not answered yet</p></article>
         </section>
-        <details class="core-character-interaction"><summary>Lift the folded garden note</summary><p>People tell you important things while pretending to talk about the weather. Listen to the weather part, too.</p></details>
+        <details class="core-character-interaction"><summary>Lift the folded garden note</summary><p data-life>Dad was holding the umbrella over my tape recorder. I wanted a whole side of rain with no talking. Now when <button type="button" class="pen-link" data-nav="web://nightsignal.net/desk">Mira plays it</button> I turn it up at the bit where you hear the screen door. We fixed that spring in June.</p></details>
         <nav class="rainbow-bottom-nav"><button data-nav="web://rainbow.gdn/home">&lt; Garden Home</button><button data-nav="web://rainbow.gdn/about">About Juniper</button></nav>
       </main>`
   },
@@ -60,14 +60,14 @@ export const coreCharacterPages: Record<string, PageDefinition> = {
     title: "DarkRaven / The Figure Behind the Screen",
     site: "raven",
     ownerId: "darkraven_xx",
-    summary: "DarkRaven's aggressively mysterious about page accidentally reveals an ordinary teen bedroom, his friends, his technical curiosity, and his need to be taken seriously.",
+    summary: "Tour DarkRaven's bedroom headquarters and meet the friends who put up with his experiments.",
     listed: false,
     render: () => `
       <main class="page raven-page core-raven-page">
         <header class="raven-case-header"><img class="archive-gif archive-gif-alien" src="${CORE_ART["archive-alien"]}" alt="Animated green alien head"><small>SUBJECT: CLASSIFIED</small><h1>THE FIGURE BEHIND THE SCREEN</h1><b>NO PARENTS</b></header>
         <section class="raven-profile-grid">
           ${art("raven-room", "A suburban teen computer desk decorated in homemade goth style")}
-          <div><h2>xX_DarkRaven_Xx</h2><p><b>REAL NAME:</b> irrelevant<br><b>AGE:</b> old enough<br><b>LOCATION:</b> behind seven proxies<br><b>ACTUAL LOCATION:</b> Bellwater, unfortunately</p><p>I build PCs from discarded parts, collect shareware disks, and document anything the directory removes. Juniper says I should mention that I also make decent grilled cheese. This is operationally irrelevant.</p></div>
+          <div><h2>xX_DarkRaven_Xx</h2><p><b>REAL NAME:</b> irrelevant<br><b>AGE:</b> old enough<br><b>LOCATION:</b> behind seven proxies<br><b>ACTUAL LOCATION:</b> Bellwater, unfortunately</p><p data-life>i built this machine out of stuff people left behind <button type="button" class="pen-link" data-nav="web://bytebarn.com/home">Byte Barn</button>. chip says it doesn’t count as dumpster diving if he calls me first. last time he had the whole box wrapped in a garbage bag with a bow on it. real funny. i kept the bow.</p></div>
         </section>
         <details class="core-character-interaction"><summary>Inspect the black notebook</summary>${art("raven-notebook", "Handwritten notebook with dramatic case names and mundane reminders")}<p>CASE 09: Who keeps moving my screwdriver? // buy Juniper birthday card BEFORE June 14 // return Mira's tape</p></details>
         <nav class="raven-bottom-nav"><button data-nav="web://raven.web/home">&lt; VOID HOME</button><button data-nav="web://raven.web/orbit">CURRENT CASE &gt;</button></nav>
@@ -78,7 +78,7 @@ export const coreCharacterPages: Record<string, PageDefinition> = {
     title: "LagMaster's LOCKED IN / WASHED OUT",
     site: "pulse",
     ownerId: "lagmaster_99",
-    summary: "LagMaster's provocative peer-ranking page judges local players, games, and trends, generating arguments while revealing how badly he wants status and attention.",
+    summary: "LagMaster ranks local players, games and trends. Find out who made the cut this week.",
     listed: false,
     render: () => `
       <main class="page gamegrid-user-page lagmaster-page core-lag-page">
@@ -98,7 +98,7 @@ export const coreCharacterPages: Record<string, PageDefinition> = {
     title: "LAGWAVE 99",
     site: "pulse",
     ownerId: "lagmaster_99",
-    summary: "LagMaster's embarrassing homemade game-and-music project exposes his creative ambition beneath the trash talk.",
+    summary: "LagMaster is making a game and writing the soundtrack. Both are still under construction.",
     listed: false,
     render: () => `
       <main class="page gamegrid-user-page lagmaster-page core-lagwave-page">
@@ -113,7 +113,7 @@ export const coreCharacterPages: Record<string, PageDefinition> = {
     title: "Folded Wire / Provenance Drawer",
     site: "backchannelalt",
     ownerId: "faxmoth_13",
-    summary: "FaxMoth's provenance drawer teaches players to compare physical document details and separates the character's real archival method from conspiracy spectacle.",
+    summary: "FaxMoth opens the file drawer for a closer look at paper stock, stamps and copy marks.",
     listed: false,
     minimumPhase: 2,
     render: () => `

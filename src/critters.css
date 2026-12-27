@@ -1,0 +1,481 @@
+/* Original member-made loops. The game already magnifies each document. */
+.browser-viewport .page .critter {
+  display: block;
+  width: 128px;
+  max-width: 100%;
+  line-height: 0;
+}
+.browser-viewport .page .critter img,
+.page .zack-screen > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6/5;
+  max-height: none;
+  border: none;
+  box-shadow: none;
+  transform: none;
+  background: none;
+  margin: 0;
+  padding: 0;
+  position: static;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 #150f364d);
+}
+/* Player Four plugged the menu into his controller. */
+.browser-viewport .page.playerfour-page > header {
+  display: block;
+  border: none;
+  background: none;
+  box-shadow: none;
+  padding: 7px 4px 15px;
+}
+.page.playerfour-page {
+  background: repeating-linear-gradient(45deg, #fcc533 0 7px, #ffdc4b 7px 14px);
+  padding: 7px 10px 18px;
+}
+.joypad {
+  position: relative;
+  display: grid;
+  grid-template-columns: 25% 1fr 24%;
+  gap: 4px;
+  align-items: center;
+  padding: 9px 9px 17px;
+  border-radius: 85px 85px 47px 47px / 95px 95px 50px 50px;
+  border: 5px solid #130d38;
+  box-shadow:
+    inset 0 5px #bea4ff,
+    inset 0 -8px #412474,
+    0 6px #241545,
+    0 10px #a34c22;
+  background: linear-gradient(170deg, #9d73f0, #714ad7 53%, #5737a3);
+  text-align: center;
+}
+.joypad .socket {
+  border-radius: 50%;
+  background: radial-gradient(#e0d7ff, #9271e0 65%, #442986 66%);
+  position: relative;
+  box-shadow:
+    inset 0 4px #331b79,
+    0 3px #ae96e8;
+}
+.page .joypad .c-pad {
+  width: 100%;
+}
+.page .joypad .socket small {
+  display: block;
+  font: bold 11px monospace;
+  color: #fff;
+  background: #2c134c;
+  margin: -4px auto 0;
+  width: fit-content;
+  padding: 1px 6px;
+}
+.browser-viewport .page .pad-title h1 {
+  margin: 6px 0;
+  font:
+    900 italic clamp(18px, 4.4cqi, 34px)/1 "Arial Black",
+    Arial;
+  letter-spacing: -1px;
+  color: #ffff90;
+  text-shadow:
+    1px 2px #d02764,
+    2px 4px #2d154a;
+}
+.page .pad-title :is(p, small) {
+  color: white;
+  margin: 0;
+  font: bold 12px Arial;
+}
+.face-keys {
+  transform: rotate(-18deg);
+  border-radius: 45px;
+  box-shadow:
+    inset 0 4px #351f63,
+    0 3px #b599ef;
+  background: #5f3d96;
+  padding: 9px 5px;
+  display: flex;
+  justify-content: space-evenly;
+  gap: 4px;
+}
+.browser-viewport .page .face-keys .hb-hop {
+  width: min(8cqi, 55px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0;
+  background: #f55778;
+  box-shadow:
+    inset 0 3px #ffb1cc,
+    0 4px #9a1046;
+  border: 2px solid #321549;
+  color: #220d30;
+  font: 900 12px Arial;
+  transform: rotate(18deg);
+}
+.browser-viewport .page .face-keys .hb-hop + button {
+  background: #80edc9;
+  box-shadow:
+    inset 0 3px white,
+    0 4px #1d7a84;
+}
+.page.playerfour-page .face-keys button:active {
+  translate: 0 3px;
+}
+.page.playerfour-page .four-header-art {
+  float: left;
+  max-width: 22%;
+  margin: 5px 12px 4px 0;
+}
+.page.playerfour-page .four-rules {
+  display: flow-root;
+  border: 6px double #334498;
+  border-radius: 30px 3px;
+}
+.page.playerfour-page > nav {
+  background: #21184a;
+  border: 4px ridge #b383eb;
+  border-radius: 26px;
+}
+/* A handmade bog with a muddy bank and leaf-shaped links. */
+.browser-viewport .page.moss-page {
+  background:
+    radial-gradient(ellipse at 80% 10%, #49724488, transparent 50%),
+    repeating-linear-gradient(93deg, #172e25 0 8px, #233e2c 8px 11px);
+  padding-inline: 14px;
+}
+.page.moss-page .moss-canopy {
+  clip-path: none;
+  border: 0;
+  background: none;
+  color: #f9ebb0;
+  padding-bottom: 4px;
+}
+.browser-viewport .page.moss-page > header {
+  grid-template-columns: 37% 1fr;
+  gap: 8px;
+  border-radius: 38% 62% 12% 20% / 50% 45% 18% 65%;
+  border: 7px solid #a1b949;
+  box-shadow:
+    inset 0 0 0 4px #435422,
+    0 0 0 4px #494521,
+    0 6px 0 5px #101e12;
+  background:
+    radial-gradient(circle at 64% 25%, #ffe693 0 1px, transparent 2px) 3px 0/51px 49px,
+    radial-gradient(ellipse at 53% 90%, #557439, #172a21);
+  padding: 12px 18px 10px 4px;
+  text-align: center;
+  margin: 13px 4px 15px;
+}
+.page.moss-page > header > img {
+  height: auto;
+  aspect-ratio: 1;
+  border: 5px double #ffda87;
+  transform: rotate(-6deg);
+  object-fit: cover;
+  border-radius: 64% 36% 59% 41%;
+  margin: -12px 0 -17px -6px;
+}
+.browser-viewport .page.moss-page > header h1 {
+  font: bold clamp(26px, 6.5cqi, 49px)/0.95 Georgia;
+  color: #f7f6ad;
+  text-shadow:
+    2px 3px #766126,
+    4px 5px #151b0c;
+}
+.page.moss-page > header > div {
+  padding: 12px 0 0;
+}
+.page.moss-page > header p {
+  margin: 7px auto 3px;
+}
+.bog-post {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fbe89b;
+  gap: 0;
+  margin: 0 0 6px;
+}
+.bog-post i {
+  display: block;
+  font: italic bold 15px Georgia;
+}
+.browser-viewport .page .bog-post .hb-hop {
+  background: linear-gradient(170deg, #dfeaa2 45%, #8da753 46%, #c5d57c 54%);
+  border: 3px outset #aabe63;
+  border-radius: 75% 0 75% 0;
+  font: bold 14px Georgia;
+  color: #162d18;
+  padding: 7px 12px;
+  transform: rotate(-5deg);
+  margin: 4px 0;
+}
+.browser-viewport .page .bog-post button:nth-child(odd) {
+  transform: rotate(6deg);
+  border-radius: 0 75%;
+}
+.page.moss-page .moss-leaf {
+  border: 7px double #8d622a;
+  border-radius: 0 36px 0 36px;
+}
+.page.moss-page .moss-winding-gallery {
+  background-color: #40512d;
+}
+/* Scooter Maximum is a pile of badly registered screen prints. */
+.browser-viewport .page.ollie-page > header {
+  display: grid;
+  grid-template-columns: 26% 1fr 18%;
+  gap: 3px;
+  position: relative;
+  isolation: isolate;
+  transform: none;
+  padding: 11px 12px 20px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(4px 6px #281061);
+  margin: 0 3px 10px;
+}
+.ollie-page > header:before,
+.ollie-page > header:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ff5420;
+  clip-path: polygon(
+    0 16%,
+    22% 14%,
+    18% 0,
+    40% 10%,
+    57% 0,
+    59% 12%,
+    96% 4%,
+    91% 29%,
+    100% 39%,
+    96% 61%,
+    100% 91%,
+    69% 87%,
+    78% 100%,
+    43% 90%,
+    29% 98%,
+    25% 88%,
+    0 100%,
+    5% 60%
+  );
+}
+.ollie-page > header:after {
+  inset: 7px;
+  background: repeating-linear-gradient(117deg, #46148f 0 7px, #591c9d 7px 10px);
+}
+.page.ollie-page > header > img {
+  width: 100%;
+  height: auto;
+  transform: rotate(11deg);
+  margin-left: -7px;
+}
+.page.ollie-page > header h1 {
+  font-size: clamp(22px, 6.3cqi, 50px);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.page.ollie-page > header small {
+  display: block;
+  margin-top: 14px;
+  font-size: 11px;
+}
+.page.ollie-page > header p {
+  margin: 6px 0;
+}
+.page.ollie-page .lace-face {
+  transform: rotate(-8deg);
+}
+.browser-viewport .page .lace-face .hb-hop {
+  border: 3px solid #24105c;
+  background: #fffc36;
+  color: #1c1034;
+  font: 900 13px Impact;
+  padding: 3px;
+  box-shadow: 3px 2px #fb2e36;
+}
+.page.ollie-page .ollie-action {
+  border: 7px solid #160c2e;
+  border-radius: 0 55px 0 0;
+  overflow: hidden;
+}
+/* Cosmic Crust porthole and dripping cheese trim */
+.browser-viewport .page.pizza-page .crust-counter {
+  padding: 14px 4px 10px;
+  display: flow-root;
+  background:
+    radial-gradient(circle, #fee68b 0 2px, transparent 3px) 0 0/22px 18px,
+    #ad1f20;
+  border-bottom: 8px ridge #ffce41;
+}
+.crust-counter > div {
+  padding: 8px 0;
+  background: #94152e;
+  border-block: 3px solid #ffb844;
+}
+.page.pizza-page .crust-counter > div :is(span, b) {
+  font-size: clamp(22px, 6.5cqi, 52px);
+}
+.page.pizza-page .crust-counter > small {
+  background: #771736;
+  padding: 2px 6px;
+}
+.browser-viewport .page.pizza-page .squidney {
+  float: left;
+  border-radius: 50%;
+  background: #1b1649;
+  border: 6px ridge #ffce41;
+  width: 22%;
+  max-width: 134px;
+  padding: 0 5px 6px;
+  margin: -8px 6px -5px 3px;
+  transform: rotate(-7deg);
+  box-shadow: 3px 3px #78111e;
+}
+.page.pizza-page .squidney:hover {
+  background: #502889;
+  transform: rotate(5deg);
+}
+.page.pizza-page .squidney span {
+  font: 900 12px Arial;
+  letter-spacing: 0;
+  color: #fff287;
+  text-decoration: underline;
+}
+.page.pizza-page .pizza-marquee {
+  border-bottom: 6px double #c63423;
+}
+.page.pizza-page .cosmic-specials article {
+  border: 7px double #cf2e18;
+  border-radius: 24px 3px;
+}
+.page.pizza-page .pizza-splash {
+  background:
+    radial-gradient(ellipse 18px 13px at top, #edae35 95%, transparent) 0 0/32px 17px repeat-x,
+    #fff5cf;
+  padding-top: 21px;
+}
+/* Zack recorded the desktop onto a tape. This is his dubbing deck. */
+.page.newcomer-zack .zack-cabinet {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+  gap: 13px;
+  background: #46404b;
+  border: 8px ridge #b6b1a7;
+  color: white;
+  padding: 10px;
+  margin: 6px 0;
+  text-align: left;
+  box-shadow: inset 0 0 0 2px #24202a;
+}
+.zack-screen {
+  position: relative;
+  background: repeating-linear-gradient(0deg, #0a131d 0 3px, #142229 3px 4px);
+  box-shadow: inset 0 0 15px black;
+  border: 9px inset #736a75;
+  border-radius: 22%;
+  aspect-ratio: 1.07;
+  display: grid;
+  place-items: center;
+}
+.zack-screen span {
+  position: absolute;
+  top: 5%;
+  left: 14%;
+  color: #8bfd61;
+  font: bold 12px monospace;
+}
+.page .zack-screen .critter,
+.page .zack-screen > img {
+  width: 88%;
+  margin-top: 7px;
+}
+.zack-controls {
+  font:
+    14px/1.35 "Courier New",
+    monospace;
+}
+.zack-controls > b {
+  display: block;
+  color: #eaff8a;
+  letter-spacing: 1px;
+}
+.zack-controls p {
+  font: 14px/1.32 Arial;
+  color: #fff;
+  margin: 6px 0;
+}
+.zack-controls button {
+  font: bold 12px Arial;
+  padding: 4px;
+  color: #211733;
+  background: #d2cbd6;
+  border: 3px outset #efedf5;
+}
+.zack-controls button:hover {
+  background: #fff4bc;
+}
+.zack-controls button:active,
+.zack-controls button[aria-pressed="true"] {
+  border-style: inset;
+  background: #a7f393;
+}
+.zack-picks {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.zack-controls [data-source] button {
+  color: #ffdc65;
+  background: #241c28;
+  border-color: #736974;
+}
+.zack-controls output {
+  margin-left: 6px;
+  font: bold 13px monospace;
+  color: #b9ff98;
+}
+@container document (max-width:530px) {
+  .page.newcomer-zack .zack-cabinet {
+    grid-template-columns: 1fr;
+  }
+  .zack-screen {
+    width: 175px;
+    margin: auto;
+  }
+  .page.ollie-page > header > img {
+    display: none;
+  }
+  .browser-viewport .page.ollie-page > header {
+    grid-template-columns: 33% 1fr;
+  }
+  .joypad {
+    grid-template-columns: 28% 1fr;
+  }
+  .face-keys {
+    grid-column: 1/-1;
+    width: 145px;
+    margin: auto;
+    transform: none;
+  }
+  .browser-viewport .page .face-keys .hb-hop {
+    width: 56px;
+    transform: none;
+  }
+  .page .bog-post .critter {
+    max-width: 28%;
+  }
+  .page.pizza-page .crust-counter > div {
+    flex-wrap: wrap;
+  }
+  .page.pizza-page .crust-counter > div i {
+    display: none;
+  }
+}

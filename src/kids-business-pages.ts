@@ -42,7 +42,7 @@ export const kidsBusinessPages: Record<string, PageDefinition> = {
         <div class="rocketbox-stripe">NEW FOR FALL 1999! &nbsp; EVERY RIVET FORCE SET WORKS WITH EVERY OTHER SET!</div>
         <section class="rocketbox-hero">
           <div class="rocketbox-product">${kidsAsset("rocketbox-hero-robot", "A large modular Rocketbox robot action figure")}<span class="rocketbox-burst">48<br>WAYS TO<br>REBUILD!</span></div>
-          <div><span class="rocketbox-kicker">RIVET FORCE™ SERIES 2</span><h1>BUILD IT.<br>BREAK IT.<br><em>BUILD IT BIGGER.</em></h1><p>Swap the arms. Trade the wheels. Put a rocket where the instruction sheet says the head should be. <b>Snap-Lock™ ports</b> make every Rivet Force figure, vehicle, and base part of one enormous system.</p><button data-nav="web://rocketbox.toys/catalog">ENTER THE TOY VAULT &gt;&gt;</button><small>For ages 6 and up. Small parts. Ask a grown-up before launching anything indoors.</small></div>
+          <div><span class="rocketbox-kicker">RIVET FORCE™ SERIES 2</span><h1>BUILD IT.<br>BREAK IT.<br><em>BUILD IT BIGGER.</em></h1><p data-life>My daughter built a bus out of two Rivet Force tanks. She made me ride it across the kitchen floor before I could have my coffee. That’s why the new set has three extra pairs of <b>Snap-Lock™ wheels</b>. — Rick</p><button data-nav="web://rocketbox.toys/catalog">ENTER THE TOY VAULT &gt;&gt;</button><small>For ages 6 and up. Small parts. Ask a grown-up before launching anything indoors.</small></div>
         </section>
         <section class="rocketbox-lineup">
           <article>${kidsAsset("rocketbox-racer", "A bright Rocketbox modular racing vehicle")}<div><b>TURBO CRAWLER</b><span>Six wheels. Two launchers. Zero indoor speed limits.*</span><strong>$19.99</strong></div></article>
@@ -96,7 +96,7 @@ export const kidsBusinessPages: Record<string, PageDefinition> = {
         <nav class="moonmunch-nav"><button data-nav="web://moonmunch.com/home">MISSION CONTROL</button><button data-nav="web://moonmunch.com/prizes">PRIZE ZONE</button></nav>
         <section class="moonmunch-hero">
           <div class="moonmunch-mascot">${kidsAsset("moonmunch-mascot", "Major Munch, a smiling cartoon astronaut mascot")}<span class="moon-speech">Cadet! Your spoon<br>is cleared for launch!</span></div>
-          <div class="moonmunch-bowl">${kidsAsset("moonmunch-bowl", "A bowl of Moon Munch corn stars and colorful moon marshmallows")}<div><span>NEW!</span><h1>FRUITY<br>MOON<br>MALLOWS!</h1><p>Toasty corn stars with rockets, moons, aliens, and comets in four far-out fruit flavors.</p></div></div>
+          <div class="moonmunch-bowl">${kidsAsset("moonmunch-bowl", "A bowl of Moon Munch corn stars and colorful moon marshmallows")}<div><span>NEW!</span><h1>FRUITY<br>MOON<br>MALLOWS!</h1><p data-life>We asked the cadets at West Bellwater to sort the mallows into rockets, moons, aliens and comets. We got back four empty bowls and a petition for more moons.</p></div></div>
         </section>
         <section class="moonmunch-prize-callout">
           ${kidsAsset("moonmunch-box", "A colorful Moon Munch cereal box")}
@@ -148,7 +148,7 @@ export const kidsBusinessPages: Record<string, PageDefinition> = {
         <div class="toonburst-ticker">NEXT SATURDAY: NEW GIZMO RANGERS! + MONDO MONSTERS MARATHON! + A LUNCHBOX LEGENDS MYSTERY!</div>
         <section class="toonburst-hero">
           ${kidsAsset("toonburst-hero-team", "The colorful Gizmo Rangers cartoon hero team")}
-          <div><span>ALL-NEW AT 8:00!</span><h1>GIZMO<br>RANGERS</h1><p>Five kids. Five impossible gadgets. One principal who keeps wondering why the gym has a rocket-shaped hole in it.</p><button data-nav="web://toonburst.tv/schedule">SEE THE SATURDAY GRID &gt;</button></div>
+          <div><span>ALL-NEW AT 8:00!</span><h1>GIZMO<br>RANGERS</h1><p data-life>Watch the gym windows when the rocket takes off. That’s my name on the detention list! I only found out because <button type="button" class="pen-link" data-nav="web://fanverse.zone/users/tapeattictess/home">Tess</button> paused her tape to see how they drew the glass. — Kip</p><button data-nav="web://toonburst.tv/schedule">SEE THE SATURDAY GRID &gt;</button></div>
         </section>
         <section class="toonburst-shows">
           <article>${kidsAsset("toonburst-monsters", "Friendly cartoon monsters from Mondo Monsters")}<div><b>MONDO MONSTERS</b><span>8:30 — Being scary is easy. Passing seventh grade is hard.</span></div></article>

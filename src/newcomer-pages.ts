@@ -1,3 +1,8 @@
+import { desk } from "./night-mail";
+import { doodle, stillStamp } from "./shrine-stamps";
+import { jump } from "./homebrew";
+import { cartoonCabinet } from "./critters";
+import { tradedButton } from "./webmasters";
 import type { GameState, PageComment, PageDefinition } from "./types";
 import {
   BYTE_BARN_FAN_HUB_URL,
@@ -133,7 +138,7 @@ export const newcomerMembers = [
     title: "The Unofficial Kingdom Tape Vault",
     description: "Commercial tapes, favorite King Cal rhymes, homemade crown art, and proof that a terrible deal can still have a great chorus.",
     url: "web://freshorbit.zone/users/tapedeckkeesha/home",
-    button: newcomerArt["keesha-badge"]
+    button: stillStamp("royal")
   },
   {
     ownerId: "barnbeat_ben",
@@ -151,7 +156,7 @@ export const newcomerMembers = [
     title: "Lily's Weird Web Field Trip",
     description: "Printed addresses, page reviews, broken links, and the strangest corners Lily has found since joining Orbit.",
     url: "web://freshorbit.zone/users/linklily/home",
-    button: newcomerArt["lily-badge"]
+    button: stillStamp("fieldtrip")
   },
   {
     ownerId: "rookie_rayna",
@@ -160,7 +165,7 @@ export const newcomerMembers = [
     title: "Rayna's First Week Online",
     description: "A first-computer diary about dial-up noises, new neighbors, and why everybody suddenly seems to be investigating something.",
     url: "web://freshorbit.zone/users/rookierayna/home",
-    button: newcomerArt["new-satellite"]
+    button: stillStamp("helpme")
   },
   {
     ownerId: "rerun_zack",
@@ -169,7 +174,7 @@ export const newcomerMembers = [
     title: "Zack's Page About Pages",
     description: "Scanned VHS labels, screenshots of old sites, and reviews of homepages that are more interesting when half broken.",
     url: "web://freshorbit.zone/users/rerunzack/home",
-    button: newcomerArt["zack-badge"]
+    button: stillStamp("broken")
   }
 ] as const;
 
@@ -210,12 +215,16 @@ export const newcomerPages: Record<string, PageDefinition> = {
     ],
     render: () => `
       <main class="page newcomer-page newcomer-keesha">
-        <header><img src="${newcomerArt["keesha-badge"]}" alt=""><div><small>NEW TO ORBIT // OLD TO THE KINGDOM</small><h1>THE UNOFFICIAL KINGDOM TAPE VAULT</h1><p>maintained by TapeDeck_Keesha</p></div></header>
-        <marquee>♛ BAD CARS! GOOD HOOKS! PLEASE REWIND! ♛</marquee>
+        <header><div><small>NEW TO ORBIT // OLD TO THE KINGDOM</small><h1>THE UNOFFICIAL KINGDOM TAPE VAULT</h1><p>maintained by TapeDeck_Keesha</p></div></header>
+        <nav data-movie-after class="royal-deck" aria-label="Tape deck">
+          ${jump(".newcomer-intro","◀◀ My first tape")}${doodle("royal","Keesha’s crowned cassette")}${jump(".keesha-tape-wall","▶ The shelf")}${jump(".newcomer-rating","▶▶ Top 3")}
+        </nav>
         <section class="newcomer-intro">
           ${image(newcomerArt["keesha-portrait"], "A scanned flash portrait of Keesha")}
-          <div><h2>Why does this exist?</h2><p>My cousin sent me an Orbit address because people here were talking about old King Cal commercials. I have been taping those things since I was eleven. The deals are highway robbery, the jackets are undefeated, and half the songs have no business being that catchy.</p><p>This is a fan archive, not financial advice. Do not buy a car because the chorus rhymes <i>payment</i> with <i>entertainment</i>.</p><button data-nav="web://kingcalscars.biz/home">VISIT THE ACTUAL KINGDOM</button></div>
+          <div><h2>Why does this exist?</h2><p data-life>I was eleven when I taped my first King Cal. I was trying to get a movie for my cousin and I hit PAUSE backwards. Two hours later I had seventeen minutes of ads and the part where the dog gets out of the well. She still brings it up. She’s also the one who sent me the address for Orbit.</p><p>This is a fan archive, not financial advice. Do not buy a car because the chorus rhymes <i>payment</i> with <i>entertainment</i>.</p><button data-nav="web://kingcalscars.biz/home">VISIT THE ACTUAL KINGDOM</button></div>
         </section>
+        ${desk("keesha")}
+        <aside class="keesha-trade">${tradedButton("tapeattic_tess")} Tess does the labels. I do the part where I sit for two hours with my finger on PAUSE.</aside>
         <section class="keesha-tape-wall">
           <h2>THE CROWN SHELF</h2>
           <figure>${image(newcomerArt["cal-dub-tape"], "A homemade King Cal commercial compilation cassette")}<figcaption>TAPE 1 — commercials recorded over a school concert</figcaption></figure>
@@ -234,7 +243,7 @@ export const newcomerPages: Record<string, PageDefinition> = {
     summary: "Ben's newcomer link board collects peculiar Orbit businesses, forgotten cartoons, suspicious cereal prizes, and the Byte Barn jingle that led him here.",
     commentsEnabled: true,
     listed: true,
-    minimumPhase: 3,
+    minimumPhase: 2,
     hubId: "zone-newcomers",
     searchTerms: ["newcomer", "weird pages", "strange businesses", "cereal prize", "laundromat", "dentist", "cartoons", "byte barn", "company pages", "local businesses", "weird orbit finds"],
     seedComments: [
@@ -248,8 +257,9 @@ export const newcomerPages: Record<string, PageDefinition> = {
         <header><img src="${newcomerArt["ben-badge"]}" alt=""><div><h1>BEN'S WEIRD<br><em>ORBIT FINDS</em></h1><p>GOOD, BAD, BROKEN, OR TOO STRANGE TO CLOSE</p></div></header>
         <section class="newcomer-intro">
           ${image(newcomerArt["ben-portrait"], "A scanned flash portrait of Ben")}
-          <div><h2>How I got here</h2><p>Somebody at school printed a weird-page listening guide, so naturally I spent the evening looking for one retired computer-store song. Then I found a laundromat, an abandoned cartoon schedule, a dentist with a famous fish, and a person testing cereal toys with a radio.</p><p>The dedicated Byte Barn club has the remixes. This page is for everything else I would have forgotten to bookmark.</p><button data-nav="${BYTE_BARN_FAN_HUB_URL}">VISIT THE BYTE BARN BEAT EXCHANGE</button></div>
+          <div><h2>How I got here</h2><p data-life>Somebody left a printout of <button type="button" class="pen-link" data-nav="web://soundwave.zone/users/rhymetaperico/deep-cuts">Rico’s listening guide</button> in the school library. The right side was cut off every address. Took me all afternoon to find Byte Barn. By then I had the laundromat, the dentist with the fish, and a page where a guy tries to pick up radio stations on a cereal toy.</p><p>The dedicated Byte Barn club has the remixes. This page is for everything else I would have forgotten to bookmark.</p><button data-nav="${BYTE_BARN_FAN_HUB_URL}">VISIT THE BYTE BARN BEAT EXCHANGE</button></div>
         </section>
+        ${desk("ben")}
         <section class="ben-gear-grid ben-weird-links">
           <figure><button data-nav="web://bytebarn.com/home">${image(newcomerArt["byte-barn-sticker"], "A homemade computer and barn sticker")}</button><figcaption><b>BYTE BARN</b><br>I was hunting one jingle and found a whole computer store archive. The clap is definitely crooked.</figcaption></figure>
           <figure><button data-nav="web://cosmiccrust.biz/home">${image(benDirectoryArt.cosmic, "A Cosmic Crust pizza graphic")}</button><figcaption><b>COSMIC CRUST</b><br>Pizza, an arcade, and an alien club with high scores that feel way too serious.</figcaption></figure>
@@ -276,7 +286,7 @@ export const newcomerPages: Record<string, PageDefinition> = {
     title: "The Byte Barn Beat Exchange",
     site: "newbytefan",
     ownerId: "barnbeat_ben",
-    summary: "A phase-two FanVerse club catalogs every community-made Byte Barn jingle cover and remix while old viewers and first-time listeners compare memories.",
+    summary: "A FanVerse club catalogs every community-made Byte Barn jingle cover and remix while old viewers and first-time listeners compare memories.",
     commentsEnabled: true,
     listed: true,
     minimumPhase: 2,
@@ -345,13 +355,19 @@ export const newcomerPages: Record<string, PageDefinition> = {
     ],
     render: () => `
       <main class="page newcomer-page newcomer-lily">
-        <header><div class="lily-orbit">${image(newcomerArt["new-globe"], "A sparkling homemade globe graphic")}</div><div><small>FIELD NOTES FROM A NEW ARRIVAL</small><h1>Lily's Weird Web Field Trip</h1><p>if a page makes me say “why,” it goes in the binder</p></div></header>
+        <header><div><small>FIELD NOTES FROM A NEW ARRIVAL</small><h1>Lily's Weird Web Field Trip</h1><p>if a page makes me say “why,” it goes in the binder</p></div></header>
+        <nav data-movie-after class="binder-tabs" aria-label="Dividers">
+          ${doodle("fieldtrip","A cat catching the school bus")}${jump(".lily-desk","1. Route")}${jump(".lily-search-watch","2. Search watch")}${jump(".lily-review-board","3. Field trips")}
+        </nav>
+        <p>Found a <button class="pen-link" data-nav="web://junior.freeport.net/~kit/links.old">list of people who work nights</button> on an old free server. Al left his light on.</p>
+        ${desk("lily")}
         <section class="lily-desk">
           ${image(newcomerArt["lily-portrait"], "A scanned flash portrait of Lily")}
           ${image(newcomerArt["lily-url-binder"], "Lily's binder of printed web addresses")}
-          <div><h2>Current route</h2><p>I heard Orbit was busy again, then discovered “busy” mostly means six people arguing about a purple mall creature and somebody building a webpage that takes ten minutes to reach the bottom.</p><p>I print every address because the directory feels like it changes when I am not looking. That is probably the dial-up talking.</p></div>
+          <div><h2>Current route</h2><p data-life>I punch three holes in every page I print. If there’s writing down the left side, the holes eat a letter or two. Usually you can guess. Yesterday I punched the entire name of a town out of a set of driving directions.</p><p data-life>I’m keeping the addresses on a separate sheet now. <button type="button" class="pen-link" data-nav="web://freshorbit.zone/users/rerunzack/home">Zack</button> saves a picture of the whole screen. Two of the titles in my binder have already changed since yesterday.</p></div>
         </section>
         <aside class="lily-search-watch"><b>SEARCH WATCH // 11.04.99</b><p>Orbit Search is returning old page titles that do not appear in any zone directory. Broad searches are mostly junk, but exact names people mention in comments sometimes produce a whole restored site. I am writing down every strange proper name I see and checking it separately. If a result disappears again, I have the address in my binder.</p></aside>
+        <aside class="lily-tabs">★ ★ &nbsp; Went back twice &nbsp; ${tradedButton("juniper_gdn")} ${tradedButton("grandma_dot")}</aside>
         <section class="lily-review-board">
           <article>${image(newcomerArt["weird-gem-cavern"], "A glowing gemstone cavern webpage")}<div><b>GEMWELL DESCENT</b><span>beautiful, excessive, possibly measured in miles</span><button data-nav="web://fanverse.zone/users/deepdelverdot/home">VISIT</button></div></article>
           <article>${image(newcomerArt["weird-purple-mascot"], "A fuzzy purple mascot shrine")}<div><b>THE BLIPZO ARCHIVE</b><span>strong commitment to a game I cannot prove was sold</span><button data-nav="web://fanverse.zone/users/blipzobeliever88/home">VISIT</button></div></article>
@@ -379,11 +395,23 @@ export const newcomerPages: Record<string, PageDefinition> = {
     ],
     render: () => `
       <main class="page newcomer-page newcomer-rayna">
-        <header>${image(newcomerArt["new-satellite"], "A sparkling homemade satellite")}<div><h1>RAYNA'S FIRST WEEK ONLINE</h1><p>DAY 2: I HAVE ALREADY FORGOTTEN THREE PASSWORDS</p></div></header>
+        <header><div><h1>RAYNA'S FIRST WEEK ONLINE</h1><p>DAY 2: I HAVE ALREADY FORGOTTEN THREE PASSWORDS</p></div></header>
+        <div class="rayna-help">${doodle("helpme","A floppy disk throwing its hands up")}${jump(".rayna-test","does anybody know how to do this???")}</div>
+        ${desk("rayna")}
         <section class="rayna-entry">
           <div class="rayna-polaroids">${image(newcomerArt["rayna-portrait"], "A scanned flash portrait of Rayna")}${image(newcomerArt["rayna-first-tower"], "Rayna proudly posing with her first computer tower")}</div>
-          <article><h2>November 4, 1999</h2><p>My aunt gave us her old computer, Ben sent me this address, and now I have a homepage. Yesterday I thought a “guestbook” was something at a wedding. Today three strangers have opinions about my modem.</p><p>Everybody says Orbit was nearly empty a month ago. It does not feel empty now. There is a whole new zone for people who arrived this week, and every old user is making a page about a logo they remember differently or a noise behind a convenience store.</p><p>I like it here. I am also going to bed before somebody explains numbers stations to me again.</p></article>
+          <article><h2>November 4, 1999</h2><p data-life>My aunt gave us her old computer and <button type="button" class="pen-link" data-nav="web://freshorbit.zone/users/barnbeatben/home">Ben</button> sent me this address. I put HELLO on here and then called him to ask if he could see it. Of course once I picked up the phone he couldn’t see a thing. We did that THREE TIMES.</p><p>Everybody says Orbit was nearly empty a month ago. It does not feel empty now. There is a whole new zone for people who arrived this week, and every old user is making a page about a logo they remember differently or a noise behind a convenience store.</p><p>I like it here. I am also going to bed before somebody explains numbers stations to me again.</p></article>
         </section>
+        <aside class="rayna-test">
+          <div>STEPH SAID I COULD USE THIS
+            <div class="rayna-copy">${tradedButton("starline_steph")}</div>
+            that one was supposed to be in the middle
+            <div>${tradedButton("starline_steph")}</div>
+            <b>THERE!!</b> how do i get rid of the first one?
+            <label><input type="checkbox"> try hiding it</label>
+            <strong>OH. leave it like that while i get a pencil.</strong>
+          </div>
+        </aside>
         <section class="rayna-lessons"><h2>THINGS I LEARNED</h2><ul><li>Write down the address before clicking away.</li><li>The computer is not broken while the modem screams.</li><li>Do not ask Game Grid which console is best.</li><li>Everybody here has at least one theory.</li></ul>${image(newcomerArt["rayna-modem"], "Rayna connecting cables to a beige modem")}</section>
       </main>`
   },
@@ -405,10 +433,15 @@ export const newcomerPages: Record<string, PageDefinition> = {
     ],
     render: () => `
       <main class="page newcomer-page newcomer-zack">
-        <header>${image(newcomerArt["zack-badge"], "A homemade scanner and VHS emblem")}<div><h1>ZACK'S PAGE ABOUT PAGES</h1><p>screenshots // tape labels // abandoned buttons // dead counters</p></div></header>
+        <header><div><h1>ZACK'S PAGE ABOUT PAGES</h1><p>screenshots // tape labels // abandoned buttons // dead counters</p></div></header>
+        <nav class="zack-strip" aria-label="Zack’s rescue disks">
+          ${jump(".zack-cabinet","A: GIF zoo")}${jump(".zack-scan-strip","B: Scans")}${jump(".zack-rule","C: Old copies")}${doodle("broken","A missing picture running away")}
+        </nav>
+        ${desk("zack")}
+        ${cartoonCabinet}
         <section class="zack-workbench">
           ${image(newcomerArt["zack-portrait"], "A scanned flash portrait of Zack")}
-          <div><h2>Web archaeology, sort of</h2><p>My cousin told me Orbit had become interesting again. She meant the conspiracy stuff. I stayed because half the network looks like somebody left a bedroom exactly as it was, except the bedroom is a webpage and some of the furniture says FILE NOT FOUND.</p><p>I am scanning whatever I can before people “fix” it. Broken is information.</p></div>
+          <div><h2>Web archaeology, sort of</h2><p data-life>My cousin wanted me to see the conspiracy pages. I got sidetracked by a little rotating envelope that used to be on our school website. The flap opens, a heart comes out and for one frame you can see the point of the arrow where the guy took the picture with his mouse in the way. Same one. I sent a printout to <button type="button" class="pen-link" data-nav="web://freshorbit.zone/users/linklily/home">Lily</button>. She punched a hole through the heart.</p><p>I am scanning whatever I can before people “fix” it. Broken is information.</p></div>
           ${image(newcomerArt["new-construction-modem"], "A homemade construction cone and modem graphic")}
         </section>
         <section class="zack-scan-strip">
@@ -417,7 +450,9 @@ export const newcomerPages: Record<string, PageDefinition> = {
           <figure>${image(newcomerArt["zack-page-thumbnails"], "A CRT showing many tiny homepage screenshots")}<figcaption>pages queued for capture</figcaption></figure>
           <figure>${image(newcomerArt["zack-floppy-binder"], "A binder of labeled floppy disks")}<figcaption>one page per disk because I enjoy suffering</figcaption></figure>
         </section>
-        <aside class="zack-rule"><b>THE RULE:</b> save the ugly version first. You can make it pretty after you know what disappeared.</aside>
+        <p>I printed the error on Kit’s old page. It actually tells you where to find the files. Try <button class="pen-link" data-nav="web://junior.freeport.net/~kit/index.htm">the broken front door</button>. Keep going up one directory.</p>
+        <p>The <button class="pen-link" data-nav="web://junior.freeport.net/~houseguest/regular.htm">RoomCam club</button> says she looked at them. It’s a still picture. She’s been looking at everybody for two years.</p>
+        <aside class="zack-rule"><b>THE RULE:</b> save the ugly version first. You can make it pretty after you know what disappeared. <button data-nav="web://stacks.bellwater.lib/pagespool">[ REWIND TO 1994 • LIBRARY COPIES ]</button></aside>
       </main>`
   }
 };
@@ -490,7 +525,7 @@ export const phaseTwoOddityPages: Record<string, PageDefinition> = {
     minimumPhase: 2,
     hubId: "zone-gamegrid",
     searchTerms: ["pulse net logo", "comet pointed left", "logo memory", "changed logo"],
-    render: () => `
+    render: (state) => `
       <main class="page oddity-page oddity-pulse">
         <header><small>BREAKING MEMORY // EVIDENCE QUALITY: 42%</small><h1>THE COMET POINTED LEFT</h1><p>posted by LagMaster_99 after three people disagreed with me</p></header>
         <section><div><h2>THE CLAIM</h2><p>The purple PULSE/NET comet-arrow pointed left on the first boxes. Everybody says it always pointed right. I remember left because it aimed toward the controller ports. This is a stupid thing to fake, which makes it perfect evidence of something or perfect evidence that I need sleep.</p></div>${oddityGallery([
@@ -500,7 +535,8 @@ export const phaseTwoOddityPages: Record<string, PageDefinition> = {
           [oddityArt["pulse-sketch"], "LagMaster's hand-drawn memory of the logo"]
         ])}</section>
         <aside><b>UPDATE:</b> Jax says one print run was accidentally mirrored for a regional store display. This explains everything and is therefore suspiciously boring.</aside>
-        <details class="oddity-breadcrumb"><summary>serial-number thing I almost ignored</summary><p>The left-pointing box repeats <code>00417</code> in three different sticker fields. It shipped in 1998. Somebody called StaticAbel says the same number appears three times in a tape supposedly used to wake five abandoned emergency towers in 1994. How can both dates be right?</p></details>
+        <details class="oddity-breadcrumb"><summary>Box flap • the shipping label Mom kept</summary><p>Mom saved the shipping label in case I wanted to send it back. (Thanks for the vote of confidence, Mom.) Here’s the line right under the barcode.</p><p><b>ORBIT EXPRESS · AUG 1998</b><br><code>24008 &nbsp; 00417 &nbsp; 23117</code><br>warehouse / item / route</p><p>StaticAbel asked if I was sure about the year. I was thirteen. I had to get my mom to order the thing. What’s a radio guy doing looking for a game adapter anyway?</p>
+          ${state.visited.includes("web://morrow-five.net/home") ? '<p>For Abel’s lot • check the outside numbers too. They shipped a LOT of these things.</p><button data-nav="web://morrow-five.net/decoded">Compare with the tape</button>' : ""}</details>
         <button data-nav="web://gamegrid.zone/users/lagmaster99/home">&lt; BACK TO LAGMASTER</button>
       </main>`
   },
@@ -538,7 +574,7 @@ export const phaseTwoOddityPages: Record<string, PageDefinition> = {
     minimumPhase: 2,
     hubId: "zone-petplanet",
     searchTerms: ["porch panther", "bellwater cryptid", "large cat", "mystery cat"],
-    render: () => `
+    render: (state) => `
       <main class="page oddity-page oddity-panther">
         <header><span>?</span><div><h1>THE BELLWATER PORCH PANTHER</h1><p>a CatNap_Carla neighborhood wildlife investigation</p></div></header>
         ${oddityGallery([
@@ -548,8 +584,12 @@ export const phaseTwoOddityPages: Record<string, PageDefinition> = {
           [oddityArt["panther-normal-cat"], "A perfectly ordinary black cat sitting beside a porch"]
         ])}
         <section><h2>DESCRIPTION</h2><p>Witnesses describe a silent black animal “as long as a coffee table” crossing three porches after midnight. Witnesses were measuring with fear. The tracks are cat-sized and photograph four is almost certainly Pickles from number 18.</p><p>I still like the name Porch Panther, so the file remains open.</p></section>
-        <details class="oddity-breadcrumb"><summary>three dots above the roof</summary><p>One old photograph also caught three pale lights over the Glass Lake ridge on <b>09/12/94</b>. The envelope says “MOON WINDOW?” in somebody else's handwriting. Carla's mother remembers every scanner in the neighborhood playing one long tone that night, but mostly remembers telling everyone to stop touching the radio.</p></details>
-        <button data-nav="web://petplanet.zone/users/catnapcarla/home">&lt; RETURN TO CARLA &amp; CASSEROLE</button>
+        <aside class="oddity-breadcrumb porch-envelope">
+          <b>PRINTS ENCLOSED • THREE DOTS ABOVE THE ROOF</b>
+          <p>Mom used to write the date along the flap before she took the film in. This one says <b>09/12/94</b>. Under that somebody else wrote “GLASS LAKE • MOON WINDOW?”</p>
+          <p>I asked if she remembered the lights. “Carla, I had three kids and every scanner on the block was making that noise.” She could still hum the note.</p>
+          ${state.visited.includes("web://glasslake-field.gov/home") || state.visited.includes("web://glasslake-field.gov/weather") ? '<button data-nav="web://glasslake-field.gov/report">Check who had the van that night</button>' : ""}</aside>
+        <button data-nav="web://petplanet.zone/users/catnapcarla/home">&lt; RETURN TO CARLA &amp; MR. BOOTS</button>
       </main>`
   },
   "web://rainbow.gdn/moonseed-moth": {
@@ -588,7 +628,7 @@ export const phaseTwoOddityPages: Record<string, PageDefinition> = {
     minimumPhase: 2,
     hubId: "zone-yesterday",
     searchTerms: ["lake knocker", "fishing cryptid", "dock knocking", "lake monster", "bellwater lake"],
-    render: () => `
+    render: (state) => `
       <main class="page oddity-page oddity-knocker">
         <header><small>BIG BASS BOB PRESENTS</small><h1>THE LAKE KNOCKER</h1><p>IF A STUMP CAN KNOCK THREE TIMES, I WILL APOLOGIZE TO THE STUMP</p></header>
         ${oddityGallery([
@@ -598,7 +638,11 @@ export const phaseTwoOddityPages: Record<string, PageDefinition> = {
           [oddityArt["knocker-stump"], "A distant dark stump in the water"]
         ])}
         <section><h2>WHAT HAPPENED</h2><p>Three knocks came from under dock two at 5:40 AM. Then something made one big circle and moved toward the reeds. Could be a monster. Could be the loose ladder and a carp. Earl says it was Cal hiding a bad trade-in.</p><p>No bait was stolen, which argues against every fish I know.</p></section>
-        <details class="oddity-breadcrumb"><summary>paper wedged beneath the ladder</summary><p>A soggy county survey copy has <code>PROJECT TRESTLE</code> typed in the margin. It asks which <strong>Quiet County</strong> meeting speakers people trusted, which rumors changed their minds, and whether they planned to attend again. Bob assumed “trestle” meant the old dock bridge until CedarWren said the survey came from the week three civic groups turned on one another and then stopped showing up.</p></details>
+        <aside class="oddity-breadcrumb dock-copy"><b>UNDER THE LADDER • B-11-02 / SHEET 02</b>
+          <p>Somebody folded this up to stop the ladder rattling. I left it on the dash to dry. Now I can read it and the ladder knocks again.</p>
+          <blockquote><code>PROJECT TRESTLE</code> / Quiet County<br>6. Who normally calls to remind you of a meeting?<br>7. If a different person told you the meeting had moved, whose word would you take?<br>8. Have you heard anything that changed your mind about going?<br>9. Will you attend the next meeting?</blockquote>
+          <p>I said “the wife” to Earl and he said “yours or mine?” Cedar says don’t put the names on the computer.</p>
+          ${state.visited.includes("web://quiet-county.org/home") || state.visited.includes("web://quiet-county.org/letters") ? '<button data-nav="web://quiet-county.org/case">Take the questions back to Cedar</button>' : ""}</aside>
         <button data-nav="web://yesterday.zone/users/bigbassbob/home">&lt; BACK TO BOB'S DOCK</button>
       </main>`
   },

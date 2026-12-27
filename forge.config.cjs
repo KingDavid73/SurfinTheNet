@@ -8,6 +8,7 @@ module.exports = {
       "personas"
     ],
     ignore: [
+      /^\/(?:tmp|StyleInspo|gifs|installer)($|\/)/,
       /^\/artifacts($|\/)/,
       /^\/artwork($|\/)/,
       /^\/assets($|\/)/,

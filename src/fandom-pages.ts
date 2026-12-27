@@ -1,3 +1,8 @@
+import { doodle } from "./shrine-stamps";
+import { critter } from "./critters";
+import { jump } from "./homebrew";
+import { bogIndex } from "./critters";
+import { tradedButton } from "./webmasters";
 import type { PageComment, PageDefinition } from "./types";
 
 const FANVERSE_URL = "web://orbitnet.local/zones/fanverse";
@@ -320,8 +325,24 @@ const atlasComments: PageComment[] = [
   seed("atlas-owner-2", ATLAS_URL, "mapmouse_mina", "owner", "MapMouse_Mina", "Route update: the Moth Ferry now departs from whichever shore you are not standing on.", "1999-11-03T19:12:00")
 ];
 
+// Mina's pencilled notes on the backs of the loose plates.
+const slips = {
+  "glass-orchard": "My copy came with a strip of clear tape over the pear. When I peeled it up the previous owner had written DO NOT PICK on the sticky side.",
+  "sleeping-rail": "The ticket in the picture is real. I got it out with tweezers. It’s a transfer from the number 6 bus, punched twice on a Tuesday.",
+  "whale-library": "Hold the page up to a lamp. The spines spell CAROL in the whale’s belly. That’s the lady who did the lettering. I checked the credits.",
+  "paper-volcano": "Pam got the fold on her third try. The trick is to turn the page over at step four. She sent me the bird in an envelope marked PLEASE DO NOT FLATTEN.",
+  "rain-house": "The blue streak at the bottom is mine. I tried to see what the ink did in water. Mum made me finish the experiment in the yard.",
+  "northless-tower": "In my brother’s copy the window looks out on a football pitch. In mine it’s a station. We traded for a week and both wanted ours back by Tuesday.",
+  "pocket-sea": "The ship is exactly the size of the little boat on Mum’s sewing tin. I held the tin lid against the scanner. She heard it fall from downstairs.",
+  "door-at-noon": "There’s a thumbprint in the varnish just below the handle. Lily sent me a photocopy of hers. Same thumb, right down to the little scar.",
+  "moth-ferry": "Aya drew the moths for me on the back of a tape label. She gave the smallest one a little cap because somebody has to drive.",
+  "bell-marsh": "I cut this one out of a calendar at the dentist’s. I did ask. He made me wait until it was August.",
+  "borrowed-moon": "Count the ropes again on the back cover. There are eight. The extra one runs straight into the price sticker on every copy I’ve seen.",
+  "last-blank": "I put tracing paper over the pencilled road. If you lay it on the first plate, the road ends at the pear tree. I’m leaving the tape on this time.",
+} as const;
+
 const atlasFragmentPages = Object.fromEntries(
-  ATLAS_PLACES.map(([slug, title, coordinate, poem, image]) => {
+  ATLAS_PLACES.map(([slug, title, coordinate, poem, image], index) => {
     const url = `web://fanverse.zone/users/mapmousemina/places/${slug}`;
     return [url, {
       url,
@@ -337,9 +358,13 @@ const atlasFragmentPages = Object.fromEntries(
           <nav><button data-nav="${ATLAS_URL}">← return to Mina's map</button><span>LOOSE LEAF // ${coordinate}</span></nav>
           <article>
             <img src="${image}" alt="An illustrated atlas fragment showing ${title}">
-            <div><small>THE UNFINISHED ATLAS OF ORRA</small><h1>${title}</h1><p class="atlas-coordinate">${coordinate}</p><blockquote>${poem.replace(" / ", "<br>")}</blockquote><p class="atlas-pencil">Found between pages 43 and 44. The paper smells faintly of rain.</p></div>
+            <div><small>THE UNFINISHED ATLAS OF ORRA</small><h1>${title}</h1><p class="atlas-coordinate">${coordinate}</p><blockquote>${poem.replace(" / ", "<br>")}</blockquote><details class="atlas-pencil"><summary>Turn over plate ${index + 1} ✎</summary><p>${slips[slug]}</p></details></div>
           </article>
-          <button class="atlas-back-seal" data-nav="${ATLAS_URL}">BACK TO THE WHOLE MAP</button>
+          <div class="leaf-through">
+            <button data-nav="web://fanverse.zone/users/mapmousemina/places/${ATLAS_PLACES[(index + ATLAS_PLACES.length - 1) % ATLAS_PLACES.length][0]}">← Prev.</button>
+            <button class="atlas-back-seal" data-nav="${ATLAS_URL}">BACK TO THE WHOLE MAP</button>
+            <button data-nav="web://fanverse.zone/users/mapmousemina/places/${ATLAS_PLACES[(index + 1) % ATLAS_PLACES.length][0]}">Next →</button>
+          </div>
         </main>`
     } satisfies PageDefinition];
   })
@@ -364,9 +389,10 @@ export const fandomPages: Record<string, PageDefinition> = {
           ${fanImage("moss-ensemble", "Official animation cel of MossMunch, Pipglow, Brindlebug and the Dry Mayor in Fogberry Bog")}
           <div><small>MOSSMUNCH_MEL'S UNOFFICIAL ARCHIVE</small><h1>MossMunch<br><i>&amp; the Moonlings</i></h1><p>Every episode. Every moon. Every map Brindlebug folded wrong.</p></div>
         </header>
+        ${bogIndex}
         <section class="moss-welcome moss-leaf">
           ${fanImage("moss-mel", "A 1999 flash photograph of Mel wearing a homemade Pipglow antenna cap beside her CRT")}
-          <div><h2>WELCOME TO FOGBERRY BOG!</h2><p>I'm Mel. I have loved this strange little 1989 cartoon since a rain-delay broadcast ate the first six minutes of episode four. There are twenty-six episodes, unless the rumored moon festival special is real, in which case there are twenty-seven and I owe CodeDex five dollars.</p><p><b>LAST UPDATE:</b> new Store 00 leaf-emblem theory added against my better judgment.</p></div>
+          <div><h2>WELCOME TO FOGBERRY BOG!</h2><p data-life>I’m Mel. My copy of episode four starts six minutes late because of a rain delay in 1989. I grew up thinking you were supposed to know why Brindlebug was in the barrel. Apparently there’s a whole song about it.</p><p data-life>Twenty-six episodes here. If you can prove the moon festival special aired I owe <button type="button" class="pen-link" data-nav="web://gamegrid.zone/users/codedex/home">CodeDex</button> five dollars.</p><p><b>LAST UPDATE:</b> new Store 00 leaf-emblem theory added against my better judgment.</p></div>
           ${fanImage("moss-plush", "Mel's handmade MossMunch plush photographed on a floral bedspread")}
         </section>
         <section class="moss-episode moss-root">
@@ -381,8 +407,7 @@ export const fandomPages: Record<string, PageDefinition> = {
         </div>
         <section class="moss-fiction">
           ${fanImage("moss-fiction-cover", "Handmade cover for Mel's fan fiction about a lantern under twisted roots")}
-          <div><small>ORIGINAL FAN FICTION // 14 CHAPTERS</small><h2>The Lantern Under Bog Seven</h2><p>Pipglow hears a second moon humming beneath the oldest tree. Brindlebug says it is only groundwater. MossMunch packs sandwiches anyway.</p><p><i>Chapter 14 uploaded! Please read the author's note before asking whether MossMunch and the Dry Mayor are brothers.</i></p></div>
-          ${fanImage("moss-fiction-pages", "Stapled typewritten MossMunch fan-fiction pages with doodled margins")}
+          <div><small>ORIGINAL FAN FICTION // 14 CHAPTERS</small><h2>The Lantern Under Bog Seven</h2><p>Pipglow hears a second moon humming beneath the oldest tree. Brindlebug says it is only groundwater. MossMunch packs sandwiches anyway.</p>${fanImage("moss-fiction-pages", "Stapled typewritten MossMunch fan-fiction pages with doodled margins")}<p><i>Chapter 14 uploaded! Please read the author's note before asking whether MossMunch and the Dry Mayor are brothers.</i></p></div>
         </section>
         <aside class="moss-theory">
           ${fanImage("moss-chart", "Mel's obsessive hand-drawn MossMunch episode continuity chart")}
@@ -411,10 +436,14 @@ export const fandomPages: Record<string, PageDefinition> = {
             <div><small>BLIPZOBELIEVER_88 // CULT MASCOT ARCHIVE</small><h1>BLIPZO!</h1><p>MALL DIMENSION <b>ZERO</b></p></div>
             ${fanImage("blipzo-hero", "Glossy low-poly promotional render of Blipzo leaping with his receipt-ribbon yo-yo")}
           </header>
-          <nav class="blipzo-orbit-nav"><button data-nav="${FANVERSE_URL}">EXIT</button></nav>
+          <nav class="blipzo-orbit-nav mall-directory" aria-label="Mall directory">
+            ${doodle("kiosk", "A three-eyed cash register spits out a receipt")}
+            ${jump(".blipzo-screen-orbit","L1 • SCREENS")}${jump(".blipzo-fanstuff","L2 • FAN ART")}${jump(".blipzo-fiction","L3 • STORY")}${jump(".blipzo-zero-file","?? • STORE 00")}
+            <button data-nav="${FANVERSE_URL}">EXIT</button>
+          </nav>
           <section class="blipzo-intro">
             ${fanImage("blipzo-trent", "A 1999 flash photograph of Trent holding a homemade Blipzo shopping-basket helmet beside his CRT")}
-            <div><h2>WELCOME, AFTER-HOURS SHOPPERS.</h2><p>I'm Trent. BLIPZO! Mall Dimension sold badly, reviewed weirdly, and contains more personality in one escalator than most games have in an entire castle. This archive covers the 1996 original, 1998's <i>Food Court Eclipse</i>, and the hidden Store 00 that absolutely exists.</p></div>
+            <div><h2>WELCOME, AFTER-HOURS SHOPPERS.</h2><p data-life>I’m Trent. My mom worked at the photo counter in a mall with exactly this floor plan. Even the drinking fountain behind the stairs. I took her through <i>BLIPZO!</i> with the guidebook over the screen and she knew which way to turn to get to the loading dock.</p><p>Here’s what I’ve got on the 1996 game, 1998’s <i>Food Court Eclipse</i> and Store 00.</p></div>
           </section>
           <section class="blipzo-screen-orbit">
             <article class="screen-a">${fanImage("blipzo-foodcourt", "Low-resolution BLIPZO gameplay in a checker-tile food court")}<span>FOOD COURT // LEVEL 1</span></article>
@@ -434,8 +463,7 @@ export const fandomPages: Record<string, PageDefinition> = {
           </section>
           <section class="blipzo-fiction">
             ${fanImage("blipzo-fiction-cover", "Handmade fan-fiction cover depicting the abandoned mall after midnight")}
-            <div><small>ORIGINAL FICTION // REVISION 3</small><h2>AFTER CLOSING</h2><p>Kiosk Kid wakes at 12:01 AM with no map, no customers, and one receipt printing from Store 00. Blipzo follows it downstairs.</p><p>Includes 22 pages, three illustrations, and a LeaseLord redemption scene that QuarterQueen says is “not mechanically supported.”</p></div>
-            ${fanImage("blipzo-fiction-pages", "Typed BLIPZO fan-fiction pages with purple highlights and mascot doodles")}
+            <div><small>ORIGINAL FICTION // REVISION 3</small><h2>AFTER CLOSING</h2><p>Kiosk Kid wakes at 12:01 AM with no map, no customers, and one receipt printing from Store 00. Blipzo follows it downstairs.</p>${fanImage("blipzo-fiction-pages", "Typed BLIPZO fan-fiction pages with purple highlights and mascot doodles")}<p>Includes 22 pages, three illustrations, and a LeaseLord redemption scene that QuarterQueen says is “not mechanically supported.”</p></div>
           </section>
           <footer><span>FLASHPLUG 4 REQUIRED*</span><b>*not actually required because Trent rebuilt this page four times</b></footer>
         </div>
@@ -460,9 +488,15 @@ export const fandomPages: Record<string, PageDefinition> = {
           ${fanImage("star-ensemble", "Professor StarThimble, Luma and Mayor Barometer posed as handmade television puppets")}
           <div><small>A DRAWER-BY-DRAWER FAN ARCHIVE</small><h1>Professor StarThimble's</h1><h2>Weather Cabinet</h2><p>Thirty-two drawers. Twenty-four broadcasts. At least one forecast that never happened.</p></div>
         </header>
+        <nav class="attic-hooks" aria-label="Tess’s tape labels">
+          ${jump(".star-cabinet-lab","Drawers")}${jump(".star-episode-reel","Episodes")}
+          ${doodle("forecast","Tess’s clockwork thundercloud")}
+          ${jump(".star-prop-table","Prop lab")}${jump(".star-mystery-tape","No label")}
+        </nav>
+        <aside class="tess-credit">${tradedButton("mira_917")} Audio dubbing by Mira. She got the hum out. The thunder’s supposed to be there.</aside>
         <section class="star-welcome">
           <div class="star-tape-stack">${fanImage("star-vhs-shelf", "Tess's shelf of carefully illustrated StarThimble VHS recordings")}<i>24 TAPES<br>19 COMPLETE</i></div>
-          <div><h2>Come up to the attic.</h2><p>I'm Tess. My local station ran this little puppet program whenever baseball got rained out, which is funny because Professor StarThimble kept most of the rain in Drawer 8. I collect regional edits, reconstruct missing scenes, build questionable props, and write stories about the parts the show forgot to explain.</p><p><strong>Start with the cabinet below.</strong> Its drawers actually open. Web magic!</p></div>
+          <div><h2>Come up to the attic.</h2><p data-life>I’m Tess. Our station put this on whenever baseball got rained out. Dad would sit with the remote in his hand waiting for the game to come back. Once, halfway through a perfectly good inning, he said, “Well? Did they ever get the rain back in Drawer 8?”</p><p>I’m missing the end of that one too. Check your sports tapes, please. <button type="button" class="pen-link" data-nav="web://rewindharbor.video/home">Riley at Rewind Harbor</button> will hold anything for me marked WEATHER, even if it’s on the back of a ball game.</p><p><strong>Start with the cabinet below.</strong> Its drawers actually open. Web magic!</p></div>
           ${fanImage("star-tess", "A 1999 flash photograph of Tess beside an attic CRT and VCR showing StarThimble")}
         </section>
         <section class="star-cabinet-lab">
@@ -505,8 +539,7 @@ export const fandomPages: Record<string, PageDefinition> = {
         </section>
         <section class="star-fiction">
           ${fanImage("star-fiction-cover", "Tess's colored-pencil StarThimble fanfiction cover")}
-          <div><small>FAN NOVEL // 17,804 WORDS // COMPLETE</small><h2>The Forecast at the End of the Hall</h2><p>After the Cabinet predicts a perfectly ordinary Tuesday, StarThimble becomes suspicious. Luma finds a tiny door behind Drawer 9. Mayor Barometer brings an umbrella but refuses to explain why.</p><blockquote>“There is no bad weather,” said the Professor. “Only weather that has forgotten its manners.”</blockquote></div>
-          ${fanImage("star-fiction-pages", "Typed StarThimble fanfiction pages covered in small puppet doodles")}
+          <div><small>FAN NOVEL // 17,804 WORDS // COMPLETE</small><h2>The Forecast at the End of the Hall</h2><p>After the Cabinet predicts a perfectly ordinary Tuesday, StarThimble becomes suspicious. Luma finds a tiny door behind Drawer 9. Mayor Barometer brings an umbrella but refuses to explain why.</p>${fanImage("star-fiction-pages", "Typed StarThimble fanfiction pages covered in small puppet doodles")}<blockquote>“There is no bad weather,” said the Professor. “Only weather that has forgotten its manners.”</blockquote></div>
         </section>
         <section class="star-mystery-tape" id="star-mystery-tape">
           <div>${fanImage("star-key-tape", "A brass wind-up key and mysterious unlabeled cassette on plaid fabric")}<button data-fandom-animate="star-mystery-tape">TURN THE KEY &amp; PLAY SIDE B</button></div>
@@ -535,13 +568,14 @@ export const fandomPages: Record<string, PageDefinition> = {
           <div class="prism-title"><small>PRISMPILOT_AYA'S CHARACTER SHRINE + TAPE INDEX</small><h1>PRISM<span>//5</span></h1><h2>CHROMA KNIGHTS</h2><p>Five colors entered the mirror. Six came back.</p></div>
           ${fanImage("prism-group", "The five color-coded Chroma Knights posed beneath beams of colored light")}
         </header>
+        <nav class="prism-flight" aria-label="Tape index">${jump(".prism-selector","Knights")}${jump(".prism-frame-lab","Frame lab")}${doodle("refraction","A winged five-color crystal")}${jump(".prism-episode-shards","Episodes")}${jump(".prism-fan-gallery","Fan art")}</nav>
         <section class="prism-welcome">
           ${fanImage("prism-aya", "A 1999 flash photograph of Aya beside a CRT decorated with Chroma Knights prism stickers")}
-          <div><h2>Initialize refraction!</h2><p>I'm Aya. PRISM//5 ran for twelve episodes, arrived here on four badly subtitled tapes, and somehow has more transformation lore than shows with ten times the budget. I archive every cel wobble, badge reflection, imported magazine scan, and deeply suspicious clear crystal.</p><p><strong>Click the five shards below.</strong> This character selector took me all weekend.</p></div>
+          <div><h2>Initialize refraction!</h2><p data-life>I’m Aya. Twelve episodes, four tapes. My first copy had the subtitles so low that our TV cut off the bottom line. My friend would watch at her house with me on the phone, reading the missing lines out loud. I still hear her voice when Rei talks.</p><p><strong>Click the five shards below.</strong> This character selector took me all weekend.</p></div>
           ${fanImage("prism-civilians", "The five civilian Chroma Knights teenagers posing with Gleam the prism-tailed ferret")}
         </section>
         <section class="prism-selector">
-          <div class="prism-shard-buttons">
+          <div class="prism-shard-buttons">${critter("moth")}
             <button class="rose active" data-fandom-tab="rose" data-fandom-target="prism-dossiers"><i></i>ROSE</button>
             <button class="azure" data-fandom-tab="azure" data-fandom-target="prism-dossiers"><i></i>AZURE</button>
             <button class="citrine" data-fandom-tab="citrine" data-fandom-target="prism-dossiers"><i></i>CITRINE</button>
@@ -605,8 +639,7 @@ export const fandomPages: Record<string, PageDefinition> = {
         </section>
         <section class="prism-fiction">
           ${fanImage("prism-badges", "The five official translucent Chroma Knight crystal badges")}
-          <div><small>FAN FICTION // 9 CHAPTERS // CONTINUING</small><h2>Clear Is Not a Color</h2><p>One year after the mirror palace closes, Gleam brings Rei a badge that reflects everybody except her. The team reunites at an abandoned planetarium to decide whether some doors should remain colorless.</p><blockquote>“A mirror is only honest about what stands in front of it.”</blockquote></div>
-          ${fanImage("prism-fiction-pages", "Typed PRISM//5 fanfiction pages with pencil drawings of Gleam and Null Regent")}
+          <div><small>FAN FICTION // 9 CHAPTERS // CONTINUING</small><h2>Clear Is Not a Color</h2><p>One year after the mirror palace closes, Gleam brings Rei a badge that reflects everybody except her. The team reunites at an abandoned planetarium to decide whether some doors should remain colorless.</p>${fanImage("prism-fiction-pages", "Typed PRISM//5 fanfiction pages with pencil drawings of Gleam and Null Regent")}<blockquote>“A mirror is only honest about what stands in front of it.”</blockquote></div>
         </section>
         <p class="fandom-owner-note">Submit transformation timing, tape variants, fan works, or sixth-color theories below.</p>
       </main>`
@@ -668,7 +701,12 @@ export const fandomPages: Record<string, PageDefinition> = {
         <main class="page fandom-page gemwell-page gemwell-phase-${state.storyPhase}">
           <header class="gemwell-mouth">
             <button data-nav="${FANVERSE_URL}">↑ CLIMB BACK TO FANVERSE</button>
-            <div><small>DEEPDELVER_DOT'S SHAREWARE EXPEDITION LOG // ${state.storyPhase >= 4 ? "TRUE BOTTOM RECORDED" : state.storyPhase >= 3 ? "BLACK TIDE MAPPED" : state.storyPhase >= 2 ? "DEPTH 1440 AND DESCENDING" : "LAST UPDATED 11.03.99"}</small><h1>GEMWELL</h1><h2>DESCENT OF THE LUSTERKIN</h2><p>There is no bottom. There is only more page.</p><p class="gemwell-expedition-brief"><b>BASE CAMP NOTE //</b> Every guide I own stops at 999m, but my copy keeps giving me signs that something is still loading underneath. I am mapping the shaft past the documented end to find the lower route—or prove it is only the most stubborn bug on a very old disk.</p></div>
+            <div><small>DEEPDELVER_DOT'S SHAREWARE EXPEDITION LOG // ${state.storyPhase >= 4 ? "TRUE BOTTOM RECORDED" : state.storyPhase >= 3 ? "BLACK TIDE MAPPED" : state.storyPhase >= 2 ? "DEPTH 1440 AND DESCENDING" : "LAST UPDATED 11.03.99"}</small><h1>GEMWELL</h1><h2>DESCENT OF THE LUSTERKIN</h2><p>There is no bottom. There is only more page.</p><p data-life><b>BASE CAMP NOTE //</b> I used to play this in the back of <button type="button" class="pen-link" data-nav="web://criticalhit.games/home">Critical Hit</button> while my brother ran his game. Gabe let me put a piece of tape on the monitor where the ground was when I left.</p><p class="gemwell-expedition-brief">Every guide I own stops at 999m, but my copy keeps giving me signs that something is still loading underneath. I am mapping the shaft past the documented end to find the lower route—or prove it is only the most stubborn bug on a very old disk.</p></div>
+            <nav class="mine-lift" aria-label="Return to a mapped level">
+              ${doodle("prospector","A little mole tests his headlamp")}
+              <div><b>ORE LIFT</b><small>jump to depth</small></div>
+              ${visibleStrata.map(([,depth],i) => jump(".gemwell-stratum-"+(i+1), depth.split("–")[0].replace(/m$/, "")+" m")).join("")}
+            </nav>
             <aside><b>FIELD RULES</b><span>1. Click specimens for Dot's notes.</span><span>2. Do not trust the depth counter.</span><span>3. Keep scrolling.</span></aside>
           </header>
           <div class="gemwell-rope" aria-hidden="true"></div>
@@ -691,7 +729,7 @@ export const fandomPages: Record<string, PageDefinition> = {
                   }).join("")}
                 </div>
               </div>
-              <div class="gemwell-down">↓ ${stratumIndex === visibleStrata.length - 1 ? "THE PAGE ENDS. THE SHAFT DOES NOT." : "continue descent"} ↓</div>
+              <div class="gemwell-down">${jump(".mine-lift","↑ lift")} ↓ ${stratumIndex === visibleStrata.length - 1 ? "THE PAGE ENDS. THE SHAFT DOES NOT." : "continue descent"} ↓</div>
             </section>
           `).join("")}
           ${gemwellFooter}
@@ -714,8 +752,11 @@ export const fandomPages: Record<string, PageDefinition> = {
       <main class="page fandom-page atlas-page">
         <nav class="atlas-ribbon"><button data-nav="${FANVERSE_URL}">FANVERSE INDEX</button><span>MAPMOUSE_MINA'S EDITION // 12 LOOSE LEAVES FOUND</span></nav>
         <header><small>A CLICKABLE PILGRIMAGE THROUGH THE OUT-OF-PRINT 1991 ORRA ANNUAL</small><h1>The Unfinished Atlas</h1><h2>of ORRA</h2><p>North is taking the afternoon off.</p></header>
+        <nav class="map-fold" aria-label="Mina’s bookmarks">
+          ${jump(".atlas-map-frame","Unfold map")}${doodle("mapmouse","A mouse peering over a folded road map")}${jump(".atlas-legend","Place index")}
+        </nav>
         <section class="atlas-intro">
-          <p><b>Hello, wayward reader!</b> I'm Mina. Every edition of <i>The Unfinished Atlas of Orra</i> contains different roads, but the same twelve places. I scanned my map and pinned the loose illustrations where I think they belong.</p>
+          <p data-life><b>Hello, wayward reader!</b> I'm Mina. Every edition of <i>The Unfinished Atlas of Orra</i> contains different roads, but the same twelve places. I bought mine at <button type="button" class="pen-link" data-nav="web://dogearedmoon.books/home">Dog-Eared Moon</button>. Someone had drawn a road in blue ink all the way to the edge of the paper. I went back for the other copy. The road comes in on the opposite edge. If you’ve got one, please check. I think we need a third.</p>
           <p class="atlas-instruction">CLICK A LABELED PLACE. Each destination is one tiny page: one recovered picture, one scrap of writing, then back to the map.</p>
         </section>
         <section class="atlas-map-frame">

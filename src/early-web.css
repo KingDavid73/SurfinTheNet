@@ -1,0 +1,659 @@
+/* Transparent clip art is drawn on the pixel grid. */
+.page .disk-art {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  line-height: 0;
+}
+.browser-viewport .page .disk-art img {
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+  aspect-ratio: auto;
+  border: none;
+  box-shadow: none;
+  transform: none;
+  background: none;
+  padding: 0;
+  image-rendering: pixelated;
+}
+.page .dana-bin {
+  background: #ffecc8;
+  color: #422141;
+  border: 4px ridge #f2969f;
+  padding: 9px;
+  margin: 10px auto;
+  font: 14px/1.45 Verdana;
+}
+.dana-bin summary {
+  font: bold 15px Georgia;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px;
+}
+.dana-bin details div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.page .dana-bin figure {
+  margin: 0;
+  max-width: 100%;
+  padding: 7px;
+  background: #241c45;
+  color: #fff;
+  text-align: center;
+}
+.page .dana-bin figcaption {
+  font: 12px monospace;
+  color: white;
+  background: none;
+}
+/* The grey recovery bar belongs to the bridge, everything beneath it to a member. */
+.page.legacy-fragment-page {
+  padding: 10px 5% 28px;
+  overflow-wrap: anywhere;
+}
+.page.legacy-fragment-page .legacy-fragment-gateway {
+  margin: -10px -5.55% 13px;
+  font: 10px "Courier New";
+  letter-spacing: 0;
+}
+.page.legacy-fragment-page > article {
+  display: flow-root;
+  line-height: 1.45;
+}
+.page.legacy-fragment-page > footer {
+  clear: both;
+  margin-top: 18px;
+}
+.page.legacy-fragment-page > header {
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.legacy-fragment-page > header div {
+  min-width: 0;
+}
+.legacy-fragment-page > header .legacy-fragment-logo {
+  width: clamp(45px, 11cqi, 78px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.legacy-fragment-page .bridge-print {
+  aspect-ratio: 1.5;
+  background-image: url("../assets/images/legacy-fragments/early-web.png");
+  background-size: 400% 400%;
+  width: 44%;
+  float: left;
+  margin: 0 14px 8px 0;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.legacy-fragment-page .disk-art {
+  margin: 2px 0 8px;
+}
+.page.legacy-fragment-page h1 {
+  color: var(--mast-ink, var(--legacy-fragment-accent));
+  font: var(--mast, bold 26px/1 Georgia);
+  letter-spacing: var(--tracking, normal);
+}
+.page.legacy-fragment-page .legacy-fragment-missing {
+  clear: both;
+  font: 11px monospace;
+}
+.page.legacy-fragment-page > article > p {
+  font-size: 14px;
+}
+.page.legacy-fragment-page > article > p:last-of-type:not(.legacy-fragment-missing) {
+  margin-bottom: 4px;
+}
+/* Mack's multipart club bulletin */
+.page.old-orbit_mechanic {
+  --mast: 900 24px/1 "Arial Black", Arial;
+  --mast-ink: #ffe558;
+  font-family: "Courier New";
+  background: #153835;
+  color: #e0f3df;
+}
+.page.old-orbit_mechanic > header {
+  padding: 7px;
+  border: 3px outset #afbdad;
+  background: #29544e;
+}
+.old-orbit_mechanic .bridge-print {
+  width: 49%;
+  border: 4px inset #bcba98;
+  float: right;
+  margin: 0 0 8px 11px;
+}
+.old-orbit_mechanic .disk-art {
+  float: left;
+  margin-right: 6px;
+}
+.old-orbit_mechanic p:first-of-type {
+  font-weight: bold;
+  color: #fff7b6;
+}
+/* Bedroom space pages */
+.page.old-starport_sally {
+  --mast: italic 900 clamp(24px, 6cqi, 42px)/1 Arial;
+  background:
+    radial-gradient(#e6fcff 1px, transparent 1px) 0 0/39px 29px,
+    #0e0546;
+  font-family: "Comic Sans MS";
+}
+.old-starport_sally h1 {
+  text-shadow:
+    3px 3px #672491,
+    -2px -1px #fff;
+}
+.old-starport_sally .bridge-print {
+  border-radius: 50%;
+  float: right;
+  margin: 5px 6px 16px 15px;
+  box-shadow:
+    0 0 0 4px #f650c1,
+    0 0 0 6px #fff193;
+}
+.old-starport_sally p {
+  background: #0e0546;
+}
+.page.old-tad_stars {
+  --mast: 30px/1 "Orbit Audiowide";
+  text-align: left;
+  font-family: Verdana;
+}
+.old-tad_stars .bridge-print {
+  width: 100%;
+  aspect-ratio: 2.2;
+  background-size: 400% auto;
+  border: 4px ridge #535582;
+}
+.old-tad_stars .disk-art {
+  float: right;
+  margin: -26px 0 0 6px;
+}
+.old-tad_stars article p:first-of-type {
+  font-style: italic;
+  color: #fff;
+}
+/* Press, library and council */
+.page.old-bytestreet_ed {
+  --mast: 900 clamp(21px, 5.5cqi, 43px)/1 "Times New Roman";
+  --tracking: -1px;
+}
+.old-bytestreet_ed .bridge-print {
+  float: right;
+  margin: 0 0 5px 15px;
+  filter: sepia(0.32);
+}
+.old-bytestreet_ed article p:nth-of-type(2) {
+  border-block: 1px solid;
+  padding-block: 6px;
+}
+.page.old-dynamo_digest {
+  font-family: Arial;
+  --mast: 900 26px/1 Arial;
+  --mast-ink: white;
+  background: #f4eae3;
+}
+.page.old-dynamo_digest > header {
+  background: #631329;
+  color: white;
+  padding: 8px;
+  border-bottom: 6px double #ffcc69;
+}
+.old-dynamo_digest article p:first-child {
+  font: bold 18px/1.15 Georgia;
+}
+.old-dynamo_digest article p:nth-child(2) {
+  margin-left: 15%;
+  border-left: 6px solid #851734;
+  padding-left: 12px;
+}
+.page.old-archive_watch {
+  --mast: bold italic 32px/1 Georgia;
+  --mast-ink: #fff1a3;
+  background: #211930;
+  color: white;
+}
+.page.old-archive_watch > header {
+  display: flex;
+  text-align: left;
+  padding: 4px 0;
+  border-bottom: 1px solid #b296df;
+}
+.old-archive_watch header h1 {
+  text-transform: none;
+}
+.old-archive_watch article {
+  border-inline: 1px solid #b398d1;
+  padding: 9px 8%;
+  font-family: "Raven Typewriter", Georgia;
+}
+.old-archive_watch article p:first-letter {
+  color: #f3c37e;
+  font-size: 20px;
+}
+.page.old-library_lou {
+  --mast: bold 20px/1.1 "Courier New";
+  font-family: "Courier New";
+  background: #533421;
+}
+.page.old-library_lou > header {
+  background: #e3c68e;
+  padding: 8px;
+  border: 5px ridge #f3c55a;
+}
+.old-library_lou article {
+  background: #fff8df;
+  padding: 13px;
+  border-radius: 10px 10px 0 0;
+  border-top: 8px solid #e5bb82;
+}
+.old-library_lou .bridge-print {
+  width: 47%;
+  float: right;
+  margin: 0 0 12px 12px;
+}
+.old-library_lou article p + p {
+  border-top: 1px solid #a3b4bd;
+  padding-top: 7px;
+}
+.old-library_lou footer {
+  color: #ffe8b9;
+}
+.page.old-commons_clerk {
+  --mast: bold 20px/1.1 Verdana;
+  background: #b48151;
+}
+.page.old-commons_clerk > header {
+  background: #e8e3d0;
+  padding: 8px;
+}
+.old-commons_clerk article p {
+  background: #fffcca;
+  box-shadow: 3px 4px #6e482e;
+  padding: 13px 6%;
+  width: 88%;
+  transform: rotate(-1deg);
+}
+.old-commons_clerk article p:nth-child(2) {
+  margin-left: auto;
+  background: #e4f2fa;
+  transform: rotate(2deg);
+}
+.old-commons_clerk article p:before {
+  content: "● ";
+  color: #aa1718;
+}
+/* Early commercial pitches */
+.page.old-disc_harold {
+  --mast: italic bold 23px/1 "Orbit Audiowide";
+  color: #fff;
+  background: #090957;
+  --mast-ink: #b9ffff;
+  font-family: Arial;
+}
+.page.old-disc_harold > header {
+  background: #192a7a;
+  border: 5px ridge silver;
+}
+.page.old-disc_harold article {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.old-disc_harold .bridge-print {
+  width: 50%;
+  border: 4px inset #9293be;
+}
+.old-disc_harold p:nth-of-type(2) {
+  color: #ffff68;
+}
+.page.old-silverdial_support {
+  --mast: italic 900 22px/1.1 Verdana;
+  --mast-ink: white;
+  font-family: Verdana;
+}
+.page.old-silverdial_support > header {
+  background: #043b7c;
+  color: white;
+  border: 0;
+  border-bottom: 5px solid #10a8b7;
+}
+.old-silverdial_support .bridge-print {
+  float: right;
+  margin: 0 0 10px 12px;
+}
+.page.old-silverdial_support article {
+  border: 0;
+  padding: 9px;
+  background: #fff;
+}
+.old-silverdial_support .disk-art {
+  float: left;
+  margin-right: 8px;
+}
+.page.old-finch_consult {
+  --mast: normal 24px/1.18 Georgia;
+  --tracking: 1px;
+  background: #fffef5;
+  border-left: 24px solid #193646;
+}
+.page.old-finch_consult > header {
+  border: 0;
+  border-bottom: 1px solid #a58549;
+}
+.page.old-finch_consult article {
+  border: 0;
+  padding: 0 0 0 11%;
+  font-family: Georgia;
+}
+.page.old-finch_consult article p:first-of-type {
+  font-size: 18px;
+  font-style: italic;
+  color: #5c4418;
+}
+.page.old-copperline_clive {
+  --mast: italic 900 28px/0.99 Impact, Arial;
+  --mast-ink: #fff1b0;
+  font-family: Arial;
+}
+.page.old-copperline_clive > header {
+  background: #a23c0e;
+  border: 4px ridge #f3ae70;
+  color: white;
+}
+.old-copperline_clive .disk-art {
+  float: left;
+  margin-right: 15px;
+}
+.page.old-copperline_clive article {
+  border: 2px solid #ac5629;
+  background: #fff5d6;
+}
+.old-copperline_clive p:nth-of-type(2) {
+  font-weight: bold;
+}
+.page.old-crate_carl {
+  --mast: bold 24px/1 "Orbit Silkscreen";
+  --mast-ink: #fff944;
+  background: #340648;
+  color: white;
+  font-family: Arial;
+}
+.page.old-crate_carl > header {
+  border: 4px outset gold;
+  background: #8024b3;
+}
+.page.old-crate_carl article {
+  background: #ead6a2;
+  border: 4px ridge #cd853e;
+  color: #351315;
+}
+.old-crate_carl .bridge-print {
+  transform: rotate(-4deg);
+  margin: 8px 14px 12px 0;
+}
+.old-crate_carl .disk-art {
+  float: left;
+  margin-right: 6px;
+}
+.page.old-nestmom_94 {
+  --mast: bold 23px/1.1 "Comic Sans MS";
+  background: #fff3bc;
+}
+.page.old-nestmom_94 > header {
+  border: 0;
+  text-align: center;
+}
+.page.old-nestmom_94 article {
+  border: 4px double #178344;
+  background: #fff;
+}
+.old-nestmom_94 .bridge-print {
+  width: 55%;
+  float: right;
+  margin: 0 0 12px 12px;
+  border-radius: 36% 10%;
+}
+.old-nestmom_94 .disk-art {
+  float: left;
+}
+.page.old-garden_gale {
+  --mast: italic bold 26px/1.1 Georgia;
+  background: #fff5ef;
+  border-inline: 10px double #b67187;
+}
+.page.old-garden_gale > header {
+  border: 0;
+  text-align: left;
+}
+.old-garden_gale .bridge-print {
+  border: 5px double #995676;
+}
+.page.old-garden_gale article {
+  border: 0;
+  padding: 4px;
+  font-family: Georgia;
+  text-align: left;
+}
+.old-garden_gale article p:nth-of-type(2) {
+  background: #fce4eb;
+  padding: 8px;
+}
+/* Neighbours, fan pages and local services */
+.page.old-nora_lamp {
+  --mast: italic 34px/1.1 Georgia;
+  --tracking: 2px;
+  background: #161034;
+}
+.page.old-nora_lamp > header {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  padding: 0 2%;
+  border-bottom: 1px solid #d69962;
+}
+.old-nora_lamp .bridge-print {
+  float: right;
+  width: 49%;
+  margin: 3px 6px 16px 19px;
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 0 0 4px #96588d;
+}
+.old-nora_lamp article {
+  font-family: Georgia;
+  padding: 7px;
+}
+.old-nora_lamp .disk-art {
+  float: left;
+  margin-right: 10px;
+}
+.page.old-northlake_ned {
+  --mast: bold 26px/1 Georgia;
+  background: #fff3d5;
+}
+.old-northlake_ned .bridge-print {
+  width: 60%;
+  border: 6px double #fff3d5;
+  box-shadow: 0 1px 3px #184150;
+}
+.page.old-northlake_ned article {
+  border: none;
+  background: none;
+  padding: 0;
+}
+.old-northlake_ned p:last-of-type {
+  clear: both;
+  font-style: italic;
+}
+.page.old-pixelpost_penny {
+  --mast: bold 24px/1 "Orbit Silkscreen";
+  background: #a7fcd3;
+}
+.old-pixelpost_penny .bridge-print {
+  width: 32%;
+  outline: 0;
+  transform: rotate(-6deg);
+}
+.old-pixelpost_penny article {
+  background: white;
+  padding: 14px;
+  border: 3px dashed #3a2460;
+  font-family: Verdana;
+}
+.page.old-teacher_peach {
+  --mast: bold 26px/1.1 "Comic Sans MS";
+  background: #f8ed9c;
+}
+.old-teacher_peach .bridge-print {
+  border: 6px solid white;
+  transform: rotate(-4deg);
+  margin: 10px 10px 15px 5px;
+  box-shadow: 3px 4px #87532955;
+}
+.old-teacher_peach article p:nth-of-type(2) {
+  color: #162285;
+  transform: rotate(1deg);
+}
+.page.old-signal_spring {
+  --mast: italic 900 24px/1.1 Arial;
+  --mast-ink: #fff75a;
+  background: #151651;
+  color: white;
+  font-family: Verdana;
+}
+.page.old-signal_spring > header {
+  background: #303268;
+  border: 3px inset #c1dfeb;
+}
+.page.old-signal_spring article {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.old-signal_spring .bridge-print {
+  width: 52%;
+  float: right;
+  margin: 0 0 11px 12px;
+  border: 4px ridge #999;
+}
+.page.old-mall_marla {
+  --mast: italic 900 28px/1 Georgia;
+  --mast-ink: #ffb9ef;
+  background: #21133b;
+  color: #fff1cd;
+  font-family: Arial;
+}
+.page.old-mall_marla > header {
+  border: 0;
+  background: none;
+  text-shadow: 3px 3px #72147d;
+}
+.page.old-mall_marla article {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.old-mall_marla .bridge-print {
+  border: 5px ridge #ff95fb;
+  border-radius: 60px 60px 0 0;
+}
+.old-mall_marla aside {
+  background: #80388a;
+  border: 3px outset pink;
+  margin-top: 12px;
+  padding: 7px;
+}
+.page.old-orbit_games_gary {
+  --mast: 24px/1 "Orbit Silkscreen";
+  font-family: monospace;
+}
+.old-orbit_games_gary article p {
+  text-align: left;
+  border: 2px solid #fa642d;
+  padding: 8px;
+  background: #26040b;
+}
+.old-orbit_games_gary p:before {
+  content: ">> ";
+  color: #fc9531;
+}
+.page.old-edna_recipes {
+  --mast: bold italic 25px/1 Georgia;
+  background:
+    repeating-linear-gradient(90deg, #a32a334d 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(#a32a334d 0 8px, #fff4d4 8px 16px);
+}
+.page.old-edna_recipes > header,
+.old-edna_recipes article,
+.old-edna_recipes footer {
+  background: #fff6d9;
+  padding: 12px;
+  border: 2px solid #9b3131;
+  box-shadow: 3px 3px #6a191a;
+}
+.old-edna_recipes article {
+  transform: rotate(-1deg);
+  text-align: left;
+  font-family: "Comic Sans MS";
+}
+.old-edna_recipes .disk-art {
+  float: left;
+  margin-right: 7px;
+}
+.page.old-greyson_audio {
+  --mast: 21px/1.12 "Orbit Audiowide";
+  background: #141626;
+  color: #9affce;
+  --mast-ink: #e0e2f7;
+  font-family: monospace;
+}
+.old-greyson_audio article {
+  padding: 10px;
+  border: 5px inset #9295b3;
+  background: #090e14;
+}
+.old-greyson_audio .disk-art {
+  display: block;
+  text-align: center;
+}
+.page.old-linkwarden_ian {
+  --mast: bold 22px/1 "Courier New";
+  font-family: "Courier New";
+  border-left: 14px dashed #846716;
+}
+.old-linkwarden_ian article p {
+  padding-left: 8%;
+  position: relative;
+}
+.old-linkwarden_ian article {
+  counter-reset: step;
+}
+.old-linkwarden_ian article p:before {
+  counter-increment: step;
+  content: counter(step) ".";
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+@container document (max-width:480px) {
+  .page.legacy-fragment-page h1 {
+    font-size: 19px;
+  }
+  .legacy-fragment-page article .bridge-print {
+    float: none;
+    margin: 6px auto 14px;
+    width: 80%;
+  }
+  .page.legacy-fragment-page > article {
+    padding-inline: 6px;
+  }
+}

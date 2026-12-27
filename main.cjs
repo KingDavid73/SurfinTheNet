@@ -38,7 +38,7 @@ const DEFAULT_SAVE = {
     role: "owner",
     author: "Mira_917",
     text: "hey, you made it! welcome to OrbitNet.\n\nquick history lesson: OrbitOS was one of those early-'90s attempts to make the computer and the internet one big friendly thing. the operating system, browser, mail, and its own little web all came together. it never beat the big guys, so now most people only know it as that weird old system with the community pages. regular computers can reach Orbit through a clunky bridge, but the pages work best inside OrbitOS.\n\nI found an old access setup and thought you'd get a kick out of it. it's quiet, but not empty—people still keep personal pages, business sites, guestbooks, music, and strange little archives here. poke through the zones, search whatever sounds interesting, and message people. somebody usually knows where the weird stuff is.\n\nwelcome aboard :)",
-    createdAt: "1999-11-03T19:31:00"
+    createdAt: "1999-11-03T19:30:00"
   }],
   relationships: { mira_917: 10, juniper_gdn: 12, darkraven_xx: 5, orbit_guide: 10, chip_bytebarn: 8, toni_pizza: 10, bev_paws: 12, pulsenet_jax: 8, axiom_liaison_02: 6, cubby_clover: 10, rocketbox_rick: 8, major_munch: 10, kip_toonburst: 9, king_cal: -2, honest_earl: -3, lagmaster_99: 4, velvet_mage: 7, player_four: 10, modkit_maddy: 8, quarter_queen: 7, code_dex: 9, deckwrecker_dee: 6, crankcase_cole: 8, neonblade_nico: 9, tiderider_ty: 8, throttle_troy: 12, scootlord_ollie: 5, veloce_viktor: -8, catnap_carla: 10, fetchquest_ray: 9, bunbrigade_bea: 11, hamcam_hal: 7, iguana_iris: 6, skunkuncle_sam: 8, mossmunch_mel: 9, blipzo_believer_88: 7, tapeattic_tess: 10, prismpilot_aya: 8, deepdelver_dot: 9, mapmouse_mina: 10, road_hog_ron: 7, grandma_dot: 12, colonel_hal: 6, railroad_lenny: 8, big_bass_bob: 9, rosepatch_ruth: 8, hearthside_ellen: 5, snacktime_sue: 7, trailnote_tom: 6, paperbird_pam: 8, rhymetape_rico: 7, faxmoth_13: 4, nullindex: 2, cedar_wren: 1, static_abel: 0, orchard_lee: 3, skywatch_sam: 1, ghostline: 0, rewind_riley: 8, bubble_babs: 8, petal_pat: 10, faraway_frankie: 7, inkmoth_ian: 6, sofa_sylvia: 7, dr_marlow: 8, gurgle_gus: 6, nest_nora: 8, halo_holly: 9 }
 };
@@ -95,6 +95,7 @@ function createWindow() {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,
       nodeIntegration: false,
+      backgroundThrottling: !process.env.STORY_SMOKE_TEST,
       sandbox: true
     }
   });
@@ -147,6 +148,7 @@ function createWindow() {
             await new Promise((resolve) => setTimeout(resolve, 120));
           };
           const capture = async (name) => {
+            if (process.env.SMOKE_SKIP_CAPTURES === "1") return;
             await new Promise((resolve) => setTimeout(resolve, 250));
             const image = await win.webContents.capturePage();
             const target = path.resolve(__dirname, "artifacts", name);
@@ -177,7 +179,7 @@ function createWindow() {
           if (!extraLargeTextReady || (await readSave()).settings.browserTextSize !== "extra-large") throw new Error("Browser Extra Large text-size preference did not apply or persist");
           await win.webContents.executeJavaScript(`(() => { const select = document.querySelector('[data-browser-text-size]'); select.value = 'medium'; select.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
           await click('[data-open="mail"]');
-          const welcomeMailReady = await win.webContents.executeJavaScript(`(() => { const fixedRows = document.querySelectorAll('[data-mail]'); const welcome = document.querySelector('[data-mail="welcome"]'); if (fixedRows.length !== 1 || !welcome) return false; welcome.click(); return document.querySelector('#mail-preview')?.textContent.includes('member-made pages arranged into community zones'); })()`);
+          const welcomeMailReady = await win.webContents.executeJavaScript(`(() => { const fixedRows = document.querySelectorAll('[data-mail]'); const welcome = document.querySelector('[data-mail="welcome"]'); if (fixedRows.length !== 1 || !welcome) return false; welcome.click(); return Boolean(document.querySelector('[data-mail="welcome"].selected:not(.unread)')) && document.querySelector('#mail-preview')?.textContent.includes('member-made pages arranged into community zones'); })()`);
           if (!welcomeMailReady) throw new Error("New game did not begin with one descriptive Orbit welcome email");
           const longMailScrollReady = await win.webContents.executeJavaScript(`(() => { const preview = document.querySelector('#mail-preview'); const inbox = document.querySelector('.inbox'); if (!preview || !inbox) return false; preview.insertAdjacentHTML('beforeend', '<p>' + 'Long archived message line. '.repeat(500) + '</p>'); const previewRect = preview.getBoundingClientRect(); const inboxRect = inbox.getBoundingClientRect(); return getComputedStyle(preview).overflowY === 'auto' && preview.scrollHeight > preview.clientHeight && previewRect.bottom <= inboxRect.bottom + 1 && inboxRect.bottom <= innerHeight + 1; })()`);
           if (!longMailScrollReady) throw new Error("Long email content did not remain scrollable inside the Orbit Mail window");
@@ -381,10 +383,10 @@ function createWindow() {
               await capture("orbitnet-zone-fanverse-members.png");
               const fandomClasses = [".moss-page", ".blipzo-page", ".starthimble-page", ".prism5-page", ".gemwell-page", ".atlas-page"];
               const featureClasses = [".moss-winding-gallery", ".blipzo-screen-orbit", ".star-cabinet-lab", ".prism-selector", ".gemwell-stratum-4", ".atlas-map-frame"];
-              const trackLabels = ["MossMunch & the Moonlings", "The Mall Dimension", "Professor StarThimble", "Prism Five", "Gemstone Cavern", "The Unfinished Atlas"];
+              const trackLabels = ["MossMunch & the Moonlings", "The Mall Dimension", "Professor StarThimble", ["Prism Five", "PRISM//5 Chroma Knights"], ["Gemstone Cavern", "Lusterkin Below"], ["The Unfinished Atlas", "The Missing Map Room"]];
               for (let fandomIndex = 0; fandomIndex < expectedFandomUrls.length; fandomIndex += 1) {
                 await click(`[data-nav="${expectedFandomUrls[fandomIndex]}"]`);
-                const fandomPageReady = await win.webContents.executeJavaScript(`Boolean(document.querySelector(${JSON.stringify(fandomClasses[fandomIndex])})) && document.querySelectorAll('.page-comment').length >= 7 && document.querySelectorAll('main.page img').length >= ${fandomIndex < 4 ? 10 : 12} && document.querySelector('.page-midi-player')?.textContent.includes(${JSON.stringify(trackLabels[fandomIndex])})`);
+                const fandomPageReady = await win.webContents.executeJavaScript(`Boolean(document.querySelector(${JSON.stringify(fandomClasses[fandomIndex])})) && document.querySelectorAll('.page-comment').length >= 7 && document.querySelectorAll('main.page img').length >= ${fandomIndex < 4 ? 10 : 12} && ${JSON.stringify([trackLabels[fandomIndex]].flat())}.some(label => document.querySelector('.page-midi-player')?.textContent.includes(label))`);
                 if (!fandomPageReady) throw new Error(`FanVerse member page was incomplete: ${expectedFandomUrls[fandomIndex]}`);
                 if (fandomIndex === 2) {
                   await click('[data-fandom-toggle="star-drawer-three"]');
@@ -544,7 +546,7 @@ function createWindow() {
 
           await searchFor("robot toys", "web://rocketbox.toys/home");
           await click('[data-nav="web://rocketbox.toys/home"]');
-          const rocketboxReady = await win.webContents.executeJavaScript(`Boolean(document.querySelector('.rocketbox-page .rocketbox-product .kids-business-art')) && Boolean(document.querySelector('.page-comments')) && Boolean(document.querySelector('.midi-led.playing')) && document.querySelector('.page-midi-player')?.textContent.includes('Rocket Box Toys') && document.querySelector('.midi-controls > span')?.textContent.includes('/2')`);
+          const rocketboxReady = await win.webContents.executeJavaScript(`Boolean(document.querySelector('.rocketbox-page .rocketbox-product .kids-business-art')) && Boolean(document.querySelector('.page-comments')) && Boolean(document.querySelector('.midi-led.playing')) && ['Rocket Box Toys', 'Rocket Box Launch Day'].includes(document.querySelector('.midi-track b')?.textContent) && document.querySelector('.midi-controls > span')?.textContent.includes('/2')`);
           if (!rocketboxReady) throw new Error("Rocketbox Toys campaign page was incomplete");
           await capture("kids-rocketbox.png");
           await click('[data-nav="web://rocketbox.toys/catalog"]');
@@ -705,7 +707,7 @@ function createWindow() {
           const ravenAddressed = await win.webContents.executeJavaScript(`(() => { const form = document.querySelector('.address-form'); const input = form?.querySelector('input'); if (!form || !input) return false; input.value = 'web://raven.web/home'; form.requestSubmit(); return true; })()`);
           if (!ravenAddressed) throw new Error("Could not enter DarkRaven's address directly");
           await new Promise((resolve) => setTimeout(resolve, 120));
-          if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.raven-home-grid')) && Boolean(document.querySelector('.page-comments'))`)) throw new Error("Refined DarkRaven homepage was incomplete");
+          if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.raven-case-card').length === 3 && Boolean(document.querySelector('.page-comments'))`)) throw new Error("Refined DarkRaven homepage was incomplete");
           await capture("refined-darkraven.png");
           await click('[data-nav="web://raven.web/files"]');
           if (await win.webContents.executeJavaScript(`document.querySelectorAll('.forbidden-file-list article').length !== 4 || Boolean(document.querySelector('.page-comments'))`)) throw new Error("DarkRaven's file index was incomplete or had its own comment thread");
@@ -737,7 +739,7 @@ function createWindow() {
           await capture("refined-night-signal-archive.png");
           await click('[data-download="signal-note"]');
           await click('[data-open="files"]');
-          const foundFile = await win.webContents.executeJavaScript(`(() => { const file = document.querySelector('[data-file="signal-note"]'); if (!file) return false; file.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })); return true; })()`);
+          const foundFile = await win.webContents.executeJavaScript(`(() => { const file = document.querySelector('[data-file="signal-note"]'); if (!file) return false; file.click(); return true; })()`);
           if (!foundFile) throw new Error("Downloaded clue did not appear in My Files");
           await new Promise((resolve) => setTimeout(resolve, 150));
           const clueText = await win.webContents.executeJavaScript(`document.querySelector('.file-viewer pre')?.textContent || ''`);
@@ -782,6 +784,16 @@ function createWindow() {
               return true;
             })()`);
             if (!submitted) throw new Error(`Could not navigate to ${url}`);
+            await wait();
+          };
+          const follow = async (selector) => {
+            const clicked = await win.webContents.executeJavaScript(`(() => {
+              const button = document.querySelector(${JSON.stringify(selector)});
+              if (!button || !button.getClientRects().length) return false;
+              button.click();
+              return true;
+            })()`);
+            if (!clicked) throw new Error("Campaign link missing or hidden: " + selector);
             await wait();
           };
           const wakeFromPhaseTransition = async (phase) => {
@@ -839,7 +851,7 @@ function createWindow() {
           await address("web://fanverse.zone/clubs/byte-barn-beat-exchange");
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.not-found'))`)) throw new Error("Phase-two Byte Barn fan hub was available during phase one");
           await address("web://orbitnet.local/zones/soundwave");
-          if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.soundwave-member-card').length === 6 && document.querySelectorAll('.soundwave-member-card img').length === 6 && !document.querySelector('.soundwave-revival-card')`)) {
+          if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.soundwave-member-card').length === 6 && Array.from(document.querySelectorAll('.soundwave-member-card')).every(card => card.querySelector('i > img[src]')) && !document.querySelector('.soundwave-revival-card')`)) {
             throw new Error("Phase-one SoundWave directory did not contain six illustrated ordinary member pages");
           }
           for (const soundwaveUrl of [
@@ -871,7 +883,20 @@ function createWindow() {
           }
           await capture("story-soundwave-rico-deep-cuts.png");
 
-          await address("web://raven.web/vault");
+          await address("web://legacy.orbitos.local/admin/continuity");
+          if (!(await win.webContents.executeJavaScript("Boolean(document.querySelector('.not-found'))")) ||
+              (await readSave()).visited.includes("web://legacy.orbitos.local/admin/continuity")) {
+            throw new Error("Phase-one address guess exposed or credited the restricted controller");
+          }
+          await address("web://rainbow.gdn/home");
+          await follow('.garden-call [data-nav$="/guestbook"]');
+          await follow('.guestbook-signatures [data-nav="web://raven.web/home"]');
+          await capture("story-raven-lead.png");
+          await follow('.raven-tip [data-nav$="/vault"]');
+          await capture("story-raven-lock.png");
+          await follow('[data-darkraven-vault] [data-nav$="/guestbook"]');
+          await follow('.guestbook-signatures [data-nav$="/about"]');
+          await follow('.juniper-profile [data-nav$="/vault"]');
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('[data-darkraven-vault]'))`)) throw new Error("DarkRaven Black File did not begin locked");
           const unlocked = await win.webContents.executeJavaScript(`(() => { const form = document.querySelector('[data-darkraven-vault]'); const input = form?.querySelector('input'); if (!form || !input) return false; input.value = '0614'; form.requestSubmit(); return true; })()`);
           if (!unlocked) throw new Error("Could not submit DarkRaven's authored password");
@@ -888,14 +913,36 @@ function createWindow() {
           ) throw new Error("Juniper's birthday did not unlock only the Black File evidence layer");
           await capture("story-darkraven-evidence-layer.png");
 
-          await address("web://legacy.orbitos.local/home");
+          await follow('.raven-vault-evidence [data-case-jump]');
+          await follow('.raven-final-lock [data-nav$="/fieldlog"]');
+          await follow('.fieldlog-page [data-nav="web://legacy.orbitos.local/home"]');
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.legacy-orbit-page')) && document.body.textContent.includes('ONE COMPUTER. ONE NETWORK. ONE ORBIT.')`)) throw new Error("Evidence layer's hidden OrbitOS archive did not load");
           await capture("story-orbitos-archive.png");
           await address("web://legacy.orbitos.local/technology");
+          if (!await win.webContents.executeJavaScript(`(() => {
+            const bottom = document.querySelector('.legacy-tech-page > table').getBoundingClientRect().bottom;
+            const photos = [...document.querySelectorAll('.legacy-tech-page .generated-archive-strip figure')];
+            return photos.length === 3 && photos.every(el => el.getBoundingClientRect().top >= bottom);
+          })()`)) throw new Error("Technology photos overlap the network table");
+          await win.webContents.executeJavaScript("document.querySelector('.legacy-tech-page .generated-archive-strip').scrollIntoView({block:'center'})");
+          await wait();
+          await capture("story-orbitos-technology.png");
           if (!await win.webContents.executeJavaScript(`document.body.textContent.includes('Continuity Host') && document.body.textContent.includes('lower room') && document.body.textContent.includes('central mainframe')`)) throw new Error("Old OrbitOS technology page did not connect the second-lock machine name to the lower room");
           await address("web://nightsignal.net/archive");
           if (!await win.webContents.executeJavaScript(`document.body.textContent.includes('caller_unknown.wav') && document.body.textContent.includes('the lower room') && document.body.textContent.includes('connection lost at 23:17')`)) throw new Error("Night Signal archive did not preserve the lost 23:17 lower-room clue");
 
+          await address("web://orbitnet.local/below");
+          if (!await win.webContents.executeJavaScript(`(() => {
+            const submit = value => {
+              const form = document.querySelector('[data-line-test]');
+              form.elements.seconds.value = value;
+              form.requestSubmit();
+            };
+            submit("11");
+            if (!document.querySelector('[data-story-error="line"]').textContent.includes('Host clock')) return false;
+            submit("07");
+            return document.querySelector('.sync-test').textContent.includes('retain previous name');
+          })()`)) throw new Error("Station clock offsets did not reconcile");
           await address("web://raven.web/vault");
           const conclusionUnlocked = await win.webContents.executeJavaScript(`(() => { const form = document.querySelector('[data-darkraven-conclusion]'); const input = form?.querySelector('input'); if (!form || !input) return false; input.value = 'continuity host'; form.requestSubmit(); return true; })()`);
           if (!conclusionUnlocked) throw new Error("Could not submit Raven's authored final-file password");
@@ -910,12 +957,15 @@ function createWindow() {
           ) throw new Error("Second clue chain did not open Raven's isolated final conclusion");
           await capture("story-darkraven-black-file.png");
           const phaseOneTransitionTime = new Date(saved.gameTime);
-          await address("web://home");
+          await win.webContents.executeJavaScript("document.querySelector('[data-story-continue]').click()");
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.phase-transition-prompt [data-phase-sleep]')) && Boolean(document.querySelector('.raven-conclusion-page'))`)) {
             throw new Error("Leaving Raven's conclusion did not pause for the explicit four-day transition");
           }
+          const share = process.env.STORY_SHARE_FILE ? "file" : "notes";
+          await win.webContents.executeJavaScript(`document.querySelector('[data-phase-reread]').click()`);
+          await address("web://home");
           const sleptUntilTomorrow = await win.webContents.executeJavaScript(`(() => {
-            const button = document.querySelector('[data-phase-sleep]');
+            const button = document.querySelector('[data-share="${share}"]');
             if (!button) return false;
             button.click();
             return true;
@@ -923,6 +973,14 @@ function createWindow() {
           if (!sleptUntilTomorrow) throw new Error("Could not confirm the phase-two overnight sleep");
           await wait(250);
           saved = await readSave();
+          const response = saved.directMessages.find(message => message.id === "phase2-raven-private-file");
+          if (saved.flags.raven_notes_only !== (share === "notes") || !response?.text.includes(share === "notes" ? "thanks" : "PRIVATE")) {
+            throw new Error("Raven did not remember what the player shared");
+          }
+          if (process.env.STORY_SHARE_FILE) {
+            console.log("STORY_SHARE_OK: full file choice and reaction saved.");
+            return;
+          }
           if (saved.storyPhase !== 2 || saved.flags.phase_two_transition_pending || !saved.directMessages.some((message) => message.id === "ghostline-phase2")) throw new Error("Overnight sleep did not activate phase two and ghostline");
           if (
             !saved.directMessages.some((message) => message.id === "phase2-mira-investigation") ||
@@ -941,7 +999,7 @@ function createWindow() {
           if (
             phaseTwoReturnTime.getHours() !== 7 ||
             phaseTwoReturnTime.getTime() - phaseOneTransitionTime.getTime() < 72 * 60 * 60 * 1000 ||
-            !await win.webContents.executeJavaScript(`Boolean(document.querySelector('.phase-transition-2')) && document.body.textContent.includes('FOUR DAYS LATER') && document.body.textContent.includes('come prove this kid wrong') && document.body.textContent.includes('stayed for strange pages')`)
+            !await win.webContents.executeJavaScript(`Boolean(document.querySelector('.phase-transition-2')) && document.body.textContent.includes('FOUR DAYS LATER') && document.body.textContent.includes('kept Raven’s file to yourself') && document.body.textContent.includes('record shop bulletin board')`)
           ) {
             throw new Error(`Phase two did not force the four-day word-of-mouth break: ${saved.gameTime}`);
           }
@@ -986,6 +1044,8 @@ function createWindow() {
           })()`)) {
             throw new Error("Puzzle search exposed a Morrow Five subpage instead of only its homepage");
           }
+          await address("web://search?q=comet%20logo");
+          if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.search-results [data-nav$="/comet-logo"]'))`)) throw new Error("Two-word sticker search missed the hyphenated page");
           await address("web://search?q=archive.orbitnet.local");
           if (!await win.webContents.executeJavaScript(`!Array.from(document.querySelectorAll('.search-results [data-nav]')).some((entry) => entry.getAttribute('data-nav')?.startsWith('web://archive.orbitnet.local/'))`)) {
             throw new Error("The hidden government archive leaked into search results");
@@ -1033,35 +1093,11 @@ function createWindow() {
           })()`);
           if (!phaseTwoCoverPlayed) throw new Error("Phase-two Byte Barn cover hyperlink was unavailable");
           await wait();
-          if (!await win.webContents.executeJavaScript(`document.querySelector('.midi-track code')?.textContent.endsWith('byte-barn-breakbeat-deal.mp3')`)) {
+          if (!await win.webContents.executeJavaScript(`document.querySelector('[data-global-music]')?.textContent === 'STOP' && document.querySelector('.orbitamp-library li.active small')?.textContent.endsWith('byte-barn-breakbeat-deal.mp3')`)) {
             throw new Error("Phase-two cover hyperlink did not tune OrbitAmp to the referenced track");
           }
           await address("web://gamegrid.zone/users/lagmaster99/home");
-          if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.phase-two-personal-update [data-nav*="comet-logo"]'))`)) throw new Error("Existing member homepage did not advertise its phase-two theory");
-          await address("web://gamegrid.zone/users/lagmaster99/comet-logo");
-          if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.oddity-pulse .oddity-gallery img').length === 4 && document.querySelectorAll('.oddity-pulse .oddity-breadcrumb').length === 1 && !document.querySelector('.page-comments')`)) throw new Error("LagMaster's harmless logo theory was incomplete");
-          await capture("story-oddity-comet-logo.png");
-          for (const oddityUrl of [
-            "web://xtreme.zone/users/deckwreckerdee/curb-hum",
-            "web://petplanet.zone/users/catnapcarla/porch-panther",
-            "web://rainbow.gdn/moonseed-moth",
-            "web://yesterday.zone/users/bigbassbob/lake-knocker",
-            "web://fanverse.zone/users/blipzobeliever88/cap-stripe"
-          ]) {
-            await address(oddityUrl);
-            if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.oddity-page .oddity-gallery img').length === 4 && document.querySelectorAll('.oddity-page .oddity-breadcrumb').length === 1 && !document.querySelector('.page-comments')`)) {
-              throw new Error(`Phase-two harmless theory was incomplete: ${oddityUrl}`);
-            }
-          }
-          if (!await win.webContents.executeJavaScript(`(() => {
-            const images = Array.from(document.querySelectorAll('.oddity-blipzo .oddity-gallery img'));
-            return images.length === 4 &&
-              images.every((image) => /alien|three-eyed/i.test(image.alt)) &&
-              document.querySelector('.oddity-blipzo')?.textContent.includes('purple basket hat');
-          })()`)) {
-            throw new Error("Blipzo's cap-stripe mystery did not match his established three-eyed alien design");
-          }
-
+          if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.page-update-feed [data-nav*="comet-logo"]'))`)) throw new Error("Existing member homepage did not advertise its phase-two theory");
           const rumorUrls = [
             "web://midnight-dial.net/log",
             "web://birdband.watch/relay",
@@ -1094,7 +1130,7 @@ function createWindow() {
           if (!phaseTwoHint || phaseTwoHint.author === "CodeDex") throw new Error(`Phase-two forged hint did not use a near-match borrowed name: ${JSON.stringify(phaseTwoHint)}`);
 
           await address("web://orbitnet.local/zones/backchannel");
-          const phaseTwoDirectoryReady = await win.webContents.executeJavaScript(`document.querySelectorAll('.backchannel-member-card').length === 4 && document.body.textContent.includes('NEW CARRIER DETECTED')`);
+          const phaseTwoDirectoryReady = await win.webContents.executeJavaScript(`document.querySelectorAll('.backchannel-member-card').length === 4 && document.querySelector('.backchannel-new-traffic')?.textContent.includes('Search each title in Orbit')`);
           if (!phaseTwoDirectoryReady) throw new Error("Phase-two Backchannel nodes were not restored");
           await capture("story-backchannel-phase2.png");
 
@@ -1112,8 +1148,8 @@ function createWindow() {
             ["web://quiet-county.org/letters", "web://quiet-county.org/case"]
           ]) {
             await address(clueUrl);
-            if (await win.webContents.executeJavaScript(`Boolean(document.querySelector('[data-nav="${terminalUrl}"]'))`)) {
-              throw new Error(`Evidence page still linked directly to its answer terminal: ${clueUrl}`);
+            if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('[data-nav="${terminalUrl}"]'))`)) {
+              throw new Error(`Evidence page lacks a return to its unsolved puzzle: ${clueUrl}`);
             }
             const clueCaptureName = {
               "web://morrow-five.net/transcript": "phase2-morrow-five-transcript.png",
@@ -1132,12 +1168,16 @@ function createWindow() {
               throw new Error(`Main case exposed a value that should require a member oddity: ${pageUrl}`);
             }
           }
-          for (const [caseUrl, memberHome] of [
-            ["web://morrow-five.net/home", "web://gamegrid.zone/users/lagmaster99/home"],
-            ["web://glasslake-field.gov/home", "web://petplanet.zone/users/catnapcarla/home"],
-            ["web://quiet-county.org/home", "web://yesterday.zone/users/bigbassbob/home"]
+          await win.webContents.executeJavaScript(`document.querySelector('[data-minimize="music"]')?.click()`);
+          for (const [caseUrl, memberHome, title, exhibit] of [
+            ["web://morrow-five.net/home", "web://gamegrid.zone/users/lagmaster99/home", "Morrow Five", "comet-logo"],
+            ["web://glasslake-field.gov/home", "web://petplanet.zone/users/catnapcarla/home", "Glass Lake", "porch-panther"],
+            ["web://quiet-county.org/home", "web://yesterday.zone/users/bigbassbob/home", "Quiet County", "lake-knocker"]
           ]) {
-            await address(caseUrl);
+            await address("web://foldedwire.net/cabinet");
+            await win.webContents.executeJavaScript(`document.querySelector('.case-title-search input').value=${JSON.stringify(title)}`);
+            await follow(".case-title-search button");
+            await follow(`.search-results [data-nav="${caseUrl}"]`);
             if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.page-comments [data-nav="${memberHome}"]'))`)) {
               throw new Error(`Main case did not lead back into a required member oddity: ${caseUrl}`);
             }
@@ -1147,6 +1187,54 @@ function createWindow() {
               "web://quiet-county.org/home": "phase2-quiet-county-home.png"
             }[caseUrl];
             await capturePhaseTwoPage(homeCaptureName);
+            if (exhibit === "comet-logo") {
+              await follow(".case-objective [data-case-replies]");
+              if (!await win.webContents.executeJavaScript("document.activeElement.matches('.page-comments')")) throw new Error("Replies did not receive focus: " + title);
+              await follow(`.page-comments [data-nav="${memberHome}"]`);
+              await follow(`.orbit-bulletin [data-nav$="/${exhibit}"]`);
+              await follow(".oddity-breadcrumb summary");
+            } else if (exhibit === "porch-panther") {
+              await follow(".case-objective [data-nav$='/weather']");
+              await win.webContents.executeJavaScript("document.querySelector('.sam-contacts').scrollIntoView({block:'center'})");
+              await wait();
+              await capture("story-ridge-prints.png");
+              await follow(".ridge-print summary");
+              await follow(".ridge-print [data-nav$='/porch-panther']");
+            } else {
+              await follow(".case-objective [data-nav$='/letters']");
+              await follow(".quiet-file-slip [data-nav$='/cabinet']");
+              await win.webContents.executeJavaScript("document.querySelector('.fax-returns').scrollIntoView({block:'center'})");
+              await wait();
+              await capture("story-filing-slips.png");
+              await follow(".filing-slip summary");
+              await follow(".filing-slip [data-nav$='/lake-knocker']");
+            }
+            await follow(".oddity-breadcrumb [data-nav]");
+            if (!await win.webContents.executeJavaScript("!!document.querySelector('[data-case-unlock]')")) throw new Error("Missing return to locked case: " + title);
+          }
+
+          await address("web://gamegrid.zone/users/lagmaster99/comet-logo");
+          if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.oddity-pulse .oddity-gallery img').length === 4 && document.querySelectorAll('.oddity-pulse .oddity-breadcrumb').length === 1 && !document.querySelector('.page-comments')`)) throw new Error("LagMaster's harmless logo theory was incomplete");
+          await capture("story-oddity-comet-logo.png");
+          for (const oddityUrl of [
+            "web://xtreme.zone/users/deckwreckerdee/curb-hum",
+            "web://petplanet.zone/users/catnapcarla/porch-panther",
+            "web://rainbow.gdn/moonseed-moth",
+            "web://yesterday.zone/users/bigbassbob/lake-knocker",
+            "web://fanverse.zone/users/blipzobeliever88/cap-stripe"
+          ]) {
+            await address(oddityUrl);
+            if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.oddity-page .oddity-gallery img').length === 4 && document.querySelectorAll('.oddity-page .oddity-breadcrumb').length === 1 && !document.querySelector('.page-comments')`)) {
+              throw new Error(`Phase-two harmless theory was incomplete: ${oddityUrl}`);
+            }
+          }
+          if (!await win.webContents.executeJavaScript(`(() => {
+            const images = Array.from(document.querySelectorAll('.oddity-blipzo .oddity-gallery img'));
+            return images.length === 4 &&
+              images.every((image) => /alien|three-eyed/i.test(image.alt)) &&
+              document.querySelector('.oddity-blipzo')?.textContent.includes('purple basket hat');
+          })()`)) {
+            throw new Error("Blipzo's cap-stripe mystery did not match his established three-eyed alien design");
           }
 
           const archiveSearched = await win.webContents.executeJavaScript(`(() => { document.querySelector('[data-browser="home"]')?.click(); const form = document.querySelector('.orbit-search-form'); const input = form?.querySelector('input'); if (!form || !input) return false; input.value = 'adaptive index government research'; form.requestSubmit(); return true; })()`);
@@ -1160,12 +1248,13 @@ function createWindow() {
             throw new Error("Government archive opened before the three main phase-two cases were complete");
           }
 
+          await win.webContents.executeJavaScript(`document.querySelector('[data-minimize="music"]')?.click()`);
           const mainMysteryTerminals = [
-            ["web://morrow-five.net/decoded", "morrow_five", "00417", "10", null, "web://archive"],
-            ["web://glasslake-field.gov/report", "glass_lake", "09/12/94", "B-06-14", null, "orbitnet.local"],
-            ["web://quiet-county.org/case", "quiet_county", "definately", "TRESTLE", "B-11-02", "/labs/home"]
+            ["web://morrow-five.net/decoded", "morrow_five", "web://archive"],
+            ["web://glasslake-field.gov/report", "glass_lake", ".orbitnet.local"],
+            ["web://quiet-county.org/case", "quiet_county", "/labs/home"]
           ];
-          for (const [terminal, caseId, answer, answer2, answer3, fragment] of mainMysteryTerminals) {
+          for (const [terminal, caseId, fragment] of mainMysteryTerminals) {
             await address(terminal);
             saved = await readSave();
             if (
@@ -1178,16 +1267,46 @@ function createWindow() {
               await wait(1600);
               await capture("story-morrow-case-lock.png");
             }
+            const retryReady = await win.webContents.executeJavaScript(`(() => {
+              const form = document.querySelector('[data-case-unlock="${caseId}"]');
+              const fields = form.elements;
+              if (fields.answer) {fields.answer.value = "123"; fields.take1.click();}
+              if (fields.lights) fields.lights.value = "20:14";
+              if (fields.claim) fields.claim.value = "sign";
+              form.requestSubmit();
+              const retry = document.querySelector('[data-case-unlock="${caseId}"]').elements;
+              return (retry.answer ? retry.answer.value === "123" && retry.take1.checked
+                : retry.lights ? retry.lights.value === "20:14" : retry.claim.value === "sign")
+                && Boolean(document.querySelector('[data-story-error="${caseId}"]')?.textContent);
+            })()`);
+            if (!retryReady) throw new Error(`Case retry lost evidence: ${caseId}`);
+            if (caseId === "morrow_five") {
+              await address("web://morrow-five.net/transcript");
+              await win.webContents.executeJavaScript(`document.querySelector('[data-casebook]').click()`);
+              await wait(1600);
+              await capture("story-case-notes.png");
+              if (!await win.webContents.executeJavaScript(`(() => {
+                document.querySelector('.casebook [data-trace="web://morrow-five.net/decoded"]').click();
+                return document.querySelector('[data-case-unlock]').elements.answer.value === "123";
+              })()`)) throw new Error("Case notes lost a draft while checking the source");
+            }
+            await wait(1200);
+            if (!await win.webContents.executeJavaScript(`(() => {
+              const desk = document.querySelector('.evidence-desk');
+              return desk.querySelector('fieldset').clientWidth > desk.clientWidth * .75 && desk.scrollWidth <= desk.clientWidth + 1;
+            })()`)) throw new Error("Investigation layout too narrow or overflowing: " + caseId);
+            await capture("story-desk-" + caseId + ".png");
             const caseSubmitted = await win.webContents.executeJavaScript(`(() => {
               const form = document.querySelector('[data-case-unlock="${caseId}"]');
-              const input = form?.querySelector('input[name="answer"]');
-              const input2 = form?.querySelector('input[name="answer2"]');
-              if (!form || !input || !input2) return false;
-              input.value = ${JSON.stringify(answer)};
-              input2.value = ${JSON.stringify(answer2)};
-              const input3 = form.querySelector('input[name="answer3"]');
-              if (${JSON.stringify(answer3)} && !input3) return false;
-              if (input3) input3.value = ${JSON.stringify(answer3 ?? "")};
+              const fields = form.elements;
+              if (fields.answer) {
+                if (!fields.take1.checked) return false;
+                fields.answer.value = "00417"; fields.take7.click(); fields.take12.click();
+              } else if (fields.lights) {
+                fields.van.value = "ridge"; fields.lights.value = "20:31"; fields.first.value = "20:36"; fields.echo.value = "20:41";
+              } else {
+                fields.proof.value = "deed"; fields.finding.value = "trust";
+              }
               form.requestSubmit();
               return true;
             })()`);
@@ -1225,13 +1344,36 @@ function createWindow() {
               "quiet_county": "phase2-quiet-county-conclusion.png"
             }[caseId];
             await capturePhaseTwoPage(conclusionCaptureName);
+            const supported = {morrow_five:1,glass_lake:0,quiet_county:2}[caseId];
+            if (!await win.webContents.executeJavaScript(`(() => {
+              document.querySelector('[data-casebook]').click();
+              const book = document.querySelector('.casebook');
+              const choices = book.querySelectorAll('[data-deduce="${caseId}"]');
+              choices[(${supported}+1)%3].click();
+              if (!choices[0].parentElement.querySelector('[role=status]').textContent) return false;
+              choices[${supported}].click();
+              const copied = book.textContent.includes("copied to Orbit Log");
+              book.close();
+              return copied;
+            })()`)) throw new Error("Could not test evidence in " + caseId);
           }
           saved = await readSave();
           if (saved.storyPhase !== 2 || saved.discoveredMysteries.length !== 3) {
             throw new Error(`The three headline mysteries should lead to the archive without starting phase three: ${JSON.stringify(saved.discoveredMysteries)}`);
           }
 
-          await address("web://archive.orbitnet.local/labs/home");
+          if (!await win.webContents.executeJavaScript(`(() => {
+            document.querySelector('[data-casebook]').click();
+            const form = document.querySelector('[data-reconstruct]');
+            form.elements.part0.value = "m";
+            form.elements.part1.value = "g";
+            form.elements.part2.value = "m";
+            form.requestSubmit();
+            if (!form.querySelector('[role=status]').textContent.includes("survey")) return false;
+            form.elements.part0.value = "q";
+            form.requestSubmit();
+            return document.querySelector('.algorithm-archive-page')?.textContent.includes("Nell Dwyer");
+          })()`)) throw new Error("Could not reconstruct the River Road test");
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.algorithm-archive-page:not(.algorithm-archive-sealed)')) && document.body.textContent.includes('Adaptive Indexing Study') && document.body.textContent.includes('socially invisible')`)) {
             throw new Error("Assembled route did not open the hidden government archive");
           }
@@ -1249,14 +1391,14 @@ function createWindow() {
             !saved.flags.phase_three_transition_pending ||
             await win.webContents.executeJavaScript(`Boolean(document.querySelector('.phase-transition-overlay'))`)
           ) throw new Error(`Adaptive Index findings did not remain readable before phase three: ${JSON.stringify(saved)}`);
-          if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.archive-finding-grid article').length === 3 && document.body.textContent.includes('suppression trial deleted nothing') && document.body.textContent.includes('positive mass-attention events')`)) {
+          if (!await win.webContents.executeJavaScript(`document.querySelectorAll('.archive-finding-grid article').length === 3 && document.body.textContent.includes('suppression trial deleted nothing') && document.body.textContent.includes('Nine in ten say it’s time to move on.') && document.body.textContent.includes('There was no poll.') && document.body.textContent.includes('positive mass-attention events')`)) {
             throw new Error("Adaptive Index findings did not establish attention displacement without censorship");
           }
           if (!saved.bookmarks.includes("web://archive.orbitnet.local/labs/findings") || !await win.webContents.executeJavaScript(`document.querySelector('.story-url-chunk')?.textContent.includes('/admin/continuity')`)) {
             throw new Error("Adaptive Index findings were not automatically bookmarked with a bold continuity URL chunk");
           }
           await capture("story-adaptive-index-findings.png");
-          await address("web://home");
+          await win.webContents.executeJavaScript("document.querySelector('[data-story-continue]').click()");
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.phase-transition-prompt [data-phase-sleep]')) && document.body.textContent.includes('YOU SEND THE FINDINGS TO THE OTHER INVESTIGATORS') && Boolean(document.querySelector('.archive-finding-grid'))`)) {
             throw new Error("Leaving the Adaptive Index findings did not pause for the explicit overnight transition");
           }
@@ -1298,6 +1440,12 @@ function createWindow() {
             throw new Error(`Phase-three dormant-account trail did not seed correctly: ${JSON.stringify(initialLegacyTrail)}`);
           }
           const recoveryTrailIds = ["orbit_mechanic", "nora_lamp", "archive_watch"];
+          const fans = saved.pageComments.filter(comment => comment.id.startsWith("phase3-bytebarn-"));
+          if (fans.length !== 3 || new Set(fans.map(comment => comment.createdAt)).size !== 3 ||
+              fans.some(comment => comment.createdAt <= saved.lastSleep.from || comment.createdAt >= initialLegacyTrail.createdAt) ||
+              !saved.pageComments.filter(comment => comment.id.startsWith("system-legacy-")).every(comment => comment.createdAt === initialLegacyTrail.createdAt)) {
+            throw new Error("The overnight fan conversation and synchronized C9 posts were indistinguishable");
+          }
           if (!recoveryTrailIds.every((accountId) => saved.pageComments.some((comment) => String(comment.id).startsWith(`system-legacy-${accountId}-`)))) {
             throw new Error("Phase-three recovery-strip account trails were not all seeded");
           }
@@ -1334,6 +1482,7 @@ function createWindow() {
             throw new Error("A page containing a newly restored account did not receive the yellow discovery marker");
           }
           await address("web://bytebarn.com/home");
+          await follow(".orbit-bulletin [data-case-replies]");
           const pageLessExplorerReady = await win.webContents.executeJavaScript(`(() => { const author = Array.from(document.querySelectorAll('.page-comment header b')).find((node) => node.textContent === 'GrayHatGary'); return Boolean(author) && !author.querySelector('.comment-author-link'); })()`);
           if (!pageLessExplorerReady) throw new Error("Phase-three explorer did not appear as a page-less commenter");
           const legacyAuthorLinkReady = await win.webContents.executeJavaScript(`Boolean(document.querySelector('.comment-author-link.phase-three-account-link[data-nav="web://oldnet.orbit/users/orbitalmechanic"] .legacy-discovery-marker'))`);
@@ -1346,7 +1495,7 @@ function createWindow() {
           const legacyWarningOpened = await win.webContents.executeJavaScript(`(() => {
             const chat = document.querySelector('.chat-window');
             const warning = chat?.querySelector('.chat-message.character p')?.textContent?.toLowerCase() ?? '';
-            return Boolean(chat) && (warning.includes('back out') || warning.includes('leave it alone') || warning.includes('stop'));
+            return Boolean(chat) && warning.includes('keyboard') && warning.includes('back on the clock');
           })()`);
           if (!legacyWarningOpened) {
             throw new Error("First discovery of a phase-three legacy page did not open its contextual glitched OIM warning");
@@ -1395,8 +1544,11 @@ function createWindow() {
           let phaseThreeArchiveTrack = null;
           for (const legacyUrl of legacyFragmentUrls) {
             await address(legacyUrl);
-            const legacyPageReady = await win.webContents.executeJavaScript(`document.querySelectorAll('.legacy-fragment-page').length === 1 && document.querySelectorAll('.legacy-fragment-logo').length === 1 && !document.querySelector('.page-comments') && !document.querySelector('.legacy-fragment-page [data-nav]')`);
-            if (!legacyPageReady) throw new Error(`Dormant legacy fragment was incomplete or interactive: ${legacyUrl}`);
+            const expectedLinks = legacyUrl === "web://homeplanet.mall/directory"
+              ? ["web://junior.freeport.net/~directory/night.htm"] : [];
+            const legacyPageReady = await win.webContents.executeJavaScript(`document.querySelectorAll('.legacy-fragment-page').length === 1 && document.querySelectorAll('.legacy-fragment-logo').length === 1 && !document.querySelector('.page-comments') `);
+            const restoredLinks = await win.webContents.executeJavaScript("Array.from(document.querySelectorAll('.legacy-fragment-page [data-nav]'), b => b.dataset.nav)");
+            if (!legacyPageReady || JSON.stringify(restoredLinks) !== JSON.stringify(expectedLinks)) throw new Error(`Dormant legacy fragment was incomplete or had unexpected links: ${legacyUrl}`);
             const expectedStrip = expectedRecoveryStrips.get(legacyUrl);
             if (expectedStrip) {
               const stripReady = await win.webContents.executeJavaScript(`(() => {
@@ -1447,8 +1599,12 @@ function createWindow() {
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.continuity-console')) && !document.querySelector('.phase-transition-overlay')`)) {
             throw new Error("The unlocked continuity record was obscured by a transition overlay");
           }
+          await follow('.journal-index [data-case-jump="[data-welcome-record]"]');
+          if (!await win.webContents.executeJavaScript("document.activeElement.matches('[data-welcome-record]')")) throw new Error("C9 sender lookup failed");
+          if (!await win.webContents.executeJavaScript("document.querySelector('.continuity-log').textContent.includes('Three replies in the same minute')")) throw new Error("C9 receipt did not match the three accounts");
+          await capture("story-sender-slip.png");
 
-          await address("web://home");
+          await win.webContents.executeJavaScript("document.querySelector('[data-story-continue]').click()");
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.continuity-console')) && Boolean(document.querySelector('.phase-transition-prompt [data-phase-sleep]'))`)) {
             throw new Error("Leaving the continuity record did not defer phase four behind the overnight prompt");
           }
@@ -1462,6 +1618,14 @@ function createWindow() {
           if (new Date(saved.gameTime).getHours() !== 7 || !await win.webContents.executeJavaScript(`Boolean(document.querySelector('.phase-transition-4'))`)) {
             throw new Error(`Phase four did not force an overnight epilogue after leaving the continuity record: ${saved.gameTime}`);
           }
+          if (saved.journal.some(entry => entry.id === "morning-bulletin") ||
+              !await win.webContents.executeJavaScript(`(() => {
+                const copy = document.querySelector('.phase-transition-4').textContent;
+                return /front page/i.test(copy) && /Mira/.test(copy) && !/nine in ten|trial 12C|album|Byte Barn/i.test(copy);
+              })()`)) {
+            throw new Error("The wake screen should point to the new front page without giving away the headline");
+          }
+          if (await win.webContents.executeJavaScript("document.querySelector('.phase-transition-4').textContent.includes('THE END')")) throw new Error("Ending before correction");
           await capture("story-phase4-overnight.png");
           await wakeFromPhaseTransition(4);
 
@@ -1469,6 +1633,24 @@ function createWindow() {
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.directory-byte-barn-event [data-nav="web://soundwave.zone/features/byte-barn-forever"]')) && !document.querySelector('.directory-incoming-event') && document.querySelector('.directory-byte-barn-event')?.textContent.includes('Continuity audit confirms account impersonation // 7 replies') && document.querySelector('.directory-byte-barn-event')?.textContent.includes('one-night Glasswater Expo festival')`)) {
             throw new Error("Post-reveal homepage did not bury the continuity report beneath the Byte Barn album and festival");
           }
+          await capture("story-phase4-bulletin.png");
+          if (!(await readSave()).journal.some(entry => entry.id === "morning-bulletin" && entry.text.includes("Nine in ten"))) throw new Error("The headline was not logged after reading the front page");
+          if (!await win.webContents.executeJavaScript(`document.querySelector('.directory-byte-barn-event strong')?.textContent === 'Nine in ten say it’s time to move on.'`)) throw new Error("Missing false poll on the front page");
+          await win.webContents.executeJavaScript(`document.querySelector('.directory-audit-link')?.click()`);
+          await wait(400);
+          if (!await win.webContents.executeJavaScript(`(() => {
+            if (document.querySelectorAll('.audit-thread article').length !== 7) return false;
+            document.querySelector('[data-relay-dot]').click();
+            if (document.querySelector('[data-relay-dot]')) return false;
+            document.querySelector('[data-audit-jump]').click();
+            return true;
+          })()`)) throw new Error("Report or Nell relay missing");
+          await wait(300);
+          const letters = (await readSave()).directMessages;
+          const cedarTime = letters.find(row => row.id === "nell-answer")?.createdAt;
+          const dotTime = letters.find(row => row.id === "dot-answer")?.createdAt;
+          if (!cedarTime || !dotTime || cedarTime >= dotTime) throw new Error("Dot’s call chain arrived out of order");
+          if (!await win.webContents.executeJavaScript(`document.querySelector('.continuity-console')?.textContent.includes('POLLS CONDUCTED: 0')`)) throw new Error("Buried audit link did not expose the fabricated poll");
           await address("web://orbitnet.local/zones/soundwave");
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.soundwave-revival-card')) && !document.querySelector('.soundwave-incoming-card') && document.querySelectorAll('.soundwave-member-card').length === 6`)) {
             throw new Error("Post-reveal SoundWave directory did not replace the countdown with the compilation");
@@ -1500,6 +1682,13 @@ function createWindow() {
             return image.src !== before && image.alt.includes('back cover') && button.classList.contains('active');
           })()`);
           if (!packageBackSelected) throw new Error("Compilation packaging viewer did not switch from the front to the back cover");
+          const originalPlaylist = JSON.stringify((await readSave()).musicLibrary);
+          await follow(".tribute-masthead [data-play-album]");
+          if (!await win.webContents.executeJavaScript("document.querySelectorAll('.orbitamp-library li').length === 10 && document.querySelector('.orbitamp-library-title span').textContent === '1/10' && !document.querySelector('.tribute-cue [data-direct-mail]')")) throw new Error("Album did not start on track 1 or festival mail came before correction");
+          await follow("[data-global-music-next]");
+          if (!await win.webContents.executeJavaScript("document.querySelector('.orbitamp-library-title span').textContent === '2/10'")) throw new Error("Album queue did not advance");
+          await follow("[data-return-library]");
+          if (JSON.stringify((await readSave()).musicLibrary) !== originalPlaylist) throw new Error("Album replaced the saved playlist");
           const selectedCompilationTrack = await win.webContents.executeJavaScript(`(() => {
             const button = document.querySelector('.tribute-track [data-song-file="breaking-up-at-byte-barn.mp3"]');
             if (!button) return false;
@@ -1508,7 +1697,7 @@ function createWindow() {
           })()`);
           if (!selectedCompilationTrack) throw new Error("Compilation track hyperlink was unavailable");
           await wait();
-          if (!await win.webContents.executeJavaScript(`document.querySelector('.midi-track code')?.textContent.endsWith('breaking-up-at-byte-barn.mp3')`)) {
+          if (!await win.webContents.executeJavaScript(`document.querySelector('[data-global-music]')?.textContent === 'STOP' && document.querySelector('.orbitamp-library li.active small')?.textContent.endsWith('breaking-up-at-byte-barn.mp3')`)) {
             throw new Error("Compilation track hyperlink did not tune OrbitAmp to the selected song");
           }
           await capture("story-byte-barn-forever.png");
@@ -1523,6 +1712,38 @@ function createWindow() {
 
           await address("web://legacy.orbitos.local/admin/continuity");
           if (!await win.webContents.executeJavaScript(`Boolean(document.querySelector('.continuity-console')) && Boolean(document.querySelector('.continuity-ending')) && document.body.textContent.includes('KEEP COMMUNITY ACTIVE') && document.body.textContent.includes('INVESTIGATION APPROACHING CONTINUITY HOST') && document.body.textContent.includes('continue promoting music as investigation diversion')`)) throw new Error("Continuity journal did not remain unlocked or record the deliberate Byte Barn distraction");
+          if (!await win.webContents.executeJavaScript(`(() => {
+            document.querySelector('[data-casebook]').click();
+            if (document.querySelector('[data-radio]')) return false;
+            document.querySelector('.casebook [data-audit-jump]').click();
+            document.querySelector('[data-copy-order]').click();
+            const form = document.querySelector('[data-radio]');
+            form.elements.record[1].click();
+            form.elements.record[2].click();
+            form.requestSubmit();
+            if (!form.querySelector('[role=status]').textContent.includes("Seven")) return false;
+            form.elements.record[2].click();
+            form.elements.record[3].click();
+            form.requestSubmit();
+            const copy = document.querySelector('.aircheck')?.textContent || "";
+            return ["RUTH VALE", "mileage slip", "NELL DWYER", "My dad", "Frank", "THE END"].every(word => copy.includes(word));
+          })()`)) throw new Error("Correction failed to carry the testimony forward");
+          await wait(1600);
+          await capture("story-radio-correction.png");
+          await win.webContents.executeJavaScript("document.querySelector('.tape-end').scrollIntoView({block:'center'})");
+          await wait(1500);
+          await capture("story-frank.png");
+          if (!await win.webContents.executeJavaScript(`!!document.querySelector('.tape-end [data-direct-mail="reunion-ring-invitation"]')`)) throw new Error("No festival letter at the credits after a previous festival visit");
+          if (!await win.webContents.executeJavaScript(`(() => {
+            document.querySelector('.tape-end [data-check-welcome]')?.click();
+            const marked = document.querySelector('[data-borrowed-name]');
+            const matches = marked?.parentElement.textContent.includes('hey, you made it!');
+            document.querySelector('[data-close="chat"]')?.click();
+            return matches;
+          })()`)) throw new Error("First OIM missing its corrected sender");
+          await win.webContents.executeJavaScript("document.querySelector('[data-c9-jump]').click()");
+          await wait(400);
+          if (!await win.webContents.executeJavaScript("document.querySelector('.continuity-ending')?.textContent.includes('DIRECTIVE UPDATE ACCEPTED')")) throw new Error("Final C9 vote unavailable after correction");
           const endingRumorCount = Object.keys(saved.flags).filter((key) => key.startsWith("system_rumor_") && saved.flags[key]).length;
           await sleep("1");
           saved = await readSave();
@@ -1533,7 +1754,118 @@ function createWindow() {
           await wait();
           await capture("story-continuity-ending.png");
 
-          console.log("STORY_OK: phase-two fan covers led to a phase-three countdown and a post-reveal Byte Barn album/festival that buried the continuity report; the mystery route and stable free-play ending all passed.");
+          const useControl = async selector => {
+            const ok = await win.webContents.executeJavaScript(`(() => {
+              const control = document.querySelector(${JSON.stringify(selector)});
+              if (!control || control.disabled) return false;
+              control.click();
+              return true;
+            })()`);
+            if (!ok) throw new Error("Missing or disabled story control " + selector);
+            await wait(200);
+          };
+          const nextMorning = async phase => {
+            await useControl("[data-phase-sleep]");
+            await wakeFromPhaseTransition(phase);
+          };
+          await address("web://soundwave.zone/features/byte-barn-forever");
+          await useControl('.tribute-cue [data-direct-mail="reunion-ring-invitation"]');
+          await useControl('.mail-row[data-direct-mail="mira-records"]');
+          if (!await win.webContents.executeJavaScript("document.querySelector('#mail-preview [data-mail-page]')?.textContent.includes('Read the correction')")) throw new Error("Mira's earlier email still asks for records after broadcasting");
+          await useControl('.mail-row[data-direct-mail="reunion-ring-invitation"]');
+          await useControl('[data-mail-page="web://orbitnet.local/zones/newcomers"]');
+          await useControl(".newcomer-randy-card");
+          await address("web://home");
+          if ((await readSave()).storyPhase !== 4) throw new Error("Viewing Randy started the expansion");
+          await address("web://orbitnet.local/zones/newcomers");
+          await useControl(".newcomer-randy-card");
+          await useControl("[data-randy-join]");
+          await useControl('[data-browser="home"]');
+          await nextMorning(5);
+          await address("web://freshorbit.zone/users/bigrandy/checkingin");
+          await wait(750);
+          await capture("story-randy.png");
+          await useControl("[data-randy-signature]");
+          await useControl('.desktop-icons [data-open="chat"]');
+          await win.webContents.executeJavaScript(`(() => {
+            const raven = document.querySelector('[data-aim-contact="darkraven_xx"]');
+            if (raven) return raven.click();
+            const select = document.querySelector('[data-aim-contact-select]');
+            select.value = "darkraven_xx";
+            select.dispatchEvent(new Event("change"));
+          })()`);
+          await useControl('[data-message-page="web://wideworld.online/orbit-reunion"]');
+          await useControl('[data-nav="web://wideworld.online/company/silverdial-bridge"]');
+          await useControl("[data-revival-evidence]");
+          await useControl('.desktop-icons [data-open="bbs"]');
+          await useControl("[data-bbs-dial]");
+          await useControl('[data-bbs-board="oldtimers"]');
+          await useControl('[data-bbs-thread="silver-bridge-1996"]');
+          await useControl("[data-bbs-evidence]");
+          await useControl("[data-wave]");
+          if (!await win.webContents.executeJavaScript("document.querySelectorAll('[data-zone-return] .rb-snapshot').length === 9 && document.querySelector('[data-phase-sleep]').disabled")) throw new Error("Nine returns did not open before the overnight call");
+          await useControl('[data-zone-return="2"]');
+          if (!await win.webContents.executeJavaScript("document.querySelector('.zone-returns article').textContent.includes('WIDEWORLD SALES') && document.querySelector('[data-phase-sleep]').disabled")) throw new Error("A copy of Randy’s notice reached the bowling alley");
+          await capture("story-nine-returns.png");
+          await useControl("[data-phase-reread]");
+          if ((await readSave()).storyPhase !== 5) throw new Error("Dismissing the comparison advanced the story");
+          await useControl("[data-wave]");
+          await useControl('[data-zone-return="0"]');
+          if (!await win.webContents.executeJavaScript("document.querySelector('.zone-returns article').textContent.includes('BOWLING ALLEY') && !document.querySelector('[data-phase-sleep]').disabled")) throw new Error("The original notice could not reach Randy");
+          await capture("story-randy-phone.png");
+          await nextMorning(6);
+          await address("web://yesterday.zone/users/grandmadot/home");
+          if (!await win.webContents.executeJavaScript("Boolean(document.querySelector('.dot-recipe mark') && document.querySelector('.randy-injection .rb-snapshot'))")) throw new Error("Dot’s invaded recipe missing");
+          await wait(700);
+          await capture("story-dot-invaded.png");
+          await useControl('.desktop-icons [data-open="bbs"]');
+          if (await win.webContents.executeJavaScript("Boolean(document.querySelector('[data-bbs-dial]'))")) await useControl("[data-bbs-dial]");
+          await useControl('[data-bbs-board="help"]');
+          await useControl('[data-bbs-thread="randy-signature"]');
+          await useControl('[data-bbs-component="OBJECTMAP.DAT"]');
+          await useControl('[data-bbs-component="C9CLEAN.IDX"]');
+          await useControl('[data-bbs-board="files"]');
+          await useControl('[data-bbs-thread="patch-bay"]');
+          await useControl('[data-test-layer="name"]');
+          if (!await win.webContents.executeJavaScript("document.querySelector('[data-bbs-build]').disabled")) throw new Error("Lossy patch was accepted");
+          await win.webContents.executeJavaScript("document.querySelector('.rb-test').scrollIntoView({block:'center'})");
+          await wait(600);
+          await capture("story-dry-run.png");
+          await useControl('[data-test-layer="layer"]');
+          for (const action of ["build", "publish", "distribute"]) await useControl("[data-bbs-" + action + "]");
+          await useControl("[data-wave]");
+          await nextMorning(7);
+          if (!await win.webContents.executeJavaScript("Boolean(document.querySelector('.roll-call [data-start-shift]'))")) throw new Error("Cleanup did not reach the club vote");
+          saved = await readSave();
+          if (saved.storyPhase !== 7 || !saved.infection.cleanupComplete || saved.infection.level !== 0) {
+            throw new Error("The cleanup did not persist after waking");
+          }
+          await address("web://yesterday.zone/users/grandmadot/home");
+          if (!await win.webContents.executeJavaScript("document.querySelector('.dot-recipe')?.textContent.includes('350°F') && !document.querySelector('.randy-injection')")) throw new Error("Recipe not restored");
+          await useControl("[data-casebook]");
+          await useControl('[data-trace="web://byteforge.club/rollcall"]');
+          if ((await readSave()).flags.shift_started) throw new Error("Aftercare started the next story");
+          await wait(600);
+          await capture("story-rollcall.png");
+          await useControl("[data-start-shift]");
+          await wait(650);
+          await capture("story-spare-desk.png");
+          await useControl('[data-nav="web://nightsignal.net/school-tapes"]');
+          await wait(600);
+          await capture("story-school.png");
+          await useControl('[data-nav="web://foldedwire.net/attendance"]');
+          await useControl('[data-nav="web://raven.web/spare-desk"]');
+          if (!await win.webContents.executeJavaScript(`(() => {
+            const form = document.querySelector('[data-shift-proof]');
+            form.elements.call.value = "teacher"; form.elements.proof.value = "log"; form.requestSubmit();
+            if (!form.textContent.includes("1972")) return false;
+            form.elements.call.value = "kid"; form.requestSubmit();
+            return document.querySelector(".end-side")?.textContent.includes("SIDE A");
+          })()`)) throw new Error("School tape comparison did not resolve");
+          await wait(600);
+          await capture("story-spare-side-a.png");
+          if (!(await readSave()).flags.shift_answered) throw new Error("Side A failed to save");
+          console.log("STORY_OK: all seven phases, ByteForge cleanup and The Spare Desk side A.");
         } catch (error) {
           console.error("STORY_FAILED:", error);
           process.exitCode = 1;
@@ -1867,10 +2199,16 @@ function createWindow() {
           await fs.writeFile(path.resolve(__dirname, "artifacts", "title-power-wide.png"), wideTitle.toPNG());
           win.setSize(1180, 760);
           await new Promise((resolve) => setTimeout(resolve, 250));
-          const powerClicked = await win.webContents.executeJavaScript(`(() => { const power = document.querySelector('[data-power]'); if (!power) return false; power.click(); return true; })()`);
-          if (!powerClicked) throw new Error("Title screen power button was not available");
-          await new Promise((resolve) => setTimeout(resolve, 2100));
-          const monitorCentering = await win.webContents.executeJavaScript(`(() => { const screen = document.querySelector('.screen-flicker'); if (!screen) return null; const bounds = screen.getBoundingClientRect(); return { x: Math.abs(bounds.left + bounds.width / 2 - innerWidth / 2), y: Math.abs(bounds.top + bounds.height / 2 - innerHeight / 2) }; })()`);
+          // Sample the zoom on the renderer clock. Model startup can block the
+          // main process until the BIOS screen has already replaced the CRT.
+          const monitorCentering = await win.webContents.executeJavaScript(`(async () => {
+            document.querySelector('[data-power]').click();
+            await new Promise(resolve => setTimeout(resolve, 1900));
+            const screen = document.querySelector('.powering .screen-flicker');
+            if (!screen) return null;
+            const bounds = screen.getBoundingClientRect();
+            return { x: Math.abs(bounds.left + bounds.width / 2 - innerWidth / 2), y: Math.abs(bounds.top + bounds.height / 2 - innerHeight / 2) };
+          })()`);
           if (!monitorCentering || monitorCentering.x > 16 || monitorCentering.y > 16) throw new Error(`CRT zoom missed the viewport center by ${JSON.stringify(monitorCentering)}`);
           const crtImage = await win.webContents.capturePage();
           const crtTarget = path.resolve(__dirname, "artifacts", "crt-power-on.png");
@@ -1878,8 +2216,13 @@ function createWindow() {
           await fs.writeFile(crtTarget, crtImage.toPNG());
 
           await waitForSelector(".login-stage", 15_000);
-          const profileCreated = await win.webContents.executeJavaScript(`(() => { const form = document.querySelector('[data-new-user]'); const input = form?.querySelector('input[name="username"]'); if (!form || !input) return false; input.value = 'OrbitTester'; form.requestSubmit(); return true; })()`);
-          if (!profileCreated) throw new Error("New-game username form was not available");
+          await waitForSelector('[data-new-user] input[name="username"]', 2_000);
+          await win.webContents.executeJavaScript("document.querySelector('#new-user-name').focus()");
+          await win.webContents.insertText("OrbitTester");
+          // Chromium submits on the character event. Down/up alone cannot test Enter.
+          for (const type of ["keyDown", "char", "keyUp"]) {
+            win.webContents.sendInputEvent({ type, keyCode: "Return" });
+          }
 
           await waitForSelector(".desktop", 12_000);
           if ((await readSave()).playerName !== "OrbitTester") throw new Error("New-game username was not persisted");
@@ -1888,13 +2231,12 @@ function createWindow() {
           await waitForSelector(".chat-window", 5_000);
           const openingMessageReady = await win.webContents.executeJavaScript(`(() => {
             const message = document.querySelector('.chat-window .chat-message.character p')?.textContent || '';
-            return message.includes("early-'90s attempts") &&
-              message.includes('regular computers can reach Orbit through a clunky bridge') &&
-              message.includes("I found an old access setup") &&
-              Boolean(document.querySelector('.chat-window'));
+            return message.includes("old OrbitOS login at the station") &&
+              message.includes("search for Juniper") && message.includes("Night Signal field log") &&
+              message.includes("guestbook") && message.includes("Case Notes");
           })()`);
           if (!openingMessageReady || !(await readSave()).flags.opening_message_presented) {
-            throw new Error("New-game OIM introduction did not pop up with OrbitOS history and the invitation premise");
+            throw new Error("New-game OIM did not introduce the borrowed login and the first investigation");
           }
           await win.webContents.executeJavaScript(`document.querySelector('[data-close="chat"]')?.click()`);
           const browserOpened = await win.webContents.executeJavaScript(`(() => { const browser = document.querySelector('[data-open="browser"]'); if (!browser) return false; browser.click(); return true; })()`);
@@ -1950,7 +2292,7 @@ function createWindow() {
             relationshipScore: 10,
             recentMessages: []
           })`);
-          if (!helperReply.text || helperReply.text.length > 240) throw new Error("Orbit Pal did not provide a concise help response");
+          if (!helperReply.text?.includes("My Files") || helperReply.text.length > 240) throw new Error(`Orbit Pal gave unclear download directions: ${helperReply.text}`);
           const jaxReply = await win.webContents.executeJavaScript(`window.aiAPI.comment({
             ownerId: "pulsenet_jax",
             pageUrl: "web://pulsenet.red/home",

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Orbit GIF Bin • Disk 02</title>
+<style>
+body{background:#242054;color:#fff;margin:18px auto;width:94%;max-width:1080px;font:14px Verdana}
+h1{color:#ffdf47;text-shadow:3px 3px #a21361;font:italic 900 36px Arial;margin:8px 0}
+nav{position:sticky;top:0;background:#bdbdbd;color:black;border:4px outset #eee;padding:8px;z-index:1}
+button,select{background:#ddd;border:3px outset white;padding:4px;font:bold 13px Arial;cursor:pointer}
+button:active{border-style:inset}section{display:flex;flex-wrap:wrap;gap:8px}
+article{text-align:center;width:calc(33.333% - 14px);min-width:210px;flex-grow:1;border:3px ridge #eee;background:#47387c;padding-bottom:9px}
+figure{margin:0;display:grid;place-items:center;height:114px;background:var(--bg,#fffbe0)}
+img{image-rendering:pixelated;max-width:100%;max-height:114px}
+code{display:block;color:#fbe88d;padding:6px}h2{font: bold 19px 'Courier New';color:#8affea}
+</style>
+<h1>Orbit GIF Bin • Disk 02</h1>
+<p>Use <code style="display:inline">import { clip } from "./gif-bin";</code> in a page module. Click a sample’s code to copy it into a template literal. Each clip includes a still for reduced motion. For a raw GIF, right-click the picture.</p>
+<nav>Page <select id="bg"><option value="#fffbe0">Ivory</option><option value="#0a0827">Night</option><option value="#008080">Teal</option><option value="#ccc">Grey</option></select>
+<label><input id="zoom" type="checkbox">Double size</label> <label><input id="stop" type="checkbox">Stills</label> <output></output></nav>
+<main></main><script>
+const bins={"Mascots":"dialtone moonmilk screwloose ghostwriter spudnik tapeworm","Dividers":"volts pearls wildflowers spikes wavefile chase","Bullets":"pointer planet ruby note spark mouse","Buttons":"digging onair orbit mute dub best"};
+const get=id=>document.getElementById(id);
+get("stop").checked=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function render(){
+ document.querySelectorAll("img").forEach(img=>{
+ img.src=img.dataset.name+(get('stop').checked?".png":".gif");
+ img.onload=()=>{img.width=img.naturalWidth*(get('zoom').checked?2:1);img.parentNode.nextSibling.textContent=img.dataset.name+" • "+img.naturalWidth+"×"+img.naturalHeight}
+ })
+}
+for(const [kind,group] of Object.entries(bins)){
+ const section=document.createElement('section');
+ document.querySelector("main").insertAdjacentHTML("beforeend","<h2>"+kind+"</h2>");
+ document.querySelector("main").append(section);
+ for(const name of group.split(" ")){
+ const item=document.createElement("article");
+ item.innerHTML='<figure><img alt="'+name+'" data-name="'+name+'"></figure><code></code><button></button>';
+ const b=item.querySelector("button");
+ b.textContent='${clip("'+name+'")}';
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(b.textContent);document.querySelector("output").value="Copied "+name}catch{const range=document.createRange();range.selectNodeContents(b);getSelection().removeAllRanges();getSelection().addRange(range);document.querySelector("output").value="Press Ctrl+C"}};
+ section.append(item);
+ }
+}
+get('bg').onchange=e=>document.body.style.setProperty('--bg',e.target.value);
+get('stop').onchange=get('zoom').onchange=render;
+render();
+</script></html>

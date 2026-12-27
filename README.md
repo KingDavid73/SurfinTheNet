@@ -17,11 +17,15 @@ For a quick production-mode check without creating an installer:
 npm.cmd run start
 ```
 
-Installer and executable packaging is intentionally reserved for milestone builds; do not run it after routine tweaks. When a milestone is ready, the command is:
+Reserve installer builds for milestones. On Windows x64 with Inno Setup 6 and the local model in place, run
 
 ```powershell
-npm.cmd run make
+npm.cmd run make:windows
 ```
+
+Find the release and SHA-256 checksums under `out/make/inno/<version>/`. For a new install keep the Setup EXE and all matching BIN files together. For an existing 0.1.0 installation, close the game, run the single Patch EXE and select the folder containing the game EXE. The patch leaves the installed model, saves, and chat history alone. Use `npm.cmd run patch:windows` to build just the patch.
+
+The patch assumes the same Electron runtime and unpacked native libraries as 0.1.0. Before changing those dependencies or the model, revise the supported versions in `installer/windows.iss` and distribute the full setup for incompatible releases.
 
 ## What is in the slice
 
@@ -58,7 +62,7 @@ npm.cmd run make
 - Selective period-style contact links: Juniper publishes email, while Mira and DarkRaven publish OIM names
 - Hidden per-character relationship scores that influence generated warmth and candor
 - Two unlisted pages discoverable through buried links, typed addresses, or OrbitNet phrase search
-- Orbit Mail and My Files apps
+- Orbit Mail and My Files apps. Open **My Files → Orbit Log** to browse your automatic journal by day or search the whole record.
 - Desktop Settings with two themes, wallpapers, and mouse pointers
 - A persistent in-game clock, one-hour/three-hour/next-morning Sleep options, Log Off, and Shut Down
 - A downloadable clue that becomes a readable file
@@ -96,10 +100,28 @@ npm.cmd run test:ai
 npm.cmd run test:comments
 npm.cmd run test:ambient
 npm.cmd run test:personas
+node scripts/test-dialogue.cjs
+node scripts/test-community.mjs
+node scripts/test-journal.mjs
+node scripts/test-casebook.mjs
 npm.cmd run test:safeguard
 npm.cmd run test:ui
 npm.cmd run test:story
 ```
+
+Run `node_modules\.bin\electron.cmd scripts/web-gallery.cjs` to preview the website designs in `tmp/web-gallery/index.html`. This local gallery includes story spoilers. It renders the final phase with unlocked pages and checks horizontal overflow at medium and extra-large text sizes. It omits the appliance shell, live messages and personal updates. Styles are in `src/websites.css` and the personal site buttons are in `src/webmasters.ts`.
+
+**Case Notes** sits next to Links in Explorer. Revisit sources, compare testimony, and uncover leads there. Partial case answers survive trips to other pages during the session. Solve the three investigations in any order. Each completed report adds a folder tab. Match the records in Case Notes or enter the address directly. Mark the repeated takes on Abel’s tape, synchronize Sam’s recorder with the station log, and challenge a passage in the county letters. The additional witness accounts are optional. After publishing the audit, copy the campaign order from the live journal and compare it with the trial records in Case Notes. Send Mira the two extracts that support her correction. The festival and optional continuation remain available after the ending.
+
+**The Reunion Ring** starts when you accept Big Randy’s invitation in Newbie Nebula. ByteForge is on Orbit Terminal. After the cleanup, open Case Notes → ByteForge · last roll call to revisit the vote or begin **The Spare Desk**. Both sides are playable. After Side A, reopen Raven’s desk and turn the cassette over. All sound clues have visible marks. The [postgame map](docs/orbit-revival-expansion.md) contains spoilers. Orbit Log in My Files keeps your personal record of the investigation.
+
+**Around Orbit** appears below the search box on OrbitNet Home. Each link goes to the latest installment of a neighborhood story. Follow the earlier and later links under each post to read the other writers’ accounts. Refresh an open page to see new posts. The calendar in `src/neighborhood.ts` uses Orbit time, including time slept through. Thirteen stories start on the original calendar. Two more begin in phase 2 and one in phase 4. Select a photo to see the larger print and the author’s note. Some notes link to another member’s photo once it’s published. No visit, conversation, or model is required. Run `node scripts/test-community.mjs` to check dates, authors and dialogue context. After a build, `npx electron scripts/test-snapshots.cjs` checks the photos and links in Orbit Explorer.
+
+**Desktop Settings** stores downloaded wallpaper, pointers, palettes and animated desktop pals. Check member pages, opened photos and some Flicker win screens. Downloads stay in the current Orbit profile. Select Use now to apply a file or choose it later in Settings. Member wallpapers default to a compact launcher. The checkbox at the top of Settings switches layouts. Run `npx electron scripts/test-deskware.cjs` after building to check the collection, old saves and previews.
+
+**Flicker 4.0** is Orbit’s fictional multimedia player. Try the little banners on member pages and in ads. Every FanVerse member has a different movie. These extras are optional. Their controls keep your place while browsing during the current game session. Closing a player or leaving the page stops its audio. Restart clears just that movie. The drawing tools and tape pads are toys inside Orbit and have no file export. After a build, run `npx electron scripts/test-movies.cjs` for the interactive page checks.
+
+For personal callbacks, mark only static, spoiler-free paragraphs in an owner's page with `<p data-life>`. Links within those paragraphs can connect two owners. `src/community.ts` selects short excerpts for relevant replies and comments after the page becomes available. Visitors without a homepage draw on their own authored posts. Run `node scripts/test-community.mjs --sample` to compare scripted and local model replies.
 
 Character definitions live in `personas/`. Every persona includes a name, age, fictional location, period archetype, personality, voice, preferences, knowledge, and relationship context; `npm.cmd run test:personas` enforces the shared minimum schema. Those profile facts are supplied to chat, email, page-reply, and ambient-comment prompts. All characters share one resident model and one queued context sequence, so adding people does not multiply VRAM use. The Electron main-process service is in `ai-service.cjs`. Direct OIM/email/helper history, hidden relationship scores, page comments and their reveal visit, guestbook signatures, settings, fictional time, and pending ambient posts are part of the versioned game save.
 
@@ -165,7 +187,7 @@ through five Blue Screen tracks. The current domain-to-song checklist is
 `MUSIC_INDEX.txt`. Period music and player-design notes live in
 `docs/period-web-music-notes.md`.
 
-Packaging is still deferred. `node-llama-cpp` native binaries require special unpacking rules when milestone builds resume.
+Forge unpacks the native `node-llama-cpp` binaries alongside the game archive.
 
 ## Adding content
 

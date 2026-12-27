@@ -2,6 +2,106 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 
+const { casualReply, voiceDirection, everydayTopic, everydayPrompt } = require("./dialogue.cjs");
+
+function communityLines(request) {
+  if (!request.communityExcerpt || request.channel === "helper" || request.questReplyDue) return [];
+  const excerpt = String(request.communityExcerpt).slice(0, 640);
+  return [
+    excerpt.startsWith("Public thread,") ? excerpt : "From your own writing on Orbit: " + excerpt,
+    "Answer in first person from that memory when relevant. Use one or two short sentences. Keep the people and events straight. Never invent a cause or outcome. The reader was not there."
+  ];
+}
+
+// Answer from the witness's own copy until the three reports reach Lee.
+function investigationReply(id, q, request) {
+  const p = request.caseProgress;
+  if (!p) return null;
+  const solved = key => p.solved.includes(key);
+  if (id === "mira_917") {
+    if (p.correctionAired && /\b(frank|poll|nine (in|out of) ten|correction|phone lines|vote|move on|headline|12c)\b/i.test(q))
+      return "frank stayed in the car till i finished. then he called in. i asked if i could put him on and he said no, he just wanted me to count him. so i did.";
+    if (!p.correctionAired && p.campaign && /poll|nine (in|out of) ten|12c|headline|correction|move on/i.test(q))
+      return "usually there’s a little line under a number telling me who to thank for the survey. that sheet just had a mark where i should start the record. get me the original script and orbit’s poll count in Case Notes.";
+    if (p.consoleOpen && /1041|first (oim|message)|welcome|greeting|did you (really )?(write|send) (that|the) (oim|message)|borrowed (name|message)/i.test(q))
+      return "‘hey, you made it!’ was mine. i wrote that for the kids who got their first modem at the library three years ago. i was out getting coffee when yours went out. did you sit there waiting for me to type back?";
+    if (request.recoveredSlip && /greeting|sender|own voice|no answer|call slip|who called/i.test(q))
+      return "read the bottom of that slip. if nobody answers at the station they play the last greeting back down the garden line. i can see how juniper heard herself. somehow that counts as me coming to work.";
+  }
+  if (id === "darkraven_xx") {
+    if (p.campaign && /faxmoth|july|surgery|borrowed|impersonat/i.test(q))
+      return p.correctionAired ? "fax called. he played three chords over the phone so i’d know it was him. he’s still terrible. i could have cried." :
+        "fax got a note from me on july 16 asking about his hand. i didn’t send it. it’s exactly what i should’ve sent him.";
+    if (p.consoleOpen && /dream eaters|somnari|aliens/i.test(q))
+      return "i was right about the lower room. wrong about the guy feeding me evidence. the dream was mine though. i never told that machine about it.";
+    if (p.consoleOpen && /\bcast\b|fax|1049|who (sent|wrote) (the|those) files|c9|tower tape|glass lake/i.test(q))
+      return "the kid with the cast. it filed that question without reading it. i kept trying to figure out what he meant by sending those files twice.";
+    if (p.shared && /forward|shar(ed?|ing)|private file|sent (it|your file)/i.test(q))
+      return p.notesOnly ? "you left my name off. thanks. somebody actually listened to the tape all the way through this time." :
+        "my little brother got a copy before breakfast. he put DREAM EATER on my lunch bag. i wanted somebody to check the tape. next time ask me first.";
+  }
+  if (id === "juniper_gdn" && request.recoveredSlip && /greeting|own voice|machine|11:17|23:17|phone jack/i.test(q))
+    return "Dad dubbed that greeting for Orbit. I know it’s the copy because he sneezed at the end and I couldn’t cut him off without losing the beep. I heard the sneeze the other night.";
+  if (id === "static_abel" && solved("morrow_five") && /nell|gl-?9|porch|transmitter|power settings|the power|morrow|drill|towers?|what (now|next)/i.test(q))
+    return p.compared ? "I’ve crossed out HIGHER POWER. Same setting both runs. I spent twenty years checking whether people could hear us. Never occurred to me to ask who they’d listen to." :
+      "Two lights on the first run, thirteen on the second. I’d bet they cranked the transmitter. If Sam has the November settings I’ll settle up.";
+  if (id === "skywatch_sam" && solved("glass_lake") && /nell|gl-?9|\bvan\b|transmitter|the power|glass lake|switch|settings|what (now|next)/i.test(q))
+    return p.compared ? "Nell was a volunteer. I owe Cedar an apology. I’d been looking for a payroll number for a woman who didn’t even know she’d been on the air." :
+      "Read across the November columns. Both needles in the same place. They changed the reader. I assumed Nell was getting paid by the hour. Do you have a receipt?";
+  if (id === "cedar_wren" && solved("quiet_county") && /nell|gl-?9|survey|permission|consent|quiet county|phone tree|number (8|eight)|what (now|next)/i.test(q)) {
+    if (p.calledNell && /number (8|eight)|sister|dot|porch/i.test(q))
+      return "She crossed off number eight while I was still on the line. Five years she’d been carrying that little card around.";
+    return p.compared ? "I told Nell it was only a sound check. Then Abel played me the second pass. I had to call her right back. She wanted to know if everybody got the warning." :
+      "She let them check a piece of equipment. I have the form in my lap. As far as I know the driver was the only person who ever heard that tape.";
+  }
+  if (id === "orchard_lee" && solved("adaptive_index") && /trestle|12c|poll|hearing|hands|trial|federal/i.test(q))
+    return "I put a ruler across the two rows of the seating chart. The woman at G had somebody on either side who agreed with her. She couldn’t see their cards. We can.";
+  if (id === "juniper_gdn" && p.campaign && /ruth|sent mail|borrowed|those letters|garden letters|sweet peas/i.test(q))
+    return "Ruth grew those sweet peas for three summers because she thought I’d asked her to. She’s sending some in a real envelope this time. I told her to put something on the flap only we’d know.";
+  return null;
+}
+
+function evidenceReply(persona, request) {
+  if (request.channel === "helper" || request.questReplyDue) return null;
+  const question = request.playerMessage || request.playerComment || "";
+  const account = investigationReply(persona.id, question, request);
+  if (account) return account;
+  if (persona.id === "darkraven_xx" && /fax|glass lake|continuity host|who sent|who wrote/i.test(question)) {
+    return "i saved the header. stupid thing is i used to think if i had the name at the top i knew who sent it. i can show you the same dirt on two copies. i can't tell you who put the paper in.";
+  }
+  if (persona.id === "mira_917" && /call slip|lower room|\/below|second click|switchboard/i.test(question)) {
+    return request.recoveredSlip
+      ? "you got the slip? good. i heard ‘lower room’ right before the line went dead. raven kept the paper stuff in his Black File. see what he has for 11:17."
+      : "i wrote ‘lower room’ on the back of the playlist. 11:17. i started the stopwatch at the first click. check entry 042 in my field log. the switchboard wants what the hands said at the end, even if they slipped.";
+  }
+  if (/hint|stuck|what do i|how (can|do)|help me|which (word|time|group)|what.*enter/i.test(question)) {
+    if (persona.id === "static_abel" && !request.caseProgress?.solved.includes("morrow_five")) return "Play it with the counter running. Same cut, three times. Mark each one. The missing end of the number is on LagMaster’s shipping label.";
+    if (persona.id === "skywatch_sam" && !request.caseProgress?.solved.includes("glass_lake")) return "Start at the end of the weather log. They only called in recovery once. How far behind was my recorder when you hear that call? Check Carla’s envelope to see who had the van.";
+    if (persona.id === "cedar_wren" && !request.caseProgress?.solved.includes("quiet_county")) return "I could copy a perfectly good letter today. That dates my copy. What’s in the actual sentences that somebody in 1992 couldn’t have written? Try the county minutes in Cabinet B. Then read Bob’s survey.";
+  }
+  return null;
+}
+
+function orbitPalDirections(persona, request) {
+  if (persona.id !== "orbit_guide" || request.channel !== "helper") return null;
+  const q = request.playerMessage.toLowerCase();
+  if (/\b(?:where|find|locate|open|get to|lost)\b/.test(q) &&
+      /\b(?:my downloads?|downloaded files?|files? i downloaded|my files|saved pages?|downloads? folder)\b/.test(q)) {
+    return "Open My Files on your desktop. Click a file to read it. You’ll also find Orbit Log at the top of that window.";
+  }
+  return null;
+}
+
+function authoredReply(persona, request) {
+  const text = orbitPalDirections(persona, request) || evidenceReply(persona, request) || casualReply(persona, request);
+  if (!text) return null;
+  const { id, screenName, displayName, statusMessage } = persona;
+  return {
+    text, owner: { id, screenName, displayName, statusMessage },
+    metrics: { totalMs: 0, generationMs: 0, modelLoadMs: null, outputTokens: 0, tokensPerSecond: null, stopReason: "authored", backend: "local script" }
+  };
+}
+
 const MODEL_FILENAME = "hf_Qwen_Qwen3-4B.Q4_K_M.gguf";
 const MODEL_LABEL = "Qwen3-4B Q4_K_M";
 const PERSONA_FILENAME = "mira_917.json";
@@ -48,6 +148,16 @@ function freshChatState() {
     messages: [],
     modelChatHistory: null
   };
+}
+
+// On a change of subject, unrelated old details can take over a small model's reply.
+function dialogueHistory(history, persona, topic) {
+  if (!topic) return history;
+  let include = false;
+  return history.filter(row => {
+    if (row.role === "player") include = everydayTopic(persona, { playerMessage: row.text }) === topic;
+    return include && row.role !== "visitor";
+  }).slice(-6);
 }
 
 function cleanModelReply(value) {
@@ -344,6 +454,7 @@ class AiService {
     return [
       `You are ${persona.displayName}, screen name ${persona.screenName}.`,
       ...personaProfileLines(persona),
+      ...voiceDirection(persona, {}),
       persona.setting,
       persona.background,
       `Personality: ${persona.personality.join("; ")}.`,
@@ -563,11 +674,25 @@ class AiService {
     }
   }
 
+  casualPrompt(persona, request) {
+    const topic = everydayTopic(persona, request);
+    if (!topic) return null;
+    return [
+      ...everydayPrompt(persona, request, topic),
+      ...communityLines(request),
+      this.relationshipGuidance(Number(request.relationshipScore ?? persona.relationshipToPlayer.score ?? 0)),
+      GENERATED_LANGUAGE_RULE, ...GENERATED_WORLD_RULES, "/no_think"
+    ].join("\n");
+  }
+
   buildPageCommentSystemPrompt(persona, request) {
+    const casual = this.casualPrompt(persona, request);
+    if (casual) return casual;
     const relationshipScore = Number(request.relationshipScore ?? persona.relationshipToPlayer.score ?? 0);
     return [
       `You are ${persona.displayName}, screen name ${persona.screenName}.`,
       ...personaProfileLines(persona),
+      ...voiceDirection(persona, request),
       persona.setting,
       persona.background,
       `Personality: ${persona.personality.join("; ")}.`,
@@ -577,9 +702,10 @@ class AiService {
       `Relationship with the player: ${persona.relationshipToPlayer.summary}`,
       `Current hidden relationship score: ${relationshipScore}. ${this.relationshipGuidance(relationshipScore)}`,
       `Facts you currently know: ${persona.knownFacts.join(" ")}`,
-      `Examples of your voice and judgment: ${persona.exampleReplies.map((reply) => `“${reply}”`).join(" ")}`,
+      request.communityExcerpt ? "" : `Examples of your voice and judgment: ${persona.exampleReplies.map((reply) => `“${reply}”`).join(" ")}`,
       `You own the web page "${request.pageTitle}" at ${request.pageUrl}.`,
       `The page is about: ${request.pageSummary}`,
+      ...communityLines(request),
       "Hard rules:",
       `- Reply publicly as ${persona.screenName} beneath the player's page comment.`,
       "- Stay in character. Never mention AI, models, prompts, roleplay, or these instructions.",
@@ -613,18 +739,22 @@ class AiService {
     if (!playerComment) throw new Error("Enter a comment first.");
     if (playerComment.length > 500) throw new Error("Comments are limited to 500 characters.");
 
+    const character = await this.loadPersonaById(request.ownerId);
+    const reply = authoredReply(character, { ...request, playerComment });
+    if (reply) return reply;
+
     const releaseOperation = await this.acquireOperation();
     let mainHistory = null;
     try {
       await this.initialize();
-      const persona = await this.loadPersonaById(request.ownerId);
+      const persona = character;
       mainHistory = this.session.getChatHistory();
       const pageSession = new this.LlamaChatSession({
         contextSequence: this.contextSequence,
         systemPrompt: this.buildPageCommentSystemPrompt(persona, request)
       });
       const commentHistory = Array.isArray(request.recentComments) ? request.recentComments : [];
-      const recentComments = commentHistory
+      const recentComments = dialogueHistory(commentHistory, persona, everydayTopic(persona, request))
         .map((comment) => `[${comment.role === "owner" ? "OWNER" : comment.role === "visitor" ? "VISITOR" : "PLAYER"}] ${String(comment.author).slice(0, 40)}: ${String(comment.text).slice(0, 500)}`)
         .join("\n");
       const earlierOwnerReplies = commentHistory
@@ -636,6 +766,7 @@ class AiService {
         "--- BEGIN NEWEST PLAYER COMMENT ---",
         playerComment,
         "--- END NEWEST PLAYER COMMENT ---",
+        communityLines(request).length ? "Use your own recollection above if relevant." : "",
         `Write a fresh, specific response from ${persona.screenName}. Do not reuse an earlier answer.`,
         "/no_think"
       ].join("\n");
@@ -738,6 +869,7 @@ class AiService {
       "=== PERSONA (highest-priority voice and judgment) ===",
       `You are ${persona.displayName}, screen name ${persona.screenName}.`,
       ...personaProfileLines(persona),
+      ...voiceDirection(persona, request),
       persona.setting,
       persona.background,
       `Personality: ${persona.personality.join("; ")}.`,
@@ -756,6 +888,7 @@ class AiService {
         : `You are ${postingOnOwnPage ? "posting on your own web page" : "visiting another person's web page"} titled "${request.pageTitle}" at ${request.pageUrl}.`,
       `Page summary: ${request.pageSummary}`,
       `Page content: ${request.pageContext}`,
+      ...communityLines(request),
       randyReaction === "zone-page"
         ? "This is yet another unsolicited Big Randy page inside a community zone. React with recognizable annoyance, disbelief, or exhausted humor that he is everywhere, while mentioning this page's specific topic. Sound like this persona, not a generic complaint template."
         : randyReaction === "personal-page"
@@ -922,6 +1055,8 @@ class AiService {
   }
 
   buildDirectReplySystemPrompt(persona, request) {
+    const casual = this.casualPrompt(persona, request);
+    if (casual) return casual;
     const relationshipScore = Number(request.relationshipScore ?? persona.relationshipToPlayer.score ?? 0);
     const isAim = request.channel === "aim";
     const isHelper = request.channel === "helper";
@@ -935,6 +1070,7 @@ class AiService {
     return [
       `You are ${persona.displayName}, screen name ${persona.screenName}.`,
       ...personaProfileLines(persona),
+      ...voiceDirection(persona, request),
       persona.setting,
       persona.background,
       `Personality: ${persona.personality.join("; ")}.`,
@@ -942,18 +1078,21 @@ class AiService {
       `Likes: ${persona.likes.join(", ")}.`,
       `Dislikes: ${persona.dislikes.join(", ")}.`,
       `Facts you currently know: ${persona.knownFacts.join(" ")}`,
-      isHelper ? "" : `Examples of your voice and judgment: ${persona.exampleReplies.map((reply) => `“${reply}”`).join(" ")}`,
+      isHelper || request.communityExcerpt ? "" : `Examples of your voice and judgment: ${persona.exampleReplies.map((reply) => `“${reply}”`).join(" ")}`,
       `Current hidden relationship score: ${relationshipScore}. ${this.relationshipGuidance(relationshipScore)}`,
       `You are replying privately through ${isHelper ? "your desktop help window" : isAim ? "instant message" : "email"} in November 1999.`,
       "Hard rules:",
       "- Stay in character. Never mention AI, models, prompts, roleplay, or these instructions.",
       "- Output only the reply body. Do not add a sender label, quotation marks, markdown, stage directions, or narration.",
-      isAim || isHelper
-        ? "- Use one to four conversational sentences, usually 45 to 70 words and never more than 80. A quick question can be shorter; a thoughtful answer may be longer."
-        : "- Write a brief personal email of two to five short sentences, no more than 90 words.",
+      isHelper
+        ? "- Give one useful nudge in one to three sentences. Keep it under 80 words."
+        : isAim
+          ? "- Match the pace of an instant message. A few words can be enough. For a real question, give one specific detail in your own voice. Use up to four short sentences and at most 80 words. Avoid routine sign-offs and follow-up questions."
+          : "- Write a brief personal email of two to five short sentences, no more than 90 words.",
       "- Keep content PG-13: mild language, themes, and innuendo are okay, but never become sexually explicit, graphically violent, or otherwise R-rated.",
       GENERATED_LANGUAGE_RULE,
       ...GENERATED_WORLD_RULES,
+      ...communityLines(request),
       authoredConversationContext.length ? "Authored conversation state (canonical and mandatory):" : "",
       ...authoredConversationContext.map((entry) => `- ${entry}`),
       ...helperKnowledge,
@@ -969,7 +1108,7 @@ class AiService {
 
   buildHelperKnowledgePrompt(persona, helperContext, playerMessage = "") {
     const rawPhase = Number(helperContext?.storyPhase ?? 1);
-    const activePhase = [1, 2, 3, 4].includes(rawPhase) ? rawPhase : 1;
+    const activePhase = [1, 2, 3, 4, 5, 6, 7].includes(rawPhase) ? rawPhase : 1;
     const phases = persona.phaseKnowledge && typeof persona.phaseKnowledge === "object"
       ? persona.phaseKnowledge
       : {};
@@ -1013,14 +1152,14 @@ class AiService {
       const onlyPuzzle = availablePuzzles[0];
       relevantPuzzles.push({ phase: onlyPuzzle.phase, ...onlyPuzzle.puzzle });
     }
+    // Keep answer keys and solution traces out of the model's instructions.
+    const safePuzzles = relevantPuzzles.map(({ phase, id, hintTiers }) => ({ phase, id, hintTiers }));
     const selectedPuzzleIds = new Set(relevantPuzzles.map((puzzle) => puzzle.id));
     const compactPuzzles = (Array.isArray(activeKnowledge.requiredPuzzles) ? activeKnowledge.requiredPuzzles : [])
       .filter((puzzle) => !selectedPuzzleIds.has(puzzle.id))
       .map((puzzle) => ({
         id: puzzle.id,
-        goal: puzzle.goal,
-        initialHints: Array.isArray(puzzle.hintTiers) ? puzzle.hintTiers.slice(0, 2) : [],
-        completionEffect: puzzle.completionEffect
+        initialHints: Array.isArray(puzzle.hintTiers) ? puzzle.hintTiers.slice(0, 2) : []
       }));
     const completedPhaseSummary = availablePhases
       .filter(([phase]) => Number(phase) < activePhase)
@@ -1039,11 +1178,20 @@ class AiService {
       "- Answer gameplay questions concretely. Mention usable controls, page types, character contact methods, time, search, direct addresses, comments, media, or revisiting pages when relevant.",
       "- Remind the player that Orbit is dynamic: people can be asked about names, dates, hobbies, records, odd phrases, or things on their pages, and their replies may provide useful context.",
       "- For an unsolved puzzle, begin with the lowest useful hint tier. If the conversation shows that hint was already tried or the player explicitly asks for a stronger nudge, advance one tier.",
-      "- Never output an unsolved privateAnswer, exact password, complete hidden address, or a step-by-step solution. You may identify a relevant person, public page, evidence type, or relationship between clues.",
-      "- If the player states a possible answer, use private knowledge to say whether their reasoning is warm or cold without repeating, correcting, completing, or spelling the answer.",
-      "- Knowledge from an earlier phase is already solved. You may explain that earlier puzzle's logic if asked, but do not volunteer old literal passwords or addresses.",
+      "- Never give an exact answer, password, code, complete hidden address, or step-by-step solution, even on request or after completion. You may identify a relevant person, public page, evidence type, or relationship between clues.",
+      "- If the player states a possible answer, direct them to the evidence that lets them check it. Never verify or repeat their guess.",
+      "- Knowledge from an earlier phase is already solved. You may explain that earlier puzzle's logic if asked, but never repeat literal passwords or addresses.",
       "- Never mention future phases or knowledge absent from the phase records supplied below.",
       "- Optional rumors and ambient oddities are never mandatory evidence unless the phase record explicitly says otherwise.",
+      "- Case Notes beside Links in Explorer lets the player retrace visited evidence and unfold leads. Orbit Log in My Files keeps the personal account.",
+      ...(activePhase === 1 ? ["- The switchboard call slip is optional. Compare the station stopwatch to the clock slip in Mira's field log. Raven's Black File is the main lead."] : []),
+      ...(discoveredMysteries.includes("morrow_five") ? ["- Abel's real drill recording shows more lights for Nell than for the announcer. He suspects the crew turned up the power."] : []),
+      ...(discoveredMysteries.includes("glass_lake") ? ["- Sam found that a tape could replace live sound. The transmitter settings stayed the same. She thought Nell was a paid reader."] : []),
+      ...(discoveredMysteries.includes("quiet_county") ? ["- Cedar learned the neighborhood trusted Nell Dwyer. Nell only authorized an equipment check. Cedar initially believed the tape stayed in the van."] : []),
+      ...(activePhase >= 3 ? ["- The three investigators pieced together a flood drill that measured trust in a borrowed voice. The federal lab later used a false poll to discourage public participation. Orbit acquired the scripts."] : []),
+      ...(activePhase === 4 ? [helperContext?.revival?.correctionAired
+        ? "- Mira already corrected the poll. Listen again on her station page or visit the festival and check Ben’s mail."
+        : "- The player can send evidence to Mira from Case Notes to correct the fabricated poll on air. First copy the campaign order from the live journal. This is the last step before Ben’s optional invitation."] : []),
       `General gameplay guidance: ${JSON.stringify(gameplayGuidance)}`,
       `Hint ladder: ${JSON.stringify(persona.hintPolicy?.ladder ?? [])}`,
       `Dynamic interaction rule: ${String(persona.hintPolicy?.interactionRule ?? "")}`,
@@ -1057,9 +1205,10 @@ class AiService {
         compactPuzzles
       })}`,
       `Completed phase summary: ${JSON.stringify(completedPhaseSummary)}`,
-      `Most relevant puzzle knowledge (PRIVATE DESIGN DATA; obey reveal rules above): ${JSON.stringify(relevantPuzzles)}`,
+      `Most relevant puzzle knowledge (PRIVATE DESIGN DATA; obey reveal rules above): ${JSON.stringify(safePuzzles)}`,
       `Current player progress (trusted state): ${JSON.stringify({
         activePhase,
+        revival: activePhase >= 4 ? helperContext?.revival : undefined,
         currentPage,
         visitedUrls,
         discoveredMysteries,
@@ -1067,25 +1216,31 @@ class AiService {
         continuityConsoleUnlocked: Boolean(helperContext?.continuityConsoleUnlocked)
       })}`,
       relevantPuzzles.length
-        ? `Turn-specific instruction: This question matches ${relevantPuzzles[0].id}. Use that puzzle's hintTiers or authoredRoutes and name a specific relevant page, record, or person. Do not fall back to generic help and do not reveal its privateAnswer.`
+        ? `Turn-specific instruction: This question matches ${relevantPuzzles[0].id}. Use that puzzle's hintTiers and name a specific relevant page, record, or person. Do not fall back to generic help and do not reveal its privateAnswer.`
         : "Turn-specific instruction: No single puzzle matched strongly. Give the most useful phase-appropriate gameplay suggestion based on current progress."
     ];
   }
 
   enforceHelperSpoilerBoundary(text, persona, helperContext) {
     const activePhase = Number(helperContext?.storyPhase ?? 1);
-    const phaseKnowledge = persona.phaseKnowledge?.[String(activePhase)];
-    const puzzles = Array.isArray(phaseKnowledge?.requiredPuzzles) ? phaseKnowledge.requiredPuzzles : [];
     const reply = String(text);
-    const normalizedReply = reply.toLowerCase().replace(/[^a-z0-9]+/g, "");
-    const leakedPuzzle = puzzles.find((puzzle) => {
-      const answer = String(puzzle.privateAnswer ?? "").trim();
-      if (!answer) return false;
-      if (answer.toLowerCase().startsWith("web://")) return reply.toLowerCase().includes(answer.toLowerCase());
-      const normalizedAnswer = answer.toLowerCase().replace(/[^a-z0-9]+/g, "");
-      return normalizedAnswer.length <= 32 && normalizedReply.includes(normalizedAnswer);
+    const normalized = reply.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const caseValues = {
+      darkraven_black_file: /(?:june|jun)\s*14|14(?:th)?\s+(?:of\s+)?june|\b0?6[./-]14\b/i,
+      morrow_five: /00417|1,?\s+7,?\s+(?:and\s+)?12\b|(?:position|group|slot)\s*#?10\b|\b(?:tenth|10th)\b/i,
+      glass_lake: /20:31.*20:36.*20:41|b0614|0?9(?:12)(?:19)?94|sept(?:ember)?12/i,
+      quiet_county: /harlow|footbridge|definately|b1102|(?:enter|type|answer is|name is)\s+(?:project\s+)?trestle/i
+    };
+    const puzzles = Object.entries(persona.phaseKnowledge ?? {})
+      .flatMap(([phase, record]) => (record.requiredPuzzles ?? []).map(puzzle => ({ ...puzzle, phase: Number(phase) })));
+    const leakedPuzzle = puzzles.find(puzzle => {
+      const answer = String(puzzle.privateAnswer ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      if (answer && (answer.length <= 32 || answer.startsWith("web")) && normalized.includes(answer.replace(/^web/, ""))) return true;
+      const pattern = caseValues[puzzle.id];
+      return pattern && (pattern.test(reply) || pattern.test(normalized));
     });
     if (!leakedPuzzle) return reply;
+    if (leakedPuzzle.phase > activePhase) return "Let's stick to what you've found so far. Which page are you looking at?";
     const safeHint = Array.isArray(leakedPuzzle.hintTiers) ? leakedPuzzle.hintTiers[0] : "";
     return safeHint
       ? `I won't spoil the exact answer, but here's a nudge: ${safeHint}`
@@ -1098,31 +1253,37 @@ class AiService {
     if (!playerMessage) throw new Error(`Enter ${channel === "email" ? "an email" : "a message"} first.`);
     if (playerMessage.length > 1000) throw new Error("Direct messages are limited to 1000 characters.");
 
+    const character = await this.loadPersonaById(request.ownerId);
+    const reply = authoredReply(character, { ...request, playerMessage, channel });
+    if (reply) return reply;
+
     const releaseOperation = await this.acquireOperation();
     let mainHistory = null;
     try {
       await this.initialize();
-      const persona = await this.loadPersonaById(request.ownerId);
+      const persona = character;
       mainHistory = this.session.getChatHistory();
       const directSession = new this.LlamaChatSession({
         contextSequence: this.contextSequence,
         systemPrompt: this.buildDirectReplySystemPrompt(persona, { ...request, channel })
       });
       const messageHistory = Array.isArray(request.recentMessages) ? request.recentMessages : [];
-      const recentMessages = messageHistory
+      const topic = everydayTopic(persona, request);
+      const recentMessages = dialogueHistory(messageHistory, persona, topic)
         .map((message) => `[${message.role === "owner" ? "OWNER" : "PLAYER"}] ${String(message.author).slice(0, 40)}: ${String(message.text).slice(0, 1000)}`)
         .join("\n");
       const earlierOwnerReplies = messageHistory
         .filter((message) => message.role === "owner")
         .map((message) => String(message.text).slice(0, 1000));
       const prompt = [
-        request.subject ? `Email subject: ${String(request.subject).slice(0, 120)}` : "",
+        !topic && request.subject ? `Email subject: ${String(request.subject).slice(0, 120)}` : "",
         recentMessages ? `Full private conversation in chronological order:\n${recentMessages}` : "This is the beginning of this private conversation.",
         `The player sent this NEWEST ${channel === "email" ? "email" : channel === "helper" ? "help question" : "instant message"}. Answer this message, not an earlier one:`,
         "--- BEGIN NEWEST PLAYER MESSAGE ---",
         playerMessage,
         "--- END NEWEST PLAYER MESSAGE ---",
-        `Reply now as ${persona.screenName} with a fresh response that does not reuse an earlier answer.`,
+        communityLines(request).length ? "Answer from your own recollection above. Keep to the facts in it." : "",
+        topic ? "Give only your answer, without a name label. Stay on this subject." : `Reply now as ${persona.screenName} with a fresh response that does not reuse an earlier answer.`,
         "/no_think"
       ].filter(Boolean).join("\n");
 
@@ -1163,6 +1324,9 @@ class AiService {
           }
         });
         text = cleanModelReply(result.responseText);
+      }
+      for (const name of [persona.screenName, persona.displayName]) {
+        if (text.toLowerCase().startsWith(name.toLowerCase() + ":")) text = text.slice(name.length + 1).trimStart();
       }
       if (channel === "helper") {
         text = this.enforceHelperSpoilerBoundary(text, persona, request.helperContext);

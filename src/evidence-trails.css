@@ -1,0 +1,79 @@
+.glasslake-log .sam-contacts {
+  margin: 15px 3%;
+  border: 4px ridge #718595;
+  padding: 12px;
+  background: #1d3244;
+  color: #fafdff;
+  font: 14px/1.4 Arial;
+}
+.sam-contacts > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.sam-contacts details {
+  padding: 6px;
+  background: #faf3db;
+  color: #1c2443;
+  box-shadow: 3px 3px #09121a;
+  overflow-wrap: anywhere;
+}
+.sam-contacts svg {
+  display: block;
+  width: 100%;
+  background: #10182c;
+  margin-bottom: 5px;
+}
+.sam-contacts summary, .fax-returns summary {
+  cursor: pointer;
+  font: bold 14px/1.35 "Courier New", monospace;
+  text-decoration: underline;
+}
+.sam-contacts summary:is(:hover,:focus-visible), .fax-returns summary:is(:hover,:focus-visible) {
+  color: #0c1742;
+  background: #ffe58e;
+}
+.sam-contacts button, .fax-returns button, .quiet-file-slip button {
+  max-width: 100%;
+  white-space: normal;
+  cursor: pointer;
+  font: bold 14px Arial;
+  color: navy;
+  background: #e8e5d9;
+  border: 3px outset #f9f7f2;
+  padding: 5px;
+}
+.page .quiet-file-slip, .page .fax-returns, .oddity-page .oddity-breadcrumb.dock-copy {
+  padding: 13px;
+  margin: 15px 2%;
+  color: #371e0d;
+  background: repeating-linear-gradient(#fffbe5 0 20px,#e4e2d3 20px 21px);
+  border: 1px solid #887556;
+  border-top: 4px double #822e2f;
+  box-shadow: 4px 3px #29150738;
+  font: 14px/21px "Courier New", monospace;
+}
+.page .quiet-file-slip b, .page .fax-returns h2 { color: #8b2520; }
+.fax-returns details {
+  border-bottom: 1px dotted #78351a;
+  padding: 6px 0;
+}
+.fax-returns details[open] { background: #f8edc5; padding: 7px; }
+.oddity-page .oddity-breadcrumb.porch-envelope {
+  background: linear-gradient(#efe3cb, #fff5e6);
+  border: 2px solid #a98565;
+  border-top: 10px double #ac4837;
+  margin: 18px 3%;
+  padding: 14px;
+  font: 15px/1.45 "Comic Sans MS", sans-serif;
+  color: #331840;
+  box-shadow: 3px 4px #5e313055;
+}
+.oddity-page .porch-envelope b { color: #8e2d1c; }
+.oddity-page :is(.dock-copy, .porch-envelope) button { margin-top: 12px; }
+.oddity-page .dock-copy blockquote { margin: 8px 0; padding: 5px; border-left: 4px solid #a84724; }
+@container (max-width: 525px) {
+  .sam-contacts > div { grid-template-columns: 1fr; }
+  .sam-contacts svg { width: 40%; }
+}
